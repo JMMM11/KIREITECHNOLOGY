@@ -8,6 +8,7 @@ import { EsqueletoTarjetas } from '../components/ui/Esqueleto.jsx';
 import { ICONOS } from '../components/iconos.js';
 import { SITIO } from '../data/sitio.js';
 import { useDatos } from '../context/DatosContext.jsx';
+import { enCategoria } from '../lib/catalogo.js';
 import { useTituloPagina } from '../hooks/useTituloPagina.js';
 import s from './Paginas.module.css';
 
@@ -16,7 +17,7 @@ import s from './Paginas.module.css';
 export default function SeccionTienda({ datos }) {
   useTituloPagina(datos.titulo, datos.descripcion);
   const { productos, cargando, error } = useDatos();
-  const lista = productos.filter((p) => p.categoriaId === datos.categoriaId);
+  const lista = productos.filter((p) => enCategoria(p, datos.categoriaId));   // incluye los que también van aquí (tambienEn)
 
   if (cargando) return <div className="contenedor"><EsqueletoTarjetas cantidad={4} /></div>;
   if (error && productos.length === 0) return <ErrorDatos />;

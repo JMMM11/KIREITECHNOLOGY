@@ -39,7 +39,7 @@ test('el buscador encuentra productos y avisa cuando no hay resultados', async (
   await page.goto('/tecnologia');
   const campo = page.getByRole('main').getByRole('searchbox', { name: 'Buscar productos' });
   await campo.fill('lenovo');
-  await expect(page.getByRole('main').getByRole('heading', { level: 3 })).toHaveCount(6);
+  await expect(page.getByRole('main').getByRole('heading', { level: 3 })).toHaveCount(1);
   await campo.fill('zzzz-no-existe');
   await expect(page.getByText('No encontramos productos con esos filtros.')).toBeVisible();
   await page.getByRole('button', { name: 'Limpiar filtros' }).click();
@@ -58,15 +58,14 @@ test('cada color muestra su precio y el carrito usa el elegido', async ({ page }
   await expect(page.getByRole('main')).toContainText('$25.00');
 });
 
-test('los productos de más de $60 avisan que son por pedido', async ({ page }) => {
-  await page.goto('/producto/redmi-buds-4-harry-potter');
-  await expect(page.getByText(/Producto por pedido: se reserva abonando el 50%/)).toBeVisible();
-  await page.goto('/producto/lenovo-thinkplus-xt62');
+test('los productos de entrega inmediata no dicen que son por pedido', async ({ page }) => {
+  await page.goto('/producto/heart-buds');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Audífonos inalámbricos Heart Buds');
   await expect(page.getByText(/Producto por pedido/)).toHaveCount(0);
 });
 
 test('checkout: valida los datos, bloquea contra entrega bajo el mínimo y confirma el pedido', async ({ page, context }) => {
-  await page.goto('/producto/lenovo-thinkplus-xt62');
+  await page.goto('/producto/heart-buds');
   await page.getByRole('button', { name: 'Agregar al carrito' }).click();
   await page.goto('/checkout');
   const continuar = page.getByRole('button', { name: /Continuar a entrega/ });
@@ -79,7 +78,7 @@ test('checkout: valida los datos, bloquea contra entrega bajo el mínimo y confi
   await page.getByRole('button', { name: /Continuar a pago/ }).click();
   await expect(page.getByRole('radio', { name: /Contra entrega/ })).toBeDisabled();
   await expect(page.getByText(/Búscanos como @kireitechnology/)).toBeVisible();
-  const enviar = page.getByRole('button', { name: /Enviar pedido de \$20\.00 por WhatsApp/ });
+  const enviar = page.getByRole('button', { name: /Enviar pedido de \$25\.00 por WhatsApp/ });
   await enviar.click();
   await expect(page.getByText('Marca la casilla para que podamos usar tus datos en este pedido.')).toBeVisible();
   await page.getByRole('checkbox', { name: /acepto que Kirei Technology/i }).check();
@@ -90,7 +89,7 @@ test('checkout: valida los datos, bloquea contra entrega bajo el mínimo y confi
   const ventana = await whatsapp;
   const url = decodeURIComponent(ventana.url());
   expect(url).toContain('wa.me/50761560839');
-  expect(url).toContain('1 x Lenovo thinkplus XT62 (Blanco): $20.00');
+  expect(url).toContain('1 x Audífonos inalámbricos Heart Buds (Rojo): $25.00');
   await ventana.close();
   await expect(page.getByRole('heading', { name: /Pedido .+ recibido\./ })).toBeVisible();
   await page.goto('/carrito');
@@ -98,8 +97,10 @@ test('checkout: valida los datos, bloquea contra entrega bajo el mínimo y confi
 });
 
 test('los enlaces directos y las rutas que no existen responden bien', async ({ page }) => {
-  await page.goto('/producto/lige-active-2');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Smartwatch Active 2 LIGE');
+  await page.goto('/producto/mevaden-y22');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Reloj inteligente MEVADEN Y22 oro rosa');
+  await page.goto('/anime');   // los Pokémon de tecnología también salen en Anime
+  await expect(page.getByRole('heading', { name: 'Audífonos de clip Pokémon MR37 Gengar' })).toBeVisible();
   await page.goto('/legal/privacidad');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Política de privacidad');
   await page.goto('/ayuda/por-pedido');

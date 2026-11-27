@@ -1,17 +1,18 @@
-// La tienda tiene dos secciones. Cada categoría pertenece a una. El ícono se resuelve en components/iconos.js por id.
+// La tienda tiene tres secciones. Anime va de la mano de Tecnología: sus productos son de tecnología y
+// aparecen en las dos (tambienEn: ['anime'] en src/data/productos.js). Cada categoría pertenece a una. El ícono se resuelve en components/iconos.js por id.
 export const SECCIONES = [
   { id: 'tecnologia', nombre: 'Tecnología', frase: 'Audífonos, relojes, cargadores y accesorios de PC', ruta: '/tecnologia' },
   { id: 'aroma', nombre: 'Aroma', frase: 'Perfumes y fragancias', ruta: '/aroma' },
-  { id: 'anime', nombre: 'Anime', frase: 'Accesorios de tus series favoritas', ruta: '/anime' },
+  { id: 'anime', nombre: 'Anime', frase: 'Tecnología de Pokémon y tus series favoritas', ruta: '/anime' },
 ];
 
 export const CATEGORIAS = [
   { id: 'audifonos', seccion: 'tecnologia', nombre: 'Audífonos', frase: 'Inalámbricos, gaming y ediciones especiales', orden: 1, visible: true },
-  { id: 'relojes', seccion: 'tecnologia', nombre: 'Relojes', frase: 'Inteligentes y de bolsillo, con correas de malla y metal', orden: 2, visible: true },
+  { id: 'relojes', seccion: 'tecnologia', nombre: 'Relojes', frase: 'Inteligentes y analógicos, para hombre y dama', orden: 2, visible: true },
   { id: 'cargadores', seccion: 'tecnologia', nombre: 'Cargadores y power banks', frase: 'Energía para llevar', orden: 3, visible: false },
-  { id: 'accesorios-pc', seccion: 'tecnologia', nombre: 'Accesorios', frase: 'Soportes y más para tu escritorio', orden: 4, visible: true },
+  { id: 'accesorios-pc', seccion: 'tecnologia', nombre: 'Accesorios', frase: 'Fundas para tus audífonos y más', orden: 4, visible: true },
   { id: 'aroma', seccion: 'aroma', nombre: 'Aroma', frase: 'Perfumes y fragancias', orden: 5, visible: true },
-  { id: 'anime', seccion: 'anime', nombre: 'Anime', frase: 'Accesorios de tus series favoritas', orden: 6, visible: true },
+  { id: 'anime', seccion: 'anime', nombre: 'Anime', frase: 'Tecnología de Pokémon y tus series favoritas', orden: 6, visible: true },
 ];
 
 export const ORDENES = [

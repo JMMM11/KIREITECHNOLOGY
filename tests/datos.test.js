@@ -54,15 +54,18 @@ test('búsqueda sin tildes y orden por precio con pendientes al final', async ()
 
 test('la búsqueda encuentra por marca', async () => {
   const lista = await listarProductos();
-  assert.deepEqual(filtrarCatalogo(lista, { texto: 'xiaomi' }).map((p) => p.id), ['redmi-buds-4-harry-potter']);
-  assert.equal(filtrarCatalogo(lista, { texto: 'Lenovo' }).length, 6);
+  assert.deepEqual(filtrarCatalogo(lista, { texto: 'mevaden' }).map((p) => p.id), ['mevaden-y22']);
+  assert.equal(filtrarCatalogo(lista, { texto: 'Lenovo' }).length, 1);
 });
 
-test('la sección relojes trae los LIGE y el reloj One Piece, que sigue en anime', async () => {
+test('anime va de la mano de tecnología: los Pokémon salen en su categoría y en anime', async () => {
   const lista = await listarProductos();
-  const relojes = filtrarCatalogo(lista, { categoria: 'relojes' }).map((p) => p.id).sort();
-  assert.deepEqual(relojes, ['lige-active-2', 'lige-correa-metal', 'lige-pantalla-cuadrada', 'reloj-bolsillo-one-piece']);
-  assert.ok(filtrarCatalogo(lista, { categoria: 'anime' }).some((p) => p.id === 'reloj-bolsillo-one-piece'));
+  const anime = filtrarCatalogo(lista, { categoria: 'anime' }).map((p) => p.id).sort();
+  assert.deepEqual(anime, ['fundas-airpods-4-pokemon', 'pokemon-mr37-gengar', 'pokemon-mr37-vulpix']);
+  const audifonos = filtrarCatalogo(lista, { categoria: 'audifonos' }).map((p) => p.id);
+  assert.ok(audifonos.includes('pokemon-mr37-gengar') && audifonos.includes('pokemon-mr37-vulpix'));
+  assert.ok(filtrarCatalogo(lista, { categoria: 'accesorios-pc' }).some((p) => p.id === 'fundas-airpods-4-pokemon'));
+  assert.equal(filtrarCatalogo(lista, { categoria: 'relojes' }).length, 8);
 });
 
 test('cada foto de producto y de portada existe', async () => {
@@ -70,7 +73,7 @@ test('cada foto de producto y de portada existe', async () => {
   const { FOTOS_REPARACION, SERVICIOS, GRUPOS_SERVICIO } = await import('../src/data/servicios.js');
   const fotos = [...PRODUCTOS.flatMap((p) => p.fotos ?? []), ...Object.values(FOTOS_REPARACION), ...[...GRUPOS_SERVICIO, ...SERVICIOS].map((x) => x.foto).filter(Boolean)];
   for (const f of fotos) assert.ok(existsSync(new URL(`../${f.src}`, import.meta.url)), `${f.src} no existe`);
-  // La tienda sirve las copias livianas: si falta una, corre scripts/fotos-web.ps1.
+  // La tienda sirve las copias livianas: si falta una, corre scripts/fotos-web.py.
   const { anchosWeb, rutaWeb } = await import('../src/lib/fotos.js');
   for (const f of fotos) {
     for (const w of anchosWeb(f.src)) assert.ok(existsSync(new URL(`../${rutaWeb(f.src, w)}`, import.meta.url)), `falta ${rutaWeb(f.src, w)}`);
@@ -82,7 +85,7 @@ test('ruta de la copia liviana de una foto', async () => {
   assert.equal(rutaWeb('Productos/Lenovo GM2 Pro (1).png', 640), 'Productos/web/Lenovo GM2 Pro (1).png-640.jpg');
   assert.notEqual(rutaWeb('Productos/X (1).png', 640), rutaWeb('Productos/X (1).jpeg', 640));
   assert.deepEqual(anchosWeb('Productos/principal2.png'), [960, 1920]);
-  assert.deepEqual(anchosWeb('Productos/Hogwarts (2).jpg'), [640, 1280]);
+  assert.deepEqual(anchosWeb('Productos/Reloj-mavifin.avif'), [640, 1280]);
 });
 
 test('el UID del dueño es el mismo en el código y en firestore.rules', async () => {
@@ -99,10 +102,11 @@ test('datos de producto para Google: precio, rango y disponibilidad', async () =
   assert.equal(gm2['@type'], 'Product');
   assert.deepEqual([gm2.offers['@type'], gm2.offers.lowPrice, gm2.offers.highPrice], ['AggregateOffer', '25.00', '30.00']);
   assert.ok(gm2.image[0].startsWith('https://') && gm2.image[0].includes('/Productos/web/'));
-  assert.equal(datosProducto(porId('redmi-buds-4-harry-potter')).offers.availability, 'https://schema.org/BackOrder');
-  assert.equal(datosProducto(porId('lenovo-thinkplus-xt62')).offers.price, '20.00');
-  assert.equal(datosProducto({ ...porId('lige-correa-metal'), precioCentavos: null, variantes: undefined }).offers, undefined);
-  assert.equal(datosProducto({ ...porId('lenovo-thinkplus-xt62'), stock: 0 }).offers.availability, 'https://schema.org/OutOfStock');
+  const solo = { ...porId('heart-buds'), variantes: undefined };   // sin colores: un solo precio
+  assert.equal(datosProducto({ ...solo, precioCentavos: 10000 }).offers.availability, 'https://schema.org/BackOrder');
+  assert.equal(datosProducto(solo).offers.price, '25.00');
+  assert.equal(datosProducto(porId('mevaden-y22')).offers, undefined);   // precio [pendiente]: sin oferta
+  assert.equal(datosProducto({ ...solo, stock: 0 }).offers.availability, 'https://schema.org/OutOfStock');
 });
 
 test('descripción: párrafos, listas, resumen y versión plana', async () => {

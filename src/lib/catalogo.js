@@ -21,7 +21,7 @@ const ORDENADORES = {
   nombre: (a, b) => a.nombre.localeCompare(b.nombre, 'es'),
 };
 
-// tambienEn: categorías extra donde también aparece (el reloj One Piece es anime y reloj).
+// tambienEn: categorías extra donde también aparece (los audífonos Pokémon son audífonos y anime).
 export const enCategoria = (p, id) => p.categoriaId === id || !!p.tambienEn?.includes(id);
 
 export function filtrarCatalogo(productos, { categoria = '', texto = '', orden = 'relevancia', soloDisponibles = false } = {}) {

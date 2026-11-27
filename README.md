@@ -53,7 +53,7 @@ npm run dev                  # http://localhost:5173
 | `npm run test:reglas` | Pruebas de `firestore.rules` contra el emulador, incluido el aislamiento entre cuentas (necesita Java) |
 | `npm run test:e2e` | Pruebas en Chrome de los flujos de compra, en escritorio y celular, sin tocar la base real |
 | `npm run test:e2e:emulador` | Dos cuentas reales en los emuladores: una no ve los pedidos de la otra ni entra al panel (necesita Java) |
-| `powershell -File scripts/fotos-web.ps1` | Crea las copias livianas de las fotos nuevas de `Productos/` y `reparaciones/` |
+| `python scripts/fotos-web.py` | Crea las copias livianas de las fotos nuevas de `Productos/` y `reparaciones/` |
 
 ## Publicar
 

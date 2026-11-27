@@ -109,7 +109,7 @@ El dueño (UID fijo en `firestore.rules` y `src/data/sitio.js`) suma gente al eq
 
 ## Fotos
 
-La tienda sirve copias livianas en JPG (`Productos/web/`, `reparaciones/web/`); los originales no se publican. Al agregar fotos, corre `powershell -File scripts/fotos-web.ps1`: `npm test` falla si falta alguna copia.
+La tienda sirve copias livianas en JPG (`Productos/web/`, `reparaciones/web/`); los originales no se publican. Al agregar fotos, corre `python scripts/fotos-web.py`: `npm test` falla si falta alguna copia.
 
 ## Pruebas de carga
 

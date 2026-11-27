@@ -7,8 +7,8 @@ import { CATEGORIAS } from '../../data/catalogos.js';
 import { PRODUCTOS } from '../../data/productos.js';
 import s from './QueHacemos.module.css';
 
-// Foto de ambiente de la tienda: los thinkplus en sus colores.
-const ESCENA = PRODUCTOS.find((p) => p.id === 'lenovo-thinkplus-xt62')?.fotos[4];
+// Foto de ambiente de la tienda: los Lenovo GM2 Pro.
+const ESCENA = PRODUCTOS.find((p) => p.id === 'lenovo-gm2-pro')?.fotos.find((f) => f.src.endsWith('LEnovogm2pro.avif'));
 const CATEGORIAS_TECNO = CATEGORIAS.filter((c) => c.seccion === 'tecnologia' && c.visible);
 
 // Introducción de la portada: qué hace y qué vende Kirei. La compra ocurre en cada sección, no aquí.
