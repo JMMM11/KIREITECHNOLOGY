@@ -100,7 +100,7 @@ test('los enlaces directos y las rutas que no existen responden bien', async ({ 
   await page.goto('/producto/mevaden-132-dorado');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Reloj inteligente MEVADEN 1.32" dorado');
   await page.goto('/anime');   // los Pokémon de tecnología también salen en Anime
-  await expect(page.getByRole('heading', { name: 'Bocina Bluetooth Gengar' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Bocina Bluetooth Pokémon Gengar y Vulpix' })).toBeVisible();
   await page.goto('/legal/privacidad');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Política de privacidad');
   await page.goto('/ayuda/por-pedido');
