@@ -110,6 +110,11 @@ test('los enlaces directos y las rutas que no existen responden bien', async ({ 
   await expect(page.getByRole('heading', { name: 'Bocina Bluetooth Pokémon Gengar y Vulpix' })).toBeVisible();
   await page.goto('/legal/privacidad');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Política de privacidad');
+  // Sin responsable ni RUC configurados, los documentos legales se marcan como borrador y no inventan datos.
+  await page.goto('/legal/terminos');
+  await expect(page.getByText(/Borrador en revisión/)).toBeVisible();
+  await expect(page.getByText(/operada por \[pendiente: nombre del responsable\], con RUC \[pendiente\]/)).toBeVisible();
+  await expect(page.getByText(/Transferencia bancaria: los datos de la cuenta/)).toBeVisible();
   await page.goto('/ayuda/por-pedido');
   await expect(page.getByText('Búscanos en Yappy como @kireitechnology.', { exact: false })).toBeVisible();
   await page.goto('/producto/no-existe');

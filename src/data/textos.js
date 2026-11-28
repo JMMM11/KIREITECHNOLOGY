@@ -77,10 +77,10 @@ export const LEGAL = [
     titulo: 'Privacidad',
     tituloLargo: 'Política de privacidad',
     parrafos: [
-      'Esta política explica cómo Kirei Technology recopila, usa y protege tus datos personales, de conformidad con la Ley 81 de 2019 sobre Protección de Datos Personales de la República de Panamá (LPDP) y su Decreto Ejecutivo 285 de 2021.',
+      'Esta política explica cómo Kirei Technology recopila, usa y protege tus datos personales, tomando como referencia la Ley 81 de 2019 sobre Protección de Datos Personales de la República de Panamá (LPDP) y su Decreto Ejecutivo 285 de 2021.',
 
       '## 1. Responsable del tratamiento',
-      'El responsable del tratamiento de tus datos es [pendiente: nombre completo], persona natural que opera la tienda en línea Kirei Technology desde Panamá Oeste (RUC [pendiente]). No tenemos local abierto al público. Puedes contactar al responsable por WhatsApp al +507 6156 0839 o al correo [pendiente].',
+      'El responsable del tratamiento de tus datos es {responsable}, que opera la tienda en línea Kirei Technology desde {zona} (RUC {ruc}). No tenemos local abierto al público. Puedes contactar al responsable por WhatsApp al {telefono} o al correo {correo}.',
 
       '## 2. Datos que recopilamos',
       'Recopilamos únicamente los datos necesarios para gestionar tu pedido o cita:',
@@ -102,7 +102,7 @@ export const LEGAL = [
       '## 6. Tus derechos (ARCO + portabilidad)',
       'De acuerdo con la Ley 81 de 2019, tienes los siguientes derechos sobre tus datos:',
       ['Acceso: conocer qué datos personales tuyos tenemos y cómo los usamos.', 'Rectificación: solicitar la corrección de datos inexactos o incompletos.', 'Cancelación o supresión: pedir que eliminemos tus datos cuando ya no sean necesarios.', 'Oposición: oponerte al tratamiento en determinadas circunstancias.', 'Portabilidad: recibir tus datos en un formato estructurado y de uso común.', 'Revocación del consentimiento: retirar en cualquier momento el consentimiento dado, sin que ello afecte la licitud del tratamiento anterior.'],
-      'Desde Mi cuenta, en Seguridad y privacidad, puedes descargar una copia de tus datos y eliminar tu cuenta. Para cualquier otro derecho, escríbenos por WhatsApp al +507 6156 0839 o al correo [pendiente], indicando tu nombre y el derecho que deseas ejercer. Respondemos en un plazo máximo de 30 días hábiles.',
+      'Desde Mi cuenta, en Seguridad y privacidad, puedes descargar una copia de tus datos y eliminar tu cuenta. Para cualquier otro derecho, escríbenos por WhatsApp al {telefono} o al correo {correo}, indicando tu nombre y el derecho que deseas ejercer. Respondemos en un plazo máximo de 30 días hábiles.',
 
       '## 7. Transferencia de datos',
       'Kirei Technology no vende, alquila ni cede tus datos a terceros con fines comerciales. Para operar la tienda utilizamos servicios de Firebase y Google Cloud (Google LLC), que actúan como encargados del tratamiento bajo sus condiciones contractuales y medidas de seguridad. Por esta razón, tus datos pueden almacenarse en servidores ubicados fuera de Panamá. Para subir fotos de productos usamos Cloudinary, que solo recibe las imágenes que publica el administrador. Si activamos el monitoreo de errores con Sentry (Functional Software, Inc., Estados Unidos), este recibe informes técnicos de fallos de la página (qué falló, en qué archivo y en qué navegador), sin tu nombre, correo, teléfono, dirección ni dirección IP. [Pendiente: confirmar si se activa Sentry y si se graban repeticiones de sesión.]',
@@ -113,7 +113,7 @@ export const LEGAL = [
       'Aplicamos medidas técnicas y organizativas razonables para proteger tus datos contra acceso no autorizado, pérdida o destrucción: cifrado en tránsito (HTTPS/TLS), controles de acceso por roles en la base de datos y copias de seguridad periódicas. Solo el administrador de la tienda puede ver la lista de clientes, y el acceso al panel exige una cuenta protegida por contraseña. En caso de incidente de seguridad que afecte tus datos, te notificaremos en el plazo legalmente exigido.',
 
       '## 9. Cookies y almacenamiento local',
-      'La tienda no usa herramientas de analítica ni publicidad de terceros. Solo guarda en tu navegador lo necesario para tu sesión, tu carrito y la lista de productos que viste. Puedes borrarlo desde la configuración de tu navegador; si lo haces, tu carrito se vaciará y tendrás que volver a entrar a tu cuenta.',
+      'La tienda no usa publicidad de terceros ni cookies de seguimiento. Para contar visitas puede usar Cloudflare Web Analytics, que no usa cookies ni identifica a las personas: solo suma visitas por página. Solo guarda en tu navegador lo necesario para tu sesión, tu carrito y la lista de productos que viste. Puedes borrarlo desde la configuración de tu navegador; si lo haces, tu carrito se vaciará y tendrás que volver a entrar a tu cuenta.',
 
       '## 10. Menores de edad',
       'Esta tienda vende solo a personas mayores de 18 años. Al crear una cuenta o hacer un pedido confirmas que eres mayor de edad. No recopilamos datos de menores de forma consciente; si nos enteramos de que una cuenta es de un menor, la eliminamos.',
@@ -122,7 +122,7 @@ export const LEGAL = [
       'Podemos actualizar esta política cuando cambien nuestras prácticas o la legislación. La fecha de la última actualización aparece al pie de este documento. El uso continuado de la tienda después de la publicación de cambios implica la aceptación de la política actualizada.',
 
       '## 12. Contacto y autoridad de control',
-      'Para cualquier consulta sobre esta política o el tratamiento de tus datos, contáctanos por WhatsApp al +507 6156 0839. Si consideras que tus derechos no han sido atendidos, puedes presentar una reclamación ante la Autoridad Nacional de Transparencia y Acceso a la Información (ANTAI), que es la autoridad de control en materia de protección de datos en Panamá. Más información en www.antai.gob.pa.',
+      'Para cualquier consulta sobre esta política o el tratamiento de tus datos, contáctanos por WhatsApp al {telefono}. Si consideras que tus derechos no han sido atendidos, puedes presentar una reclamación ante la Autoridad Nacional de Transparencia y Acceso a la Información (ANTAI), que es la autoridad de control en materia de protección de datos en Panamá. Más información en www.antai.gob.pa.',
 
       'Última actualización: noviembre 2026. [Pendiente: revisión por asesor legal antes de publicar.]',
     ],
@@ -132,17 +132,17 @@ export const LEGAL = [
     titulo: 'Términos',
     tituloLargo: 'Términos y condiciones',
     parrafos: [
-      'Estos términos y condiciones regulan el uso de la tienda en línea de Kirei Technology y la relación comercial entre el comprador y el vendedor, de conformidad con el Código de Comercio de la República de Panamá y la Ley 45 de 2007 sobre Protección al Consumidor y Defensa de la Competencia.',
+      'Estos términos y condiciones regulan el uso de la tienda en línea de Kirei Technology y la relación comercial entre el comprador y el vendedor, tomando como referencia el Código de Comercio de la República de Panamá y la Ley 45 de 2007 sobre Protección al Consumidor y Defensa de la Competencia.',
 
       '## 1. Identificación del vendedor',
-      'Kirei Technology es una tienda en línea operada por [pendiente: nombre completo], persona natural, con RUC [pendiente], desde Panamá Oeste. No tiene local abierto al público. Teléfono y WhatsApp: +507 6156 0839. Correo: [pendiente]. Solo vendemos a mayores de 18 años.',
+      'Kirei Technology es una tienda en línea operada por {responsable}, con RUC {ruc}, desde {zona}. No tiene local abierto al público. Teléfono y WhatsApp: {telefono}. Correo: {correo}. Solo vendemos a mayores de 18 años.',
 
       '## 2. Aceptación',
       'Al realizar un pedido en esta tienda, el comprador declara haber leído y aceptado estos términos y condiciones en su totalidad. Si no estás de acuerdo con alguno de los términos, no realices la compra.',
 
       '## 3. Productos y precios',
       'Todos los precios están expresados en dólares estadounidenses (USD), moneda de curso legal en la República de Panamá. Los precios incluyen los impuestos aplicables conforme a la ley panameña. Kirei Technology se reserva el derecho de modificar precios en cualquier momento, pero el precio que se aplicará a tu pedido será el vigente en el momento en que confirmes la compra por WhatsApp.',
-      'Vendemos productos originales de marcas de las que somos vendedores autorizados y productos compatibles. Cuando un producto compatible menciona una marca (por ejemplo, un reloj compatible con Samsung o Huawei), indica con qué equipos funciona, no que lo fabrique esa marca. [Pendiente: indicar en cada producto si es original o compatible.]',
+      'Vendemos productos de marca, productos compatibles y productos de diseño de fans (por ejemplo, de anime o personajes), que no son de licencia oficial salvo que la descripción lo diga. Cuando un producto compatible menciona una marca (por ejemplo, un reloj compatible con Samsung o Huawei), indica con qué equipos funciona, no que lo fabrique esa marca. [Pendiente: indicar en cada producto si es original o compatible.]',
       'Nos esforzamos por mantener la información de los productos actualizada. En caso de error evidente en el precio, nos comunicaremos contigo antes de procesar el pedido.',
 
       '## 4. Proceso de compra y confirmación',
@@ -152,24 +152,29 @@ export const LEGAL = [
 
       '## 5. Métodos de pago',
       'Aceptamos los siguientes métodos de pago:',
-      ['Yappy (pago móvil): al usuario @kireitechnology. Envía el comprobante por WhatsApp.', 'Productos por pedido (los de más de $60.00): se reservan con un abono del 50% y llegan en 15 días, sin contar fines de semana. El saldo se paga al entregar el producto. Si el producto no llega en ese plazo, se devuelve el abono completo.', 'Contra entrega: disponible en pedidos desde $30.00, con un cargo adicional de $5.00. Solo para entregas dentro de Panamá.'],
+      [
+        `Yappy (pago móvil): al usuario ${SITIO.yappy}. Envía el comprobante por WhatsApp.`,
+        'Transferencia bancaria: los datos de la cuenta se muestran al elegir este pago en el checkout. Envía el comprobante por WhatsApp; el pedido queda pendiente de pago hasta que lo verifiquemos.',
+        `Contra entrega: disponible en pedidos desde ${formatoPrecio(TARIFAS.contraEntregaMinimo)}, con un cargo adicional de ${formatoPrecio(TARIFAS.contraEntregaCargo)}. Solo para entregas dentro de Panamá.`,
+        'Productos por pedido (los que no tenemos en existencia): se reservan con un abono del 50% y llegan en 15 días, sin contar fines de semana. El saldo se paga al entregar el producto. Si el producto no llega en ese plazo, se devuelve el abono completo.',
+      ],
       'No almacenamos datos de tarjetas de crédito ni débito. Las transacciones se procesan a través de plataformas de pago seguras.',
 
       '## 6. Entregas y envíos',
       'Realizamos entregas exclusivamente dentro de la República de Panamá, bajo las siguientes modalidades:',
-      ['Retiro gratis: el cliente coordina el lugar y la hora de encuentro por WhatsApp sin costo adicional.', 'Envío a domicilio: $5.00 (tarifa única dentro de Panamá). Los tiempos de entrega son estimados y pueden variar.', 'Punto de encuentro: tarifa a confirmar según la ubicación.'],
+      ['Retiro gratis: el cliente coordina el lugar y la hora de encuentro por WhatsApp sin costo adicional.', `Envío a domicilio: ${formatoPrecio(TARIFAS.envioDomicilio)} (tarifa única dentro de Panamá). Los tiempos de entrega son estimados y pueden variar.`, 'Punto de encuentro: tarifa a confirmar según la ubicación.'],
       'Los tiempos de entrega son estimados. Kirei Technology no se hace responsable de demoras ocasionadas por situaciones fuera de su control (clima, restricciones de tráfico, etc.). En caso de retraso significativo, te notificaremos por WhatsApp.',
 
       '## 7. Garantía',
       'Todos los productos vendidos por Kirei Technology cuentan con garantía de 1 semana o según el daño, con revisión técnica. Esta garantía cubre defectos de fabricación o funcionamiento no causados por mal uso del producto. Para hacer válida la garantía:',
-      ['Contáctanos por WhatsApp al +507 6156 0839 dentro del plazo de garantía.', 'Describe el problema y, si es posible, adjunta fotos o video.', 'Coordinamos la revisión técnica del equipo.'],
+      ['Contáctanos por WhatsApp al {telefono} dentro del plazo de garantía.', 'Describe el problema y, si es posible, adjunta fotos o video.', 'Coordinamos la revisión técnica del equipo.'],
       'La garantía no cubre daños por caídas, humedad, mal uso, modificaciones no autorizadas o desgaste natural.',
 
       '## 8. Devoluciones',
       '[Pendiente: el dueño confirma el plazo y las condiciones de devolución.] Puedes solicitar la devolución de un producto dentro de los 7 días hábiles siguientes a la recepción, siempre que:',
       ['El producto esté en las mismas condiciones en que fue entregado (sin uso, sin daños, con embalaje original).', 'Nos contactes por WhatsApp antes de devolver el producto para coordinar el proceso.'],
       'Los gastos de devolución corren por cuenta del comprador, salvo que el motivo sea un defecto imputable a Kirei Technology. La devolución del importe se realizará por el mismo método de pago utilizado en un plazo máximo de 10 días hábiles tras recibir y revisar el producto.',
-      'De conformidad con la Ley 45 de 2007, el consumidor tiene derecho a retractarse de la compra en ventas a distancia dentro del plazo legal establecido.',
+      'Según la Ley 45 de 2007, el consumidor tiene derecho a retractarse de la compra en ventas a distancia dentro del plazo legal establecido.',
 
       '## 9. Responsabilidad',
       'Kirei Technology no será responsable de daños indirectos, incidentales o consecuentes derivados del uso o la imposibilidad de uso de los productos adquiridos, más allá de lo establecido por la legislación panameña de protección al consumidor. Nuestra responsabilidad máxima se limita al valor del producto adquirido.',
@@ -183,7 +188,7 @@ export const LEGAL = [
       'Si como consumidor consideras que tus derechos han sido vulnerados, puedes presentar una queja ante la Autoridad de Protección al Consumidor y Defensa de la Competencia (ACODECO) en www.acodeco.gob.pa.',
 
       '## 12. Contacto',
-      'Para cualquier consulta relacionada con tu pedido o estos términos, contáctanos por WhatsApp al +507 6156 0839 o al correo [pendiente]. Atendemos por WhatsApp, sin horario fijo: respondemos lo antes posible.',
+      'Para cualquier consulta relacionada con tu pedido o estos términos, contáctanos por WhatsApp al {telefono} o al correo {correo}. Atendemos por WhatsApp, sin horario fijo: respondemos lo antes posible.',
 
       'Última actualización: octubre 2026. [Pendiente: revisión por asesor legal antes de publicar.]',
     ],

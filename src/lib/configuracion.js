@@ -48,6 +48,7 @@ export function aplicarConfiguracion(datos) {
   Object.assign(SITIO, {
     telefono: c.telefono, whatsapp: c.whatsapp, yappy: c.yappy, correo: c.correo, direccion: c.direccion,
     lema: c.lema, responsable: c.responsable, ruc: c.ruc, dv: c.dv, banco: c.banco,
+    ubicacion: `Tienda en línea desde ${c.direccion || 'Panamá'}`,
   });
   Object.assign(TARIFAS, c.tarifas);
   return c;
