@@ -61,10 +61,10 @@ export const PRODUCTOS = [
     tono: 'foto',
   },
   {
-    id: 'mevaden-132-dorado', nombre: 'Reloj inteligente MEVADEN 1.32" dorado', nombreOriginal: 'MEVADEN 1.32 inch Female Fashion Smart Watch Bluetooth Call (Dorado)', categoriaId: 'relojes', marca: 'MEVADEN',
+    id: 'mevaden-132-dorado', nombre: 'Reloj inteligente MEVADEN 1.32" dorado', nombreOriginal: 'MEVADEN 1.32 inch Female Fashion Smart Watch Bluetooth Call Women 100+Sport Modes Fitness Tracker Smartwatch for Ladies Y22 (Dorado)', categoriaId: 'relojes', marca: 'MEVADEN',
     precioCentavos: 6200, precioAntesCentavos: null, stock: 1, estado: 'publicado', destacado: true, licencia: null,
-    descripcion: "Reloj inteligente MEVADEN de dama, en dorado, con pantalla redonda de 1.32 pulgadas. Contesta y hace llamadas por Bluetooth desde la muñeca.\n\n- Pantalla: 1.32 pulgadas\n- Llamadas: Bluetooth\n- Color: dorado",
-    fotos: [],
+    descripcion: "Reloj inteligente MEVADEN Y22 de dama, en dorado, con pantalla redonda de 1.32 pulgadas. Contesta llamadas desde la muñeca y cuida tu salud y tu actividad todo el día.\n\n- Pantalla: redonda TFT de 1.32 pulgadas, 360 x 360\n- Llamadas: por Bluetooth\n- Salud: ritmo cardíaco, presión y sueño, las 24 horas\n- Actividad: pasos, distancia y calorías, con más de 100 modos deportivos\n- Batería: hasta 5 días por carga\n- Resistente al agua para el uso diario\n- Correa: desmontable, fácil de cambiar\n- Carátulas: varias, para cambiar el estilo\n- App: FitCloudPro\n- Idiomas: 12, incluido el español\n- Color: dorado",
+    fotos: [f('Reloj-mavifin-2.avif', 1000, 1000), f('Reloj-mavifin-3.avif', 1200, 1200), f('Reloj-mavifin.avif', 1000, 619)],
     tono: 'foto',
   },
   {
