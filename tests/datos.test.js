@@ -64,7 +64,7 @@ test('anime va de la mano de tecnología: los Pokémon salen en su categoría y 
   assert.deepEqual(anime, ['bocina-gengar', 'funda-airpods-pro-3-pokebola', 'reloj-bolsillo-luffy']);
   assert.ok(filtrarCatalogo(lista, { categoria: 'bocinas' }).some((p) => p.id === 'bocina-gengar'));
   assert.ok(filtrarCatalogo(lista, { categoria: 'accesorios-pc' }).some((p) => p.id === 'funda-airpods-pro-3-pokebola'));
-  assert.equal(filtrarCatalogo(lista, { categoria: 'relojes' }).length, 11);
+  assert.equal(filtrarCatalogo(lista, { categoria: 'relojes' }).length, 12);
 });
 
 test('cada foto de producto y de portada existe', async () => {

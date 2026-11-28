@@ -54,10 +54,10 @@ export const PRODUCTOS = [
     ],
   },
   {
-    id: 'control-pro-switch', nombre: 'Control inalámbrico Pro para Nintendo Switch', nombreOriginal: 'Switch Pro Gamepad Wireless Gaming Controller for Nintendo Switch', categoriaId: 'gaming',
+    id: 'control-pro-switch', nombre: 'Control inalámbrico Pro para Nintendo Switch', nombreOriginal: 'Switch Pro Gamepad Wireless Gaming Controller for Nintendo Switch', categoriaId: 'gaming', marca: 'VILCORN',
     precioCentavos: 4753, precioAntesCentavos: null, stock: 1, estado: 'publicado', destacado: true, licencia: null,
-    descripcion: "Control inalámbrico tipo Pro, compatible con Nintendo Switch. Más cómodo que los Joy-Con para partidas largas.\n\n- Conexión: inalámbrica\n- Compatible: Nintendo Switch",
-    fotos: [],
+    descripcion: "Control inalámbrico tipo Pro de VILCORN para Nintendo Switch, con diseño de aventura en dorado. También funciona en PC, Steam, Android, iOS, tablet y TV box, por Bluetooth o con cable.\n\n- Compatible: Nintendo Switch, PC, Steam, Android, iOS, tablet y TV box\n- Conexión: Bluetooth inalámbrico o con cable\n- En PC: modos X-input y D-input\n- Giroscopio: de 6 ejes\n- Vibración: sí\n- Botón para encender la consola con un toque\n- Incluye: control, cable de carga y manual\n\nQueda 1 unidad: escríbenos por WhatsApp para confirmar el color (negro o blanco).",
+    fotos: [f('Switch Pro Gamepad 6.png', 727, 767), f('Switch Pro Gamepad 7.png', 407, 427), f('Switch Pro Gamepad 2.png', 762, 762), f('Switch Pro Gamepad 3.png', 757, 760), f('Switch Pro Gamepad 4.png', 761, 761), f('Switch Pro Gamepad 5.png', 762, 761)],
     tono: 'foto',
   },
   {
@@ -146,6 +146,13 @@ export const PRODUCTOS = [
     tono: 'foto',
   },
   {
+    id: 'reloj-bolsillo-anden-9-3-4', nombre: 'Reloj de bolsillo Andén 9¾, bronce', nombreOriginal: "Bronze Mysterious Number Puzzle Men's and Women's (9 3/4)", categoriaId: 'relojes',
+    precioCentavos: 1363, precioAntesCentavos: null, stock: 1, estado: 'publicado', destacado: false, licencia: null,
+    descripcion: "Reloj de bolsillo de cuarzo en bronce, con tapa grabada \"Platform 9¾ · King's Cross · London\" y cadena. Para hombre o mujer, ideal para regalar a un fan de la magia.\n\n- Mecanismo: cuarzo\n- Acabado: bronce envejecido\n- Tapa: abatible, con el Andén 9¾ en relieve\n- Reverso: grabado de hojas\n- Esfera: blanca, números arábigos y escala de 24 horas\n- Incluye: cadena",
+    fotos: [f('Bronze Mysterious Number Puzzle (2).png', 737, 762), f('Bronze Mysterious Number Puzzle (6).png', 758, 703), f('Bronze Mysterious Number Puzzle (1).png', 762, 757), f('Bronze Mysterious Number Puzzle (4).png', 758, 708), f('Bronze Mysterious Number Puzzle (3).png', 757, 706), f('Bronze Mysterious Number Puzzle (5).png', 755, 705)],
+    tono: 'foto',
+  },
+  {
     id: 'reloj-bolsillo-luffy', nombre: 'Reloj de bolsillo One Piece Luffy', nombreOriginal: 'One Piece Luffy skull logo flip quartz pocket watch', categoriaId: 'relojes', tambienEn: ['anime'],
     precioCentavos: 1250, precioAntesCentavos: null, stock: 3, estado: 'publicado', destacado: true, licencia: null,
     descripcion: "Reloj de bolsillo de cuarzo con tapa, con la calavera de los Piratas del Sombrero de Paja de One Piece. Para fans del anime.\n\n- Mecanismo: cuarzo\n- Tapa: abatible, con el logo de Luffy",
@@ -155,29 +162,22 @@ export const PRODUCTOS = [
   {
     id: 'funda-airpods-pro-3-pokebola', nombre: 'Funda Pokébola para AirPods Pro 3', nombreOriginal: 'For Airpods Pro 3 Case 2025, Pokemon Ball Silicone Earphone', categoriaId: 'accesorios-pc', tambienEn: ['anime'],
     precioCentavos: 1013, precioAntesCentavos: null, stock: 2, estado: 'publicado', destacado: false, licencia: null,
-    descripcion: "Funda de silicona con forma de Pokébola para el estuche de los AirPods Pro 3. Lo protege de golpes y rayones.\n\n- Compatible: AirPods Pro 3\n- Material: silicona\n\nRevisa que tus audífonos sean AirPods Pro 3 antes de pedirla.",
+    descripcion: "Funda de silicona con diseño de Pokébola para el estuche de los AirPods Pro 3. Suave y flexible, protege de golpes y rayones sin hacerlo voluminoso, y no se agrieta con el uso.\n\n- Compatible: AirPods Pro 3 (2025)\n- Material: silicona suave y flexible, libre de químicos dañinos\n- Diseño: Pokébola\n- Liviana: casi no agrega tamaño\n\nRevisa que tus audífonos sean AirPods Pro 3 antes de pedirla.",
     fotos: [],
     tono: 'foto',
   },
   {
-    id: 'funda-airpods-batman', nombre: 'Funda Batman para AirPods', nombreOriginal: 'Cute Cartoon Earphone Cases For Apple Airpods (Batman)', categoriaId: 'accesorios-pc',
+    id: 'funda-airpods-batman', nombre: 'Funda Batman para AirPods 4 y 5', nombreOriginal: 'Cute Cartoon Earphone Cases For Apple Airpods (Batman)', categoriaId: 'accesorios-pc',
     precioCentavos: 1013, precioAntesCentavos: null, stock: 2, estado: 'publicado', destacado: false, licencia: null,
-    descripcion: "Funda de diseño Batman para el estuche de tus AirPods. Lo protege de golpes y rayones.\n\n- Compatible: modelo de AirPods por confirmar\n\nEscríbenos por WhatsApp para confirmar si sirve para tus AirPods.",
+    descripcion: "Funda de silicona con diseño 3D de Batman para el estuche de los AirPods. Protege de golpes, caídas y rayones sin hacerlo voluminoso, y trae llavero para colgarla de la mochila o las llaves.\n\n- Compatible: solo con AirPods 5, AirPods 4 y AirPods 4 ANC\n- Material: silicona\n- Carga: deja libre el puerto, no hace falta quitarla para cargar\n- Incluye: llavero\n\nRevisa que tus audífonos sean AirPods 4 o 5 antes de pedirla.",
     fotos: [],
     tono: 'foto',
   },
   {
-    id: 'caja-regalo-dedo-medio', nombre: 'Caja de regalo sorpresa "dedo medio"', nombreOriginal: 'Middle Finger Gift Box', categoriaId: 'regalos',
+    id: 'caja-regalo-dedo-medio', nombre: 'Caja sorpresa "dedo medio"', nombreOriginal: 'Middle Finger Gift Box', categoriaId: 'regalos',
     precioCentavos: 1493, precioAntesCentavos: null, stock: 2, estado: 'publicado', destacado: false, licencia: null,
-    descripcion: "Caja de regalo de broma con el gesto del dedo medio. Para un amigo con sentido del humor.",
-    fotos: [],
-    tono: 'foto',
-  },
-  {
-    id: 'anillo-acertijo-numeros', nombre: 'Anillo acertijo de números, bronce', nombreOriginal: "Bronze Mysterious Number Puzzle Men's and Women's (9 3/4)", categoriaId: 'regalos',
-    precioCentavos: 1363, precioAntesCentavos: null, stock: 1, estado: 'publicado', destacado: false, licencia: null,
-    descripcion: "Anillo acertijo de números en bronce, para hombre o mujer. Un detalle curioso para regalar.\n\n- Material: bronce\n- Talla: 9 3/4",
-    fotos: [],
+    descripcion: "Caja de broma: al abrirla salta una mano dorada haciendo el gesto del dedo medio. La tapa dice \"Just for you\" y cierra con imanes. Un regalo divertido para un amigo con sentido del humor.\n\n- Medidas: 5 x 5 x 5 cm\n- Mecanismo: resorte, la mano salta al abrir\n- Cierre: tapa con imanes\n- Color: caja negra, mano dorada",
+    fotos: [f('midle finger 2.jpg', 1600, 1600), f('midle finger.jpeg', 800, 800), f('midle finger 2.png', 894, 806), f('midle finger 1.png', 800, 800), f('midle finger.jpg', 425, 419)],
     tono: 'foto',
   },
   {
