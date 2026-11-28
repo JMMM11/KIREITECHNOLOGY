@@ -11,8 +11,11 @@ export const CATEGORIAS = [
   { id: 'relojes', seccion: 'tecnologia', nombre: 'Relojes', frase: 'Inteligentes y analógicos, para hombre y dama', orden: 2, visible: true },
   { id: 'cargadores', seccion: 'tecnologia', nombre: 'Cargadores y power banks', frase: 'Energía para llevar', orden: 3, visible: false },
   { id: 'accesorios-pc', seccion: 'tecnologia', nombre: 'Accesorios', frase: 'Fundas para tus audífonos y más', orden: 4, visible: true },
-  { id: 'aroma', seccion: 'aroma', nombre: 'Aroma', frase: 'Perfumes y fragancias', orden: 5, visible: true },
-  { id: 'anime', seccion: 'anime', nombre: 'Anime', frase: 'Tecnología de Pokémon y tus series favoritas', orden: 6, visible: true },
+  { id: 'gaming', seccion: 'tecnologia', nombre: 'Gaming', frase: 'Controles y accesorios para jugar', orden: 5, visible: true },
+  { id: 'bocinas', seccion: 'tecnologia', nombre: 'Bocinas', frase: 'Sonido inalámbrico para llevar', orden: 6, visible: true },
+  { id: 'regalos', seccion: 'tecnologia', nombre: 'Regalos', frase: 'Detalles curiosos para sorprender', orden: 7, visible: true },
+  { id: 'aroma', seccion: 'aroma', nombre: 'Aroma', frase: 'Perfumes y fragancias', orden: 8, visible: true },
+  { id: 'anime', seccion: 'anime', nombre: 'Anime', frase: 'Tecnología de Pokémon y tus series favoritas', orden: 9, visible: true },
 ];
 
 export const ORDENES = [

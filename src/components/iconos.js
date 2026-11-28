@@ -5,6 +5,7 @@ import {
   ShieldCheck, Shop, CashCoin, Whatsapp, Envelope,
   GeoAlt, Clock, ArrowRight, ArrowLeft, XLg, PlusLg, DashLg, Trash3, ChevronDown, Funnel, Lightning, Sliders,
   Tools, Cpu, QuestionCircle, CalendarEvent, Telephone, Laptop, Instagram, Check2,
+  Controller, Speaker, Gift,
   Person, PersonCircle, BoxSeam, ShieldLock, BoxArrowRight, ChevronRight, XCircle,
 } from 'react-bootstrap-icons';
 import { IconoAroma, IconoAromaLleno } from './ui/IconoAroma.jsx';
@@ -14,6 +15,9 @@ export const ICONOS_CATEGORIA = {
   relojes: { de: Smartwatch, mov: 'sacudir' },
   cargadores: { de: BatteryCharging, mov: 'aparecer' },
   'accesorios-pc': { de: Mouse, mov: 'gota' },
+  gaming: { de: Controller, mov: 'sacudir' },
+  bocinas: { de: Speaker, mov: 'latido' },
+  regalos: { de: Gift, mov: 'aparecer' },
   aroma: { de: IconoAroma, mov: 'gota' },
   anime: { de: Heart, mov: 'latido' },
 };
