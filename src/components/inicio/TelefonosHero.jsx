@@ -1,17 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import Foto from '../ui/Foto.jsx';
-import { rutaWeb } from '../../lib/fotos.js';
+import { rutaFoto } from '../../lib/fotos.js';
+import { FOTOS_PORTADA } from '../../data/productos.js';
 import s from './TelefonosHero.module.css';
 
 const SECCIONES_MENU = ['Tecnología', 'Reparaciones', 'Aroma', 'Anime'];
-// Producto estrella en el teléfono derecho: sus fotos pasan solas en la pantalla 3D. Fijas aquí porque
-// el producto ya no está en el catálogo; las fotos siguen en Productos/.
-const gengar = { fotos: [
-  { src: 'Productos/Pokémon Series Clip-On Bluetooth Earphones MR37 gengar 2.png', ancho: 800, alto: 800 },
-  { src: 'Productos/Pokémon Series Clip-On Bluetooth Earphones MR37 Gengar 8.avif', ancho: 800, alto: 800 },
-  { src: 'Productos/Pokémon Series Clip-On Bluetooth Earphones MR37 gengar 3.png', ancho: 800, alto: 800 },
-] };
+// Producto estrella en el teléfono derecho: sus fotos pasan solas en la pantalla 3D.
+const gengar = { fotos: FOTOS_PORTADA };
 
 // Un móvil con marco de titanio, isla, botones laterales y brillo. Todo el tamaño interior va en cqw: escala con el ancho del marco.
 function Movil({ className, children }) {
@@ -40,7 +36,7 @@ export default function TelefonosHero() {
     const seguir = () => (visible && !document.hidden ? api?.arrancar() : api?.parar());
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; seguir(); });
     const mover = (e) => { const r = caja.current.getBoundingClientRect(); api?.puntero(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1); };
-    const opciones = { quieto: !!reducir, fotos: gengar.fotos.slice(0, 3).map((f) => `${import.meta.env.BASE_URL}${encodeURI(rutaWeb(f.src, 640))}`) };
+    const opciones = { quieto: !!reducir, fotos: gengar.fotos.slice(0, 3).map((f) => `${import.meta.env.BASE_URL}${encodeURI(rutaFoto(f.src, 640))}`) };
     import('./escenaTelefonos.js')
       .then((m) => m.crearTelefonos(lienzo.current, opciones))
       .then((a) => {

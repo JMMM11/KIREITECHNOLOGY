@@ -70,11 +70,12 @@ test('anime va de la mano de tecnología: los Pokémon salen en su categoría y 
 test('cada foto de producto y de portada existe', async () => {
   const { existsSync } = await import('node:fs');
   const { FOTOS_REPARACION, SERVICIOS, GRUPOS_SERVICIO } = await import('../src/data/servicios.js');
-  const fotos = [...PRODUCTOS.flatMap((p) => p.fotos ?? []), ...Object.values(FOTOS_REPARACION), ...[...GRUPOS_SERVICIO, ...SERVICIOS].map((x) => x.foto).filter(Boolean)];
+  const { FOTOS_PORTADA } = await import('../src/data/productos.js');
+  const fotos = [...PRODUCTOS.flatMap((p) => p.fotos ?? []), ...FOTOS_PORTADA, ...Object.values(FOTOS_REPARACION), ...[...GRUPOS_SERVICIO, ...SERVICIOS].map((x) => x.foto).filter(Boolean)];
   for (const f of fotos) assert.ok(existsSync(new URL(`../${f.src}`, import.meta.url)), `${f.src} no existe`);
-  // La tienda sirve las copias livianas: si falta una, corre scripts/fotos-web.py.
+  // Reparaciones y perfumes se sirven en copia liviana: si falta una, corre scripts/fotos-web.py. Productos/ va en original.
   const { anchosWeb, rutaWeb } = await import('../src/lib/fotos.js');
-  for (const f of fotos) {
+  for (const f of fotos.filter((x) => !x.src.startsWith('Productos/'))) {
     for (const w of anchosWeb(f.src)) assert.ok(existsSync(new URL(`../${rutaWeb(f.src, w)}`, import.meta.url)), `falta ${rutaWeb(f.src, w)}`);
   }
 });
@@ -102,7 +103,7 @@ test('datos de producto para Google: precio, rango y disponibilidad', async () =
   assert.deepEqual([gm2.offers['@type'], gm2.offers.price], ['Offer', '42.50']);
   const xt62 = datosProducto(porId('lenovo-xt62'));   // colores con el mismo precio: oferta simple
   assert.equal(xt62.offers.price, '22.50');
-  assert.ok(gm2.image[0].startsWith('https://') && gm2.image[0].includes('/Productos/web/'));
+  assert.ok(gm2.image[0].startsWith('https://') && gm2.image[0].includes('/Productos/') && !gm2.image[0].includes('/web/'));
   const solo = { ...porId('heart-buds'), variantes: undefined };   // sin colores: un solo precio
   assert.equal(datosProducto({ ...solo, precioCentavos: 10000 }).offers.availability, 'https://schema.org/BackOrder');
   assert.equal(datosProducto(solo).offers.price, '27.50');

@@ -9,7 +9,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 EXT = {'.jpg', '.jpeg', '.png', '.webp', '.avif'}
 hechas = 0
 
-for carpeta in ('Productos', 'reparaciones', 'perfumes'):
+# Productos/ no lleva copias: la tienda muestra sus originales.
+for carpeta in ('reparaciones', 'perfumes'):
     origen_dir = RAIZ / carpeta
     if not origen_dir.is_dir():
         continue

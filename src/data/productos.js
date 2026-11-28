@@ -33,12 +33,12 @@ export const PRODUCTOS = [
     id: 'heart-buds', nombre: 'Audífonos inalámbricos Heart Buds', nombreOriginal: 'Heart Buds Pink & Red Fashion', categoriaId: 'audifonos', marca: 'NOCCLILI',
     precioCentavos: 2750, precioAntesCentavos: null, stock: 2, estado: 'publicado', destacado: true, licencia: null,
     descripcion: "Heart Buds: audífonos inalámbricos Bluetooth en forma de corazón. Son abiertos, de clip: se enganchan a la oreja sin entrar al oído, así escuchas tu música sin dejar de oír lo que pasa alrededor.\n\n- Diseño: abiertos, de clip a la oreja\n- Control: táctil\n- Carga completa: en 1 hora\n- Sin cancelación de ruido ni control de volumen\n- Colores: rojo y rosado\n\nUn regalo original. Entrega inmediata.",
-    fotos: [f('Heart Buds.png', 665, 668), f('audifonos-corazon-rojo.jpg', 1198, 1183), f('Heart Buds (1).png', 320, 320), f('Heart Buds (2).jpeg', 321, 321), f('audifonos-corazon-rosa.jpg', 679, 751), f('Heart Buds (4).jpeg', 192, 192), f('audifonos-corazon.jpg', 1200, 675)],
+    fotos: [f('Heart Buds.png', 665, 668), f('audifonos-corazon-rojo.jpg', 1198, 1183), f('audifonos-corazon-rosa.jpg', 679, 751), f('audifonos-corazon.jpg', 1200, 675)],
     tono: 'foto',
     opcion: 'Color',
     variantes: [
       { id: 'rojo', nombre: 'Rojo', muestra: '#C0222B', stock: 1, foto: 0 },
-      { id: 'rosa', nombre: 'Rosado', muestra: '#F2C9C4', stock: 1, foto: 4 },
+      { id: 'rosa', nombre: 'Rosado', muestra: '#F2C9C4', stock: 1, foto: 2 },
     ],
   },
   {
@@ -57,7 +57,7 @@ export const PRODUCTOS = [
     id: 'control-pro-switch', nombre: 'Control inalámbrico Pro para Nintendo Switch', nombreOriginal: 'Switch Pro Gamepad Wireless Gaming Controller for Nintendo Switch', categoriaId: 'gaming', marca: 'VILCORN',
     precioCentavos: 4753, precioAntesCentavos: null, stock: 1, estado: 'publicado', destacado: true, licencia: null,
     descripcion: "Control inalámbrico tipo Pro de VILCORN para Nintendo Switch, con diseño de aventura. También funciona en celular, Mac y PC, por Bluetooth o con cable.\n\n- Compatible: Nintendo Switch, Switch OLED y Switch Lite, Android, iOS (13, 14 y 15), Mac y PC (Steam)\n- Conexión: Bluetooth 5.0 o cable USB\n- Giroscopio: de 6 ejes\n- Vibración: doble motor\n- Función TURBO\n- Encendido de la consola con un botón\n- Joysticks 3D, gatillos con textura y agarre antideslizante\n- Batería: 400 mAh, carga en unas 2 horas y dura unas 12 horas\n- Incluye: control, cable de carga y manual\n\nQueda 1 unidad: escríbenos por WhatsApp para confirmar el color.",
-    fotos: [f('Switch Pro Gamepad 6.png', 727, 767), f('Switch Pro Gamepad 7.png', 407, 427), f('Switch Pro Gamepad 2.png', 762, 762), f('Switch Pro Gamepad 3.png', 757, 760), f('Switch Pro Gamepad 4.png', 761, 761), f('Switch Pro Gamepad 5.png', 762, 761)],
+    fotos: [f('Switch Pro Gamepad 6.png', 727, 767), f('Switch Pro Gamepad 2.png', 762, 762), f('Switch Pro Gamepad 3.png', 757, 760), f('Switch Pro Gamepad 4.png', 761, 761), f('Switch Pro Gamepad 5.png', 762, 761)],
     tono: 'foto',
   },
   {
@@ -90,7 +90,7 @@ export const PRODUCTOS = [
     id: 'smartwatch-147-fitness', nombre: "Reloj inteligente LIGE 1.47\"", nombreOriginal: 'Smart Watch 1.47-inch Fitness (Pink mesh belt & Black silicone)', categoriaId: 'relojes', marca: 'LIGE',
     precioCentavos: 5250, precioAntesCentavos: null, stock: 2, estado: 'publicado', destacado: false, licencia: null,
     descripcion: "Reloj inteligente LIGE con pantalla táctil cuadrada de 1.47 pulgadas, para entrenar y cuidar tu salud. Te avisa de tus notificaciones; no hace llamadas.\n\n- Pantalla: IPS cuadrada de 1.47 pulgadas, 172 x 320, táctil y antihuellas\n- Salud: ritmo cardíaco, oxígeno en sangre, sueño y salud femenina\n- Deporte: más de 100 modos\n- Además: notificaciones, alarma y cronómetro\n- Bluetooth: 5.3\n- Batería: 180 mAh, de 3 a 5 días, carga magnética\n- Resistencia al agua: IP68\n- Medidas: 45 x 26.45 x 11.2 mm\n- App: Dee Fit (iOS 9 o más, Android 4.4 o más)\n- Opciones: malla rosada o silicona negra\n- Incluye: reloj, cable de carga, manual y caja",
-    fotos: [f('Smart Watch 1.47-inch Fitness  (Pink mesh belt & Black silicone) (1).png', 760, 752), f('Smart Watch 1.47-inch Fitness  (Pink mesh belt & Black silicone) (2).png', 761, 757), f('Reloj de dama}.avif', 220, 220), f('Reloj de hombre.avif', 220, 220)],
+    fotos: [f('Smart Watch 1.47-inch Fitness  (Pink mesh belt & Black silicone) (1).png', 760, 752), f('Smart Watch 1.47-inch Fitness  (Pink mesh belt & Black silicone) (2).png', 761, 757)],
     tono: 'foto',
     opcion: 'Correa',
     variantes: [
@@ -102,7 +102,7 @@ export const PRODUCTOS = [
     id: 'olevs-esfera-azul', nombre: 'Reloj OLEVS 3646 de hombre, esfera azul', nombreOriginal: "OLEVS 3646 Men's Watches Silver (Azul)", categoriaId: 'relojes', marca: 'OLEVS',
     precioCentavos: 3195, precioAntesCentavos: null, stock: 1, estado: 'publicado', destacado: false, licencia: null,
     descripcion: "Reloj OLEVS 3646 de hombre, analógico de cuarzo, plateado con esfera azul y correa de acero inoxidable. No es inteligente: es un reloj clásico para vestir, con fecha y día de la semana.\n\n- Mecanismo: cuarzo\n- Esfera: redonda, azul, con fecha y día de la semana\n- Grosor: 11 mm\n- Correa: acero inoxidable plateado, cierre plegable con seguro\n- Vidrio: con recubrimiento\n- Resistencia al agua: 3 bar (salpicaduras y lluvia)\n- Peso: 120 g\n- Incluye: caja",
-    fotos: [f("OLEVS 3646 Men's Watches Silver (Azul).png", 662, 663), f('REloj olev.avif', 220, 220)],
+    fotos: [f("OLEVS 3646 Men's Watches Silver (Azul).png", 662, 663)],
     tono: 'foto',
   },
   {
@@ -177,7 +177,7 @@ export const PRODUCTOS = [
     id: 'caja-regalo-dedo-medio', nombre: 'Caja sorpresa "dedo medio"', nombreOriginal: 'Middle Finger Gift Box', categoriaId: 'regalos',
     precioCentavos: 1493, precioAntesCentavos: null, stock: 2, estado: 'publicado', destacado: false, licencia: null,
     descripcion: "Caja de broma: al abrirla salta una mano dorada haciendo el gesto del dedo medio. La tapa dice \"Just for you\" y cierra con imanes. Un regalo gracioso o un adorno para el escritorio.\n\n- Medidas: 5 x 5 x 5 cm\n- Material: plástico\n- Mecanismo: resorte, la mano salta al abrir\n- Cierre: tapa con imanes\n- Color: caja negra, mano dorada\n- Edad: 14 años en adelante",
-    fotos: [f('midle finger 2.jpg', 1600, 1600), f('midle finger.jpeg', 800, 800), f('midle finger 2.png', 894, 806), f('midle finger 1.png', 800, 800), f('midle finger.jpg', 425, 419)],
+    fotos: [f('midle finger 2.jpg', 1600, 1600), f('midle finger.jpeg', 800, 800), f('midle finger 2.png', 894, 806), f('midle finger 1.png', 800, 800)],
     tono: 'foto',
   },
   {
@@ -361,4 +361,12 @@ export const PRODUCTOS = [
     descripcion: "Atrevido: notas frescas, especiadas y de madera.\n\n- Familia: Frescas y acuáticas\n- Tipo: Fresco especiado amaderado\n- Para: Hombre\n- Presentación: Frasco azul con textura dorada, león y corona",
     fotos: [{ src: 'perfumes/63.png', ancho: 1080, alto: 1080 }], tono: 'foto',
   },
+];
+
+// Fotos del teléfono de la portada (los audífonos Gengar MR37, que ya no están en el catálogo).
+// scripts/compilar.mjs las publica junto con las de los productos.
+export const FOTOS_PORTADA = [
+  f('Pokémon Series Clip-On Bluetooth Earphones MR37 gengar 2.png', 800, 800),
+  f('Pokémon Series Clip-On Bluetooth Earphones MR37 Gengar 8.avif', 800, 800),
+  f('Pokémon Series Clip-On Bluetooth Earphones MR37 gengar 3.png', 800, 800),
 ];
