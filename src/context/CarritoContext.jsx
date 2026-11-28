@@ -13,6 +13,8 @@ const leer = () => {
 export const variantesDe = (p) => p.variantes ?? [{ id: 'unica', nombre: '', stock: p.stock ?? null }];
 // Máximo 10 por línea: así el selector de cantidad no revela cuántas unidades hay.
 export const topeCantidad = (stock) => (stock == null ? 10 : Math.min(stock, 10));
+// Unidades que se pueden vender de un color: el menor entre su stock y el del producto (null = sin contar).
+export const stockDe = (p, v) => { const n = [v?.stock, p?.stock].filter((x) => x != null); return n.length ? Math.min(...n) : null; };
 
 export function CarritoProvider({ children }) {
   const { productos } = useDatos();
@@ -30,11 +32,16 @@ export function CarritoProvider({ children }) {
     const v = variantesDe(p).find((x) => x.id === l.variante);
     const precio = v && precioDe(p, v);
     if (precio == null) return [];
+    // Sin unidades del producto o del color no se vende (las reglas lo rechazarían igual).
+    const tope = topeCantidad(stockDe(p, v));
+    if (tope === 0) return [];
     const foto = p.fotos[v.foto ?? 0] ?? null;
     return [{
       clave: `${p.id}:${v.id}`, productoId: p.id, variante: v.id, varianteNombre: v.nombre,
-      nombre: p.nombre, precio, cantidad: l.cantidad, foto, tono: p.tono,
-      tope: topeCantidad(v.stock ?? p.stock), ejemplo: !!p.ejemplo,
+      // Posición del color en el producto (-1 = sin colores): la piden las reglas para revisar precio y stock.
+      vi: p.variantes ? p.variantes.findIndex((x) => x.id === v.id) : -1,
+      nombre: p.nombre, precio, cantidad: Math.min(l.cantidad, tope), foto, tono: p.tono,
+      tope, ejemplo: !!p.ejemplo, porPedido: stockDe(p, v) == null,
     }];
   }), [lineas, productos]);
 
@@ -42,7 +49,7 @@ export function CarritoProvider({ children }) {
     setLineas((ls) => {
       const p = productos.find((x) => x.id === productoId);
       const v = variantesDe(p).find((x) => x.id === variante);
-      const tope = topeCantidad(v?.stock ?? p?.stock);
+      const tope = topeCantidad(stockDe(p, v));
       const existente = ls.find((l) => l.productoId === productoId && l.variante === variante);
       if (existente) return ls.map((l) => (l === existente ? { ...l, cantidad: Math.min(tope, l.cantidad + cantidad) } : l));
       return [...ls, { productoId, variante, cantidad: Math.min(tope, cantidad) }];

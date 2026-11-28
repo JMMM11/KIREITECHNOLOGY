@@ -54,7 +54,7 @@ export const AYUDA = [
       'Para realizar pedidos en la tienda puedes escribir a nuestro WhatsApp y seguir estos pasos:',
       ...SITIO.pasosPedido.map((p, i) => `${i + 1}. ${p}`),
       SITIO.tiempoPorPedido,
-      `Los productos de más de ${formatoPrecio(SITIO.porPedidoDesde)} se traen por pedido.`,
+      'Se traen por pedido los productos que no tenemos en existencia: la página del producto lo indica.',
     ],
   },
   {
@@ -205,7 +205,7 @@ export const LEGAL = [
       `Disponible en pedidos desde ${formatoPrecio(TARIFAS.contraEntregaMinimo)}, con un cargo de ${formatoPrecio(TARIFAS.contraEntregaCargo)}. Si además es a domicilio, se suman los dos cargos.`,
       '## Tiempos',
       'Los productos en existencia se entregan en cuanto coordinamos por WhatsApp. Los tiempos son estimados y pueden variar por clima, tráfico u otras causas fuera de nuestro control; si hay un retraso, te avisamos.',
-      `Productos por pedido (los de más de ${formatoPrecio(SITIO.porPedidoDesde)}): ${SITIO.tiempoPorPedido}`,
+      `Productos por pedido (los que no tenemos en existencia): ${SITIO.tiempoPorPedido}`,
       '## Seguimiento',
       'Cada pedido tiene un número (por ejemplo, KT-1001). Si creaste una cuenta, ves el estado en Mi cuenta > Mis pedidos: recibido, confirmado, enviado y entregado. Si compraste sin cuenta, escríbenos por WhatsApp con tu número de pedido.',
       'Última actualización: noviembre 2026.',

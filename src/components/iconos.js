@@ -33,6 +33,10 @@ export const ICONOS_ESTADO = {
   entregado: { de: CheckCircleFill, mov: 'giro', texto: 'Entregado', lleno: true },
   cancelado: { de: XCircle, mov: 'sacudir', texto: 'Cancelado' },
   ejemplo: { de: InfoCircle, mov: 'aparecer', texto: 'Ejemplo' },
+  // Estado del pago (aparte del estado del pedido).
+  'pago-pendiente': { de: Clock, mov: 'latido', texto: 'Pago pendiente' },
+  'pago-pagado': { de: CheckCircleFill, mov: 'giro', texto: 'Pagado', lleno: true },
+  'pago-rechazado': { de: XCircle, mov: 'sacudir', texto: 'Pago rechazado' },
 };
 
 export const ICONOS_NAV = {

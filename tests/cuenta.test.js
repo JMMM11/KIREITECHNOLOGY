@@ -26,10 +26,12 @@ test('fecha de pedido recién creado sin hora del servidor', () => {
 });
 
 test('sin Firebase el pedido queda local y empieza en recibido', async () => {
-  const p = await crearPedido({ cliente: { nombre: 'Ana', telefono: '61234567' }, entrega: 'retiro', pago: 'linea', items: [{ productoId: 'x', cantidad: 1, precioCentavos: 1000 }], totales: { subtotal: 1000, total: 1000 } });
+  const p = await crearPedido({ cliente: { nombre: 'Ana', telefono: '61234567' }, entrega: 'retiro', pago: 'linea', items: [{ productoId: 'lenovo-gm2-pro', variante: 'unica', vi: -1, nombre: 'Lenovo GM2 Pro', cantidad: 1, precioCentavos: 4250 }] });
+  assert.equal(p.pagoEstado, 'pendiente');
+  assert.equal(p.totalCentavos, 4250);
   assert.equal(p.estado, 'recibido');
   assert.equal(p.local, true);
   assert.equal(p.uid, null);
   assert.equal(p.id, `KT-${p.numero}`);
-  await assert.rejects(crearPedido({ items: [], totales: {} }));
+  await assert.rejects(crearPedido({ items: [] }));
 });

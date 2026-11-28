@@ -42,8 +42,6 @@ export const SITIO = {
   versionTerminos: '2026-11',
   // UID del dueño: el único que da acceso al panel a otras personas. Debe coincidir con firestore.rules.
   duenoUid: 'SiAnST1DF5RATL2pq75ehocMwD73',
-  // Productos de más de este monto (centavos) se traen por pedido. Datos de la imagen de pedidos del dueño.
-  porPedidoDesde: 6000,
   porPedido: 'Producto por pedido: se reserva abonando el 50% por Yappy (@kireitechnology) y llega en 15 días, sin contar fines de semana. El saldo se paga al entregarlo.',
 };
 

@@ -9,8 +9,8 @@ export function datosProducto(p) {
   const url = `${SITIO.url}/producto/${p.slug ?? p.id}`;
   const imagenes = (p.fotos ?? []).map((f) => (/^https?:/.test(f.src) ? f.src : `${SITIO.url}/${encodeURI(rutaFoto(f.src, 1280))}`));
   const precios = (p.variantes?.length ? p.variantes.map((v) => precioDe(p, v)) : [p.precioCentavos]).filter((x) => x != null);
-  // Agotado; por pedido (más de SITIO.porPedidoDesde, llega en días); o en existencia.
-  const disponibilidad = p.stock === 0 ? 'OutOfStock' : Math.min(...precios) > SITIO.porPedidoDesde ? 'BackOrder' : 'InStock';
+  // Agotado; por pedido (sin unidades contadas: se trae y llega en días); o en existencia.
+  const disponibilidad = p.stock === 0 ? 'OutOfStock' : p.stock == null ? 'BackOrder' : 'InStock';
   const oferta = { priceCurrency: 'USD', availability: `https://schema.org/${disponibilidad}`, url, seller: { '@type': 'Organization', name: SITIO.nombre } };
   return {
     '@context': 'https://schema.org',

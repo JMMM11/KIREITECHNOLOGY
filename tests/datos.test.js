@@ -105,7 +105,7 @@ test('datos de producto para Google: precio, rango y disponibilidad', async () =
   assert.equal(xt62.offers.price, '22.50');
   assert.ok(gm2.image[0].startsWith('https://') && gm2.image[0].includes('/Productos/') && !gm2.image[0].includes('/web/'));
   const solo = { ...porId('heart-buds'), variantes: undefined };   // sin colores: un solo precio
-  assert.equal(datosProducto({ ...solo, precioCentavos: 10000 }).offers.availability, 'https://schema.org/BackOrder');
+  assert.equal(datosProducto({ ...solo, stock: null }).offers.availability, 'https://schema.org/BackOrder');   // sin unidades contadas: por pedido
   assert.equal(datosProducto(solo).offers.price, '27.50');
   assert.equal(datosProducto({ ...solo, precioCentavos: null }).offers, undefined);   // precio [pendiente]: sin oferta
   assert.equal(datosProducto({ ...solo, stock: 0 }).offers.availability, 'https://schema.org/OutOfStock');

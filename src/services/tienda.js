@@ -2,9 +2,10 @@
 // Los componentes no se enteran de la diferencia.
 import { PRODUCTOS } from '../data/productos.js';
 import { CATEGORIAS } from '../data/catalogos.js';
-import { SITIO } from '../data/sitio.js';
+import { SITIO, TARIFAS } from '../data/sitio.js';
 import { ESTADOS_EJEMPLO, PEDIDOS_EJEMPLO } from '../data/productosEjemplo.js';
-import { armarPedido, idPedido, siguienteNumero } from '../lib/pedidos.js';
+import { armarPedido, idPedido, lineasInvalidas, siguienteNumero } from '../lib/pedidos.js';
+import { calcularTotales } from '../lib/totales.js';
 import { datosCita } from '../lib/cita.js';
 import { quedanPocas } from '../lib/catalogo.js';
 import { aplicarConfiguracion, configInicial, guardarLocal } from '../lib/configuracion.js';
@@ -88,14 +89,26 @@ let consecutivo = 1000;
 // Con Firebase todo pedido queda en la colección "pedidos" con un número que no se repite (services/pedidos.js).
 // Con sesión lleva el uid del cliente y aparece en Mis pedidos.
 // Los totales vienen del navegador: las reglas solo revisan que cuadren y la tienda los confirma por WhatsApp.
+// Antes de guardar: configuración al día, totales recalculados aquí (no los que mostró la pantalla) y cada línea
+// revisada contra el producto leído del servidor. firestore.rules vuelve a exigir todo eso al guardar.
+// Lanza un Error con codigo 'cambio' si algún precio o stock cambió, para que el checkout lo explique.
 export async function crearPedido(entrada) {
-  const datos = armarPedido(entrada);
+  await cargarConfiguracion().catch(() => {});
+  const totales = calcularTotales(entrada.items.map((i) => ({ precio: i.precioCentavos, cantidad: i.cantidad })), entrada.entrega, entrada.pago, TARIFAS);
+  const datos = armarPedido({ ...entrada, totales });
   if (!conFirebase) {
+    revisarLineas(datos.items, PRODUCTOS);
     consecutivo = siguienteNumero(consecutivo);
     return { ...datos, id: idPedido(consecutivo), numero: consecutivo, creadoEn: new Date().toISOString(), local: true };
   }
-  const [{ db }, { guardarPedido }] = await Promise.all([import('./firebase.js'), import('./pedidos.js')]);
+  const [{ db }, { guardarPedido, productosActuales }] = await Promise.all([import('./firebase.js'), import('./pedidos.js')]);
+  revisarLineas(datos.items, await productosActuales(db, datos.items.map((i) => i.productoId)));
   return guardarPedido(db, datos);
+}
+
+function revisarLineas(items, productos) {
+  const malas = lineasInvalidas(items, productos);
+  if (malas.length) throw Object.assign(new Error(`Cambió el precio o ya no quedan unidades de: ${malas.join(', ')}.`), { codigo: 'cambio', productos: malas });
 }
 
 // Con Firebase se guarda en "citas" (las reglas validan los campos y solo el administrador las lee).

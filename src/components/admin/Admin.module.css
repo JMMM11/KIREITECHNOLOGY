@@ -99,3 +99,8 @@
 @media (max-width: 640px) {
   .spec { grid-template-columns: 1fr; padding-bottom: 10px; border-bottom: 1px solid var(--borde); }
 }
+
+/* Pedidos: estado y pago juntos; historial de cambios. Filas que hacen lugar en el celular. */
+.insignias { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.historial { display: grid; gap: 4px; margin-top: 6px; padding-left: 18px; }
+.fila { flex-wrap: wrap; }

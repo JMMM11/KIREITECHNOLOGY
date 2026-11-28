@@ -123,40 +123,102 @@ service cloud.firestore {
     // La forma debe coincidir con armarPedido (src/lib/pedidos.js).
     function clienteValido(c) {
       return c is map
-        && c.keys().hasAll(['nombre', 'telefono', 'correo', 'direccion'])
-        && c.keys().hasOnly(['nombre', 'telefono', 'correo', 'direccion'])
+        && c.keys().toSet() == ['nombre', 'telefono', 'correo', 'direccion'].toSet()
         && texto(c.nombre, 2, 80) && texto(c.telefono, 7, 20) && texto(c.correo, 0, 120) && texto(c.direccion, 0, 300);
     }
+    // Precios y stock: el navegador no decide nada. Cada línea se compara con su producto en Firestore
+    // (publicado, mismo precio del color elegido, unidades suficientes) y el subtotal se suma aquí.
+    // Las reglas no tienen bucles ni pasan de 1000 expresiones: por eso un pedido lleva hasta 3 productos distintos
+    // (MAX_ITEMS en src/lib/pedidos.js), revisados uno a uno.
+    // Las reglas cortan a las 1000 expresiones por pedido y cada uso de un argumento lo vuelve a evaluar: por eso
+    // se usa cada dato lo menos posible. Debe coincidir con lineasInvalidas (src/lib/pedidos.js).
+    function colorValido(l, v, base) {
+      return v.id == l.variante
+        && (v.get('stock', null) == null || v.stock >= l.cantidad)
+        && l.precioCentavos == (v.get('precioCentavos', null) == null ? base : v.precioCentavos);
+    }
+    // l.size() == 8: las 8 claves de armarPedido (los tipos se comprueban al compararlas), sin campos de más.
+    function lineaContra(l, p) {
+      return l.size() == 8 && l.cantidad >= 1 && l.cantidad <= 10
+        && p.estado == 'publicado'
+        && (p.get('stock', null) == null || p.stock >= l.cantidad)
+        && (l.vi == -1
+          ? p.get('variantes', []).size() == 0 && l.precioCentavos == p.precioCentavos
+          : l.vi >= 0 && colorValido(l, p.variantes[l.vi], p.get('precioCentavos', null)));
+    }
+    function lineaValida(l) {
+      return lineaContra(l, get(/databases/$(database)/documents/productos/$(l.productoId)).data);
+    }
+    function lineasValidas(items) {
+      return items.size() >= 1 && items.size() <= 3
+        && lineaValida(items[0])
+        && (items.size() < 2 || lineaValida(items[1]))
+        && (items.size() < 3 || lineaValida(items[2]));
+    }
+    function importeN(items, n) {
+      return items.size() > n ? items[n].precioCentavos * items[n].cantidad : 0;
+    }
+    function subtotal(items) {
+      return importeN(items, 0) + importeN(items, 1) + importeN(items, 2);
+    }
+    // Tarifas de configuracion/tienda; sin documento, las de la tienda hoy (TARIFAS en src/data/sitio.js).
+    function tarifas() {
+      let ruta = /databases/$(database)/documents/configuracion/tienda;
+      return exists(ruta)
+        ? get(ruta).data.tarifas
+        : { 'envioDomicilio': 500, 'envioPuntoEncuentro': null, 'contraEntregaMinimo': 3000, 'contraEntregaCargo': 500 };
+    }
+    function facturaValida(f) {
+      return f == null || (f is map && f.keys().hasOnly(['nombre', 'documento']) && texto(f.nombre, 2, 120) && texto(f.documento, 3, 30));
+    }
     function pedidoValido(id, d) {
-      return d.keys().hasAll(['uid', 'numero', 'estado', 'creadoEn', 'cliente', 'entrega', 'pago', 'nota', 'items',
-          'subtotalCentavos', 'envioCentavos', 'cargoContraEntregaCentavos', 'totalCentavos', 'consentimiento'])
-        && d.keys().hasOnly(['uid', 'numero', 'estado', 'creadoEn', 'cliente', 'entrega', 'pago', 'nota', 'items',
-          'subtotalCentavos', 'envioCentavos', 'cargoContraEntregaCentavos', 'totalCentavos', 'consentimiento'])
-        && texto(d.consentimiento, 1, 20)
+      let items = d.items;
+      let t = tarifas();
+      let envio = d.entrega == 'domicilio' ? t.envioDomicilio : d.entrega == 'punto_encuentro' ? t.envioPuntoEncuentro : 0;
+      return d.keys().toSet() == ['uid', 'numero', 'estado', 'creadoEn', 'cliente', 'entrega', 'pago', 'pagoEstado', 'nota', 'items',
+          'subtotalCentavos', 'envioCentavos', 'cargoContraEntregaCentavos', 'totalCentavos', 'consentimiento', 'terminos', 'aceptadoEn', 'factura'].toSet()
+        && texto(d.consentimiento, 1, 20) && texto(d.terminos, 1, 20) && d.aceptadoEn == request.time
         && (d.uid == null || esDueno(d.uid))
         && d.numero == getAfter(rutaContador()).data.ultimo
         && id == 'KT-' + string(d.numero)
         && d.estado == 'recibido'
+        && d.pagoEstado == 'pendiente'
         && d.creadoEn == request.time
         && clienteValido(d.cliente)
         && d.entrega in ['retiro', 'punto_encuentro', 'domicilio']
-        && d.pago in ['linea', 'contra_entrega']
+        && d.pago in ['linea', 'transferencia', 'contra_entrega']
         && (d.entrega == 'domicilio' ? d.cliente.direccion.size() >= 1 : d.cliente.direccion == '')
         && texto(d.nota, 0, 500)
-        && d.items is list && d.items.size() >= 1 && d.items.size() <= 30
-        && centavos(d.subtotalCentavos) && d.subtotalCentavos > 0
-        && (d.envioCentavos == null || centavos(d.envioCentavos))
-        && centavos(d.cargoContraEntregaCentavos)
+        && facturaValida(d.factura)
+        && items is list && lineasValidas(items)
+        && d.subtotalCentavos is int && d.subtotalCentavos > 0 && d.subtotalCentavos == subtotal(items)
+        && d.envioCentavos == envio
+        && (d.pago == 'contra_entrega'
+          ? d.subtotalCentavos >= t.contraEntregaMinimo && d.cargoContraEntregaCentavos == t.contraEntregaCargo
+          : d.cargoContraEntregaCentavos == 0)
         && d.totalCentavos == d.subtotalCentavos + (d.envioCentavos == null ? 0 : d.envioCentavos) + d.cargoContraEntregaCentavos;
+    }
+
+    // Historial de cambios: solo crece de a una entrada y nunca se reescribe lo anterior.
+    function historialCrece(antes, despues) {
+      return despues is list && despues.size() == antes.size() + 1 && despues.size() <= 100
+        && despues.hasAll(antes)
+        && despues[antes.size()].keys().hasOnly(['estado', 'pagoEstado', 'en', 'por'])
+        && despues[antes.size()].estado == request.resource.data.estado
+        && despues[antes.size()].pagoEstado == request.resource.data.pagoEstado
+        && despues[antes.size()].en is timestamp
+        && despues[antes.size()].por == request.auth.uid;
     }
 
     match /pedidos/{id} {
       allow read: if esAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
       allow create: if pedidoValido(id, request.resource.data);
       allow update: if esAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'seguimiento', 'actualizadoEn'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'pagoEstado', 'seguimiento', 'actualizadoEn', 'historial'])
         && request.resource.data.estado in ['recibido', 'confirmado', 'enviado', 'entregado', 'cancelado']
+        && request.resource.data.pagoEstado in ['pendiente', 'pagado', 'rechazado']
         && texto(request.resource.data.get('seguimiento', ''), 0, 300)
+        && historialCrece(resource.data.get('historial', []), request.resource.data.historial)
         && request.resource.data.actualizadoEn == request.time;
       allow delete: if false;
     }
