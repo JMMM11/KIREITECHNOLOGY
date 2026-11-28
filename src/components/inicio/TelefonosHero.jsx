@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import Foto from '../ui/Foto.jsx';
-import { PRODUCTOS } from '../../data/productos.js';
 import { rutaWeb } from '../../lib/fotos.js';
 import s from './TelefonosHero.module.css';
 
 const SECCIONES_MENU = ['Tecnología', 'Reparaciones', 'Aroma', 'Anime'];
-// Producto estrella en el teléfono derecho: sus primeras fotos pasan solas en la pantalla 3D.
-const gengar = PRODUCTOS.find((p) => p.id === 'pokemon-mr37-gengar');
+// Producto estrella en el teléfono derecho: sus fotos pasan solas en la pantalla 3D. Fijas aquí porque
+// el producto ya no está en el catálogo; las fotos siguen en Productos/.
+const gengar = { fotos: [
+  { src: 'Productos/Pokémon Series Clip-On Bluetooth Earphones MR37 gengar 2.png', ancho: 800, alto: 800 },
+  { src: 'Productos/Pokémon Series Clip-On Bluetooth Earphones MR37 Gengar 8.avif', ancho: 800, alto: 800 },
+  { src: 'Productos/Pokémon Series Clip-On Bluetooth Earphones MR37 gengar 3.png', ancho: 800, alto: 800 },
+] };
 
 // Un móvil con marco de titanio, isla, botones laterales y brillo. Todo el tamaño interior va en cqw: escala con el ancho del marco.
 function Movil({ className, children }) {
