@@ -127,9 +127,9 @@ export const PRODUCTOS = [
     tono: 'foto',
   },
   {
-    id: 'reloj-dama-sencillo', nombre: 'Reloj de dama sencillo', nombreOriginal: 'Luxury Ladies Fashion Quartz Watch Simple (Rosa y Negro)', categoriaId: 'relojes',
+    id: 'reloj-dama-sencillo', nombre: 'Reloj de dama rectangular dorado', nombreOriginal: 'Luxury Ladies Fashion Quartz Watch Simple Scale Square Quality Gold Plated Women Watches Business Stainless Steel Folding Clock (Rosa y Negro)', categoriaId: 'relojes',
     precioCentavos: 1250, precioAntesCentavos: null, stock: 2, estado: 'publicado', destacado: false, licencia: null,
-    descripcion: "Reloj de dama de cuarzo, de diseño sencillo y elegante.\n\n- Mecanismo: cuarzo\n- Colores: rosa y negro",
+    descripcion: "Reloj de dama de cuarzo con caja rectangular bañada en oro y correa de acero inoxidable. Fino y ligero, elegante para la oficina o para salir.\n\n- Mecanismo: cuarzo, batería incluida\n- Caja: rectangular, bañada en oro\n- Esfera: 28 mm\n- Grosor: 11 mm\n- Correa: acero inoxidable, 14 mm de ancho y 21 cm de largo, con cierre plegable\n- Colores: rosa y negro",
     fotos: [],
     tono: 'foto',
     opcion: 'Color',
