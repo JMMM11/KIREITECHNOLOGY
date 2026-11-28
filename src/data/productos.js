@@ -163,7 +163,7 @@ export const PRODUCTOS = [
     id: 'funda-airpods-pro-3-pokebola', nombre: 'Funda Pokébola para AirPods Pro 3', nombreOriginal: 'For Airpods Pro 3 Case 2025, Pokemon Ball Silicone Earphone', categoriaId: 'accesorios-pc', tambienEn: ['anime'],
     precioCentavos: 1013, precioAntesCentavos: null, stock: 2, estado: 'publicado', destacado: false, licencia: null,
     descripcion: "Funda de silicona con diseño de Pokébola para el estuche de los AirPods Pro 3. Suave y flexible, protege de golpes y rayones sin hacerlo voluminoso.\n\n- Compatible: AirPods Pro 3 (2025)\n- Material: silicona\n- Diseño: Pokébola\n- Sin empaque\n\nRevisa que tus audífonos sean AirPods Pro 3 antes de pedirla.",
-    fotos: [f('For Airpods Pro 3 Case 2025,Pokemon Ball Silicone (4).png', 777, 761), f('For Airpods Pro 3 Case 2025,Pokemon Ball Silicone.png', 755, 757), f('For Airpods Pro 3 Case 2025,Pokemon Ball Silicone (2).png', 755, 757), f('For Airpods Pro 3 Case 2025,Pokemon Ball Silicone (3).png', 757, 757), f('For Airpods Pro 3 Case 2025,Pokemon Ball Silicone (5).png', 756, 762), f('For Airpods Pro 3 Case 2025,Pokemon Ball Silicone (1).png', 752, 753)],
+    fotos: [f('For Airpods Pro 3 Case 2025,Pokemon Ball Silicone (4).png', 777, 761), f('For Airpods Pro 3 Case 2025,Pokemon Ball Silicone.png', 755, 757), f('For Airpods Pro 3 Case 2025,Pokemon Ball Silicone (3).png', 757, 757), f('For Airpods Pro 3 Case 2025,Pokemon Ball Silicone (5).png', 756, 762), f('For Airpods Pro 3 Case 2025,Pokemon Ball Silicone (1).png', 752, 753)],
     tono: 'foto',
   },
   {

@@ -14,8 +14,10 @@ process.env.BASE_PATH ??= pages ? '/KIREITECHNOLOGY/' : '/';
 const salida = process.env.SALIDA ?? (pages ? '_pages' : 'dist');
 await build({ build: { outDir: `../${salida}`, emptyOutDir: true } });
 
-// Solo las copias livianas (web/) de las fotos: los originales no se publican.
+// Copias livianas (web/) de todas las fotos, más los originales de Productos/ que usa algún producto
+// (la tienda los muestra tal cual; el resto de la carpeta, como capturas de proveedores, no se publica).
 for (const carpeta of ['Productos', 'reparaciones', 'perfumes']) cpSync(`${carpeta}/web`, `${salida}/${carpeta}/web`, { recursive: true });
+for (const src of new Set(PRODUCTOS.flatMap((p) => p.fotos ?? []).map((f) => f.src).filter((s) => s.startsWith('Productos/')))) copyFileSync(src, `${salida}/${src}`);
 // GitHub Pages responde 404.html a las rutas que no son archivos: así /producto/x abre la tienda.
 copyFileSync(`${salida}/index.html`, `${salida}/404.html`);
 
