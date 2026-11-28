@@ -84,3 +84,8 @@ textarea.entrada { min-height: 112px; resize: vertical; }
 .entrada-prefijo:has(.entrada[aria-invalid="true"]) { border-color: var(--error); }
 .entrada-prefijo:focus-within { outline: 3px solid var(--foco); outline-offset: 1px; border-color: var(--foco); }
 .entrada-prefijo .entrada:focus-visible { outline: none; }
+.entrada-clave { position: relative; }
+.entrada-clave .entrada { padding-right: 52px; }
+.ver-clave { position: absolute; top: 50%; right: 4px; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--radio-detalle); background: none; color: var(--texto-suave); cursor: pointer; }
+.ver-clave:hover { color: var(--texto); }
+.ver-clave:focus-visible { outline: 3px solid var(--foco); outline-offset: -2px; }

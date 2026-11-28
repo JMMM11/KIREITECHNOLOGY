@@ -6,7 +6,7 @@ import {
   GeoAlt, Clock, ArrowRight, ArrowLeft, XLg, PlusLg, DashLg, Trash3, ChevronDown, Funnel, Lightning, Sliders,
   Tools, Cpu, QuestionCircle, CalendarEvent, Telephone, Laptop, Instagram, Check2,
   Controller, Speaker, Gift,
-  Person, PersonCircle, BoxSeam, ShieldLock, BoxArrowRight, ChevronRight, XCircle,
+  Person, PersonCircle, BoxSeam, ShieldLock, BoxArrowRight, ChevronRight, XCircle, Eye, EyeSlash,
 } from 'react-bootstrap-icons';
 import { IconoAroma, IconoAromaLleno } from './ui/IconoAroma.jsx';
 
@@ -75,6 +75,8 @@ export const ICONOS = {
   mejorar: { de: Cpu, mov: 'latido' },
   tienda: { de: Shop, mov: 'gota' },
   info: { de: InfoCircle, mov: 'aparecer' },
+  verClave: { de: Eye, mov: 'aparecer' },
+  ocultarClave: { de: EyeSlash, mov: 'aparecer' },
   cuenta: { de: PersonCircle, mov: 'aparecer' },
   perfil: { de: Person, mov: 'aparecer' },
   pedidos: { de: BoxSeam, mov: 'gota' },
