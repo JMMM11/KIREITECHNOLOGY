@@ -43,6 +43,7 @@ test('una cuenta no ve el pedido de otra ni entra al panel', async ({ browser })
   await ana.getByRole('button', { name: /Continuar a entrega/ }).click();
   await ana.getByRole('button', { name: /Continuar a pago/ }).click();
   await ana.getByRole('checkbox', { name: /acepto que Kirei Technology/i }).check();
+  await ana.getByRole('checkbox', { name: /Acepto los términos y condiciones/i }).check();
   const ventana = ana.context().waitForEvent('page');
   await ana.getByRole('button', { name: /Enviar pedido/ }).click();
   await (await ventana).close();
@@ -130,4 +131,94 @@ test('el admin llena las especificaciones como tabla y la tienda las muestra', a
   expect((await doc.json()).fields.descripcion.stringValue).toBe('Producto de prueba.\n\n- Bluetooth: 5.3\n- Batería: 6 horas por carga');
   await admin.goto('/producto/audifonos-prueba');
   await expect(admin.getByRole('row', { name: /Bluetooth\s*5\.3/ })).toBeVisible();
+});
+
+async function uidDe(page) {
+  return page.evaluate(async () => {
+    const db = await new Promise((listo) => { const r = indexedDB.open('firebaseLocalStorageDb'); r.onsuccess = () => listo(r.result); });
+    const todo = await new Promise((listo) => { const q = db.transaction('firebaseLocalStorage').objectStore('firebaseLocalStorage').getAll(); q.onsuccess = () => listo(q.result); });
+    return todo.find((x) => x.value?.stsTokenManager)?.value.uid;
+  });
+}
+
+test('transferencia de punta a punta: el admin configura la cuenta, el cliente la ve, el admin marca pagado y se descuenta el stock', async ({ browser }) => {
+  // Producto con colores y stock contado.
+  await (await browser.newContext()).request.patch(`${FIRESTORE}/productos/bocina-prueba`, {
+    headers: DUENO_EMULADOR,
+    data: { fields: {
+      nombre: { stringValue: 'Bocina de prueba' }, categoriaId: { stringValue: 'bocinas' }, precioCentavos: { integerValue: '6175' },
+      estado: { stringValue: 'publicado' }, descripcion: { stringValue: 'Bocina.' }, fotos: { arrayValue: {} }, stock: { integerValue: '2' }, opcion: { stringValue: 'Diseño' },
+      variantes: { arrayValue: { values: [
+        { mapValue: { fields: { id: { stringValue: 'vulpix' }, nombre: { stringValue: 'Vulpix (blanco)' }, muestra: { stringValue: '#F4F4F4' }, stock: { integerValue: '1' } } } },
+        { mapValue: { fields: { id: { stringValue: 'gengar' }, nombre: { stringValue: 'Gengar (morado)' }, muestra: { stringValue: '#6B3FA0' }, stock: { integerValue: '1' } } } },
+      ] } },
+    } },
+  });
+
+  const admin = await (await browser.newContext()).newPage();
+  await crearCuenta(admin, 'Eva', 'eva@prueba.test');
+  await admin.request.patch(`${FIRESTORE}/admins/${await uidDe(admin)}`, { headers: DUENO_EMULADOR, data: { fields: { nombre: { stringValue: 'Eva' } } } });
+  await admin.goto('/admin');
+  await admin.getByRole('button', { name: 'Configuración', exact: true }).click();
+  await admin.getByRole('textbox', { name: 'Banco (opcional)' }).fill('Banco de Prueba');
+  await admin.getByRole('textbox', { name: /^Titular de la cuenta/ }).fill('Kirei Prueba');
+  await admin.getByRole('textbox', { name: /^Tipo de cuenta/ }).fill('Ahorros');
+  await admin.getByRole('textbox', { name: /^Número de cuenta/ }).fill('04-00-123');
+  await admin.getByRole('textbox', { name: /^RUC/ }).fill('8-888-888');
+  await admin.getByRole('textbox', { name: /^DV/ }).fill('12');
+  await admin.getByRole('button', { name: 'Guardar configuración' }).first().click();
+  await expect(admin.getByText('Guardado. La tienda ya usa estos datos.')).toBeVisible();
+
+  // El cliente compra el Gengar por transferencia y ve los datos que puso el admin.
+  const cliente = await (await browser.newContext()).newPage();
+  await cliente.context().route(/wa\.me|whatsapp\.com/, (r) => r.fulfill({ status: 200, body: 'ok' }));
+  await cliente.goto('/producto/bocina-prueba');
+  await cliente.getByTitle('Gengar (morado)').click();
+  await cliente.getByRole('button', { name: 'Agregar al carrito' }).click();
+  await cliente.goto('/checkout');
+  await cliente.getByRole('textbox', { name: 'Nombre', exact: true }).fill('Luis Gómez');
+  await cliente.locator('input[type="tel"]').fill('6234 5678');
+  await cliente.getByRole('button', { name: /Continuar a entrega/ }).click();
+  await cliente.getByRole('button', { name: /Continuar a pago/ }).click();
+  await cliente.getByRole('radio', { name: /Transferencia bancaria/ }).check();
+  await expect(cliente.getByText('04-00-123')).toBeVisible();
+  await cliente.getByRole('checkbox', { name: /Quiero factura/ }).check();
+  await cliente.getByRole('textbox', { name: 'Nombre o razón social' }).fill('Luis Gómez');
+  await cliente.getByRole('textbox', { name: 'RUC o cédula' }).fill('8-765-432');
+  await cliente.getByRole('checkbox', { name: /Acepto los términos y condiciones/i }).check();
+  await cliente.getByRole('checkbox', { name: /acepto que Kirei Technology/i }).check();
+  const ventana = cliente.context().waitForEvent('page');
+  await cliente.getByRole('button', { name: /Enviar pedido de \$61\.75/ }).click();
+  await (await ventana).close();
+  const titulo = await cliente.getByRole('heading', { name: /Pedido KT-\d+ recibido\./ }).textContent();
+  const id = titulo.match(/KT-\d+/)[0];
+  await expect(cliente.getByText(/Pago por transferencia:/)).toBeVisible();
+  await expect(cliente.getByText(/RUC 8-888-888 DV 12/)).toBeVisible();   // pie de página
+
+  // El admin lo ve pendiente de pago, lo marca pagado y confirmado: se descuenta el Gengar.
+  await admin.getByRole('button', { name: 'Pedidos', exact: true }).click();
+  const fila = admin.getByRole('listitem').filter({ hasText: `Pedido ${id}` });
+  await expect(fila.getByText('Pago pendiente')).toBeVisible();
+  await expect(fila.getByText('Pide factura:')).toBeVisible();
+  await fila.getByLabel('Estado del pedido').selectOption('confirmado');
+  await fila.getByRole('combobox', { name: /^Pago/ }).selectOption('pagado');
+  admin.once('dialog', (d) => d.accept());   // "¿Ya viste la transferencia...?"
+  await fila.getByRole('button', { name: 'Guardar' }).click();
+  await expect(fila.getByText('Guardado. Se descontaron las unidades.')).toBeVisible();
+
+  const pedido = (await (await admin.request.get(`${FIRESTORE}/pedidos/${id}`, { headers: DUENO_EMULADOR })).json()).fields;
+  expect([pedido.estado.stringValue, pedido.pagoEstado.stringValue, pedido.pago.stringValue]).toEqual(['confirmado', 'pagado', 'transferencia']);
+  expect(pedido.historial.arrayValue.values).toHaveLength(1);
+  expect(pedido.factura.mapValue.fields.documento.stringValue).toBe('8-765-432');
+  const producto = (await (await admin.request.get(`${FIRESTORE}/productos/bocina-prueba`, { headers: DUENO_EMULADOR })).json()).fields;
+  expect(producto.stock.integerValue).toBe('1');
+  expect(producto.variantes.arrayValue.values.map((v) => v.mapValue.fields.stock.integerValue)).toEqual(['1', '0']);
+
+  // Costos: solo el admin; la ganancia sale en el panel y el cliente no puede leerlos.
+  await admin.getByRole('button', { name: 'Costos', exact: true }).click();
+  await admin.getByLabel('Costo de Bocina de prueba en dólares').fill('16.52');
+  await admin.getByRole('listitem').filter({ hasText: 'Bocina de prueba' }).getByRole('button', { name: 'Guardar' }).click();
+  await expect(admin.getByText(/ganas \$45\.23 por unidad/)).toBeVisible();
+  const costoPublico = await cliente.request.get(`${FIRESTORE}/costos/bocina-prueba`);
+  expect(costoPublico.status()).toBe(403);
 });

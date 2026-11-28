@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import Foto from '../ui/Foto.jsx';
 import { rutaFoto } from '../../lib/fotos.js';
-import { FOTOS_PORTADA } from '../../data/productos.js';
+import { PRODUCTOS } from '../../data/productos.js';
+import { formatoPrecio } from '../../lib/formatoPrecio.js';
 import s from './TelefonosHero.module.css';
 
 const SECCIONES_MENU = ['Tecnología', 'Reparaciones', 'Aroma', 'Anime'];
 // Producto estrella en el teléfono derecho: sus fotos pasan solas en la pantalla 3D.
-const gengar = { fotos: FOTOS_PORTADA };
+// La bocina Pokémon del catálogo; si un día deja de estar, el primer producto con fotos.
+const gengar = PRODUCTOS.find((p) => p.id === 'bocina-gengar' && p.fotos?.length) ?? PRODUCTOS.find((p) => p.estado === 'publicado' && p.fotos?.length);
 
 // Un móvil con marco de titanio, isla, botones laterales y brillo. Todo el tamaño interior va en cqw: escala con el ancho del marco.
 function Movil({ className, children }) {
@@ -81,10 +83,10 @@ export default function TelefonosHero() {
             <p className={s.inicioTitulo}>Producto<br /><span>estrella.</span></p>
             <div className={s.tarjeta}>
               <div className={s.tarjetaFoto}><Foto foto={gengar.fotos[0]} alt="" sizes="160px" /></div>
-              <p className={s.tarjetaNombre}>Pokémon MR37 Gengar</p>
-              <p className={s.tarjetaPrecio}>Audífonos de clip</p>
+              <p className={s.tarjetaNombre}>{gengar.nombre}</p>
+              <p className={s.tarjetaPrecio}>{formatoPrecio(gengar.precioCentavos)}</p>
             </div>
-            <span className={s.boton}>Ver Gengar</span>
+            <span className={s.boton}>Ver producto</span>
           </div>
         </Movil>
       </motion.div>

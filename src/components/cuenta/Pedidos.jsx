@@ -74,7 +74,7 @@ function Recibo({ pedido: p }) {
 }
 
 const ENTREGA = { retiro: 'Retiro', punto_encuentro: 'Punto de encuentro', domicilio: 'Envío a domicilio' };
-const PAGO = { linea: `En línea con ${SITIO.pagoEnLinea}`, contra_entrega: 'Contra entrega' };
+const PAGO = { linea: `En línea con ${SITIO.pagoEnLinea}`, transferencia: 'Transferencia bancaria', contra_entrega: 'Contra entrega' };
 
 function EsqueletoPedidos() {
   return (
@@ -174,7 +174,10 @@ function DetallePedido({ pedido: p }) {
           <h2 className={s.seccionTitulo}>Pedido {etiquetaPedido(p)}</h2>
           <p className="suave chico">Hecho el {fechaCorta(p.creadoEn)}</p>
         </div>
-        <Badge estado={p.estado} />
+        <div className={s.insignias}>
+          <Badge estado={p.estado} />
+          {!cancelado && <Badge estado={`pago-${p.pagoEstado ?? 'pendiente'}`} />}
+        </div>
       </div>
 
       {cancelado ? (

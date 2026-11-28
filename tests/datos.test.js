@@ -70,9 +70,11 @@ test('anime va de la mano de tecnología: los Pokémon salen en su categoría y 
 test('cada foto de producto y de portada existe', async () => {
   const { existsSync } = await import('node:fs');
   const { FOTOS_REPARACION, SERVICIOS, GRUPOS_SERVICIO } = await import('../src/data/servicios.js');
-  const { FOTOS_PORTADA } = await import('../src/data/productos.js');
-  const fotos = [...PRODUCTOS.flatMap((p) => p.fotos ?? []), ...FOTOS_PORTADA, ...Object.values(FOTOS_REPARACION), ...[...GRUPOS_SERVICIO, ...SERVICIOS].map((x) => x.foto).filter(Boolean)];
+  const fotos = [...PRODUCTOS.flatMap((p) => p.fotos ?? []), ...Object.values(FOTOS_REPARACION), ...[...GRUPOS_SERVICIO, ...SERVICIOS].map((x) => x.foto).filter(Boolean)];
   for (const f of fotos) assert.ok(existsSync(new URL(`../${f.src}`, import.meta.url)), `${f.src} no existe`);
+  // Las PNG de Productos/ llevan su WebP sin pérdida; si falta, corre scripts/fotos-web.py (si no, la foto sale rota).
+  const { rutaOptimizada } = await import('../src/lib/fotos.js');
+  for (const f of fotos.filter((x) => rutaOptimizada(x.src))) assert.ok(existsSync(new URL(`../${rutaOptimizada(f.src)}`, import.meta.url)), `falta ${rutaOptimizada(f.src)}`);
   // Reparaciones y perfumes se sirven en copia liviana: si falta una, corre scripts/fotos-web.py. Productos/ va en original.
   const { anchosWeb, rutaWeb } = await import('../src/lib/fotos.js');
   for (const f of fotos.filter((x) => !x.src.startsWith('Productos/'))) {
@@ -105,7 +107,7 @@ test('datos de producto para Google: precio, rango y disponibilidad', async () =
   assert.equal(xt62.offers.price, '22.50');
   assert.ok(gm2.image[0].startsWith('https://') && gm2.image[0].includes('/Productos/') && !gm2.image[0].includes('/web/'));
   const solo = { ...porId('heart-buds'), variantes: undefined };   // sin colores: un solo precio
-  assert.equal(datosProducto({ ...solo, precioCentavos: 10000 }).offers.availability, 'https://schema.org/BackOrder');
+  assert.equal(datosProducto({ ...solo, stock: null }).offers.availability, 'https://schema.org/BackOrder');   // sin unidades contadas: por pedido
   assert.equal(datosProducto(solo).offers.price, '27.50');
   assert.equal(datosProducto({ ...solo, precioCentavos: null }).offers, undefined);   // precio [pendiente]: sin oferta
   assert.equal(datosProducto({ ...solo, stock: 0 }).offers.availability, 'https://schema.org/OutOfStock');
@@ -142,4 +144,31 @@ test('cada categoría pertenece a una sección y Aroma existe para los perfumes'
   assert.deepEqual(ids, ['tecnologia', 'aroma', 'anime']);
   for (const c of CATEGORIAS) assert.ok(ids.includes(c.seccion), c.id);
   for (const x of SECCIONES) assert.ok(CATEGORIAS.some((c) => c.seccion === x.id), `${x.id} sin categoría`);
+});
+
+test('vista previa al compartir: cada producto con su nombre, precio, foto y datos para Google', async () => {
+  const { htmlProducto } = await import('../src/lib/seo.js');
+  const { readFileSync } = await import('node:fs');
+  const plantilla = readFileSync(new URL('../src/index.html', import.meta.url), 'utf8').replaceAll('%VITE_SITIO_URL%', 'https://ejemplo.web.app');
+  const p = PRODUCTOS.find((x) => x.id === 'bocina-gengar');
+  const html = htmlProducto(plantilla, p);
+  assert.match(html, /<title>Bocina Bluetooth Pokémon Gengar y Vulpix \| Kirei Technology<\/title>/);
+  assert.match(html, /<meta property="og:type" content="product">/);
+  assert.match(html, /<meta property="og:description" content="B\/\. 61\.75 · Mini bocina/);
+  assert.match(html, /<meta property="og:image" content="[^"]+\/Productos\/[^"]+gengar[^"]+\.png">/);
+  assert.match(html, /<link rel="canonical" href="[^"]+\/producto\/bocina-gengar">/);
+  assert.match(html, /"@type":"Product"/);
+  // Un texto con etiquetas no rompe la página.
+  const raro = htmlProducto(plantilla, { id: 'x', nombre: 'A "</script>', descripcion: 'B', precioCentavos: 100, fotos: [] });
+  assert.ok(!raro.includes('"</script>'));
+  assert.match(raro, /<title>A &quot;&lt;\/script&gt; \| Kirei Technology<\/title>/);
+});
+
+test('respaldo: las fechas quedan legibles y se respaldan todas las colecciones que usan las reglas', async () => {
+  const { aJson, COLECCIONES } = await import('../scripts/respaldo.mjs');
+  const fecha = { toDate: () => new Date('2026-11-28T10:00:00Z') };
+  assert.deepEqual(aJson({ a: fecha, b: [fecha, 1], c: { d: 'x' } }), { a: { __fecha: '2026-11-28T10:00:00.000Z' }, b: [{ __fecha: '2026-11-28T10:00:00.000Z' }, 1], c: { d: 'x' } });
+  const { readFileSync } = await import('node:fs');
+  const reglas = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
+  for (const m of reglas.matchAll(/match \/(?!databases)([a-z]+)\//g)) assert.ok(COLECCIONES.includes(m[1]), `el respaldo no incluye ${m[1]}`);
 });

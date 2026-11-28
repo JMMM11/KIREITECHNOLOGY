@@ -1,12 +1,15 @@
 // Solo lo usa el panel /admin: sesión, productos, pedidos, citas y subida de fotos.
-import { collection, deleteDoc, doc, getDocsFromServer, runTransaction, serverTimestamp, setDoc, writeBatch } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDocsFromServer, serverTimestamp, setDoc, writeBatch } from 'firebase/firestore';
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import { db } from './firebase.js';
 import { auth } from './auth.js';
 import { PRODUCTOS } from '../data/productos.js';
-import { actualizarPedido, listarPedidos } from './pedidos.js';
+import { cambiarPedido, listarPedidos } from './pedidos.js';
 import { cambiarEstadoCita, listarCitas } from './citas.js';
 import { borrarComentario, cambiarEstadoComentario, listarComentarios } from './comentarios.js';
+import {
+  borrarCategoria, guardarCategoria, guardarConfiguracion, guardarCosto, leerCategorias, leerConfiguracion, leerCostos, sembrarCategorias,
+} from './configuracion.js';
 
 export const vigilarSesion = (fn) => onAuthStateChanged(auth, fn);
 export const entrar = (correo, clave) => signInWithEmailAndPassword(auth, correo, clave);
@@ -49,7 +52,8 @@ export async function subirFoto(archivo) {
 }
 
 export const pedidos = () => listarPedidos(db);
-export const actualizar = (id, cambios) => actualizarPedido(db, id, cambios);
+// Estado del pedido y del pago, con su historial y el stock por color, en una transacción (services/pedidos.js).
+export const cambiar = (pedido, cambios) => cambiarPedido(db, pedido, cambios, auth.currentUser?.uid ?? '');
 export const citas = () => listarCitas(db);
 export const estadoCita = (id, estado) => cambiarEstadoCita(db, id, estado);
 
@@ -68,22 +72,17 @@ export async function admins() {
 export const darAcceso = ({ uid, nombre, correo }) => setDoc(doc(db, 'admins', uid), { nombre: nombre ?? '', correo: correo ?? '', agregadoEn: serverTimestamp() });
 export const quitarAcceso = (uid) => deleteDoc(doc(db, 'admins', uid));
 
-// Al confirmar un pedido se descuentan sus unidades; al cancelar uno confirmado se devuelven.
-// Solo toca productos con stock contado (no null) para no inventar existencias.
-// Transacción: si dos admins confirman pedidos a la vez, ninguno pisa la cuenta del otro.
-export function ajustarStock(items, signo) {
-  const porProducto = {};
-  for (const i of items ?? []) porProducto[i.productoId] = (porProducto[i.productoId] ?? 0) + i.cantidad;
-  return runTransaction(db, async (tx) => {
-    const refs = Object.keys(porProducto).map((id) => doc(db, 'productos', id));
-    const snaps = await Promise.all(refs.map((r) => tx.get(r)));
-    snaps.forEach((snap, n) => {
-      const stock = snap.exists() ? snap.data().stock : null;
-      if (typeof stock === 'number') tx.update(refs[n], { stock: Math.max(0, stock + signo * porProducto[refs[n].id]) });
-    });
-  });
-}
 export { esAdmin } from './cuenta.js';
+
+// Configuración, categorías y costos (services/configuracion.js; las reglas solo dejan escribir al administrador).
+export const configuracion = () => leerConfiguracion(db);
+export const guardarConfig = (datos) => guardarConfiguracion(db, datos);
+export const categorias = () => leerCategorias(db);
+export const guardarCat = (cat) => guardarCategoria(db, cat);
+export const borrarCat = (id) => borrarCategoria(db, id);
+export const sembrarCats = (locales, existentes) => sembrarCategorias(db, locales, existentes);
+export const costos = () => leerCostos(db);
+export const guardarCostoProducto = (id, centavos) => guardarCosto(db, id, centavos);
 export const comentarios = () => listarComentarios(db);
 export const estadoComentario = (id, estado) => cambiarEstadoComentario(db, id, estado);
 export const eliminarComentario = (id) => borrarComentario(db, id);

@@ -11,7 +11,7 @@ import Precio from './Precio.jsx';
 import { ICONOS } from '../iconos.js';
 import { formatoPrecio } from '../../lib/formatoPrecio.js';
 import { precioDe, quedanPocas, resumenDescripcion } from '../../lib/catalogo.js';
-import { useCarrito, variantesDe, topeCantidad } from '../../context/CarritoContext.jsx';
+import { useCarrito, variantesDe, topeCantidad, stockDe } from '../../context/CarritoContext.jsx';
 import { useDatos } from '../../context/DatosContext.jsx';
 import { SITIO, TARIFAS } from '../../data/sitio.js';
 import s from './DetalleProducto.module.css';
@@ -25,10 +25,10 @@ export default function DetalleProducto({ producto: p }) {
   const [cantidad, setCantidad] = useState(1);
   const idOpciones = useId();
   const v = vs.find((x) => x.id === varianteId);
-  const stock = v.stock ?? p.stock;
+  const stock = stockDe(p, v);
   const tope = topeCantidad(stock);
   const precio = precioDe(p, v);
-  const agotado = p.estadoVenta === 'agotado';
+  const agotado = p.estadoVenta === 'agotado' || stock === 0;
   const categoria = categoriaPorId(p.categoriaId);
   const perfume = p.categoriaId === 'aroma';   // los perfumes los atiende otro número
   const consulta = perfume
@@ -73,7 +73,7 @@ export default function DetalleProducto({ producto: p }) {
           </div>
         )}
         <Precio producto={{ ...p, precioCentavos: precio }} grande />
-        {precio > SITIO.porPedidoDesde && (
+        {precio != null && stock == null && (
           <p className={s.porPedido}>{SITIO.porPedido} <Link href="/ayuda/por-pedido" className="enlace">Cómo hacer un pedido</Link></p>
         )}
         {quedanPocas(stock) && <p className={s.quedan} role="status">{stock === 1 ? 'Solo queda 1 unidad.' : `Solo quedan ${stock} unidades.`}</p>}

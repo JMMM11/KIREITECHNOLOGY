@@ -13,3 +13,11 @@ test('los errores que van a Sentry no llevan IP, cookies, cabeceras ni datos de 
   assert.deepEqual(evento.extra, { componente: 'Checkout' });
   assert.deepEqual(limpiarEvento({ message: 'x' }), { message: 'x' });
 });
+
+test('la analítica no se carga si el navegador pide no ser rastreado', async () => {
+  const { quiereNoSerRastreado } = await import('../src/lib/analitica.js');
+  assert.equal(quiereNoSerRastreado({ doNotTrack: '1' }), true);
+  assert.equal(quiereNoSerRastreado({ globalPrivacyControl: true }), true);
+  assert.equal(quiereNoSerRastreado({ doNotTrack: '0' }), false);
+  assert.equal(quiereNoSerRastreado(undefined), false);
+});

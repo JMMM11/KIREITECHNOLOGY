@@ -5,13 +5,24 @@ import { ICONOS } from '../iconos.js';
 import { SECCIONES } from '../../data/catalogos.js';
 import { AYUDA, LEGAL } from '../../data/textos.js';
 import { SITIO } from '../../data/sitio.js';
+import { useDatos } from '../../context/DatosContext.jsx';
 import s from './Footer.module.css';
 
 // Métodos de pago. Los que tienen logo lo muestran (public/pagos); el resto va como texto.
-const PAGOS = [{ nombre: SITIO.pagoEnLinea, logo: `${import.meta.env.BASE_URL}pagos/yappy.png` }, { nombre: 'Efectivo', clase: 'efectivo', icono: ICONOS.pago }];
+const PAGOS = [
+  { nombre: SITIO.pagoEnLinea, logo: `${import.meta.env.BASE_URL}pagos/yappy.png` },
+  { nombre: 'Transferencia', clase: 'efectivo', icono: ICONOS.pago },
+  { nombre: 'Efectivo', clase: 'efectivo', icono: ICONOS.pago },
+];
 
 // Pie claro: marca e Instagram, tienda, ayuda, contacto, métodos de pago y legales abajo.
 export default function Footer() {
+  useDatos();   // se vuelve a dibujar cuando llegan los datos de Configuración
+  // Datos del comercio: solo los que el dueño ya llenó en Configuración.
+  const legales = [
+    SITIO.responsable,
+    SITIO.ruc && `RUC ${SITIO.ruc}${SITIO.dv ? ` DV ${SITIO.dv}` : ''}`,
+  ].filter(Boolean);
   return (
     <footer className={s.pie}>
       <div className={`contenedor ${s.rejilla}`}>
@@ -50,6 +61,7 @@ export default function Footer() {
             <Icono de={ICONOS.whatsapp.de} mov={ICONOS.whatsapp.mov} entrada={false} tam={18} />{SITIO.telefono}
           </a>
           <p className="suave chico">{SITIO.ubicacion}{SITIO.ubicacionPendiente && ' [pendiente de confirmar]'}</p>
+          {SITIO.correo && <a className="chico" href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a>}
           <h2 className={`${s.titulo} ${s.tituloPagos}`}>Métodos de pago</h2>
           <ul className={s.pagos}>
             {PAGOS.map((p) => (
@@ -64,7 +76,7 @@ export default function Footer() {
       </div>
       <div className="contenedor">
         <div className={s.base}>
-          <p>© {new Date().getFullYear()} {SITIO.nombre}</p>
+          <p>© {new Date().getFullYear()} {SITIO.nombre}{legales.length > 0 && ` · ${legales.join(' · ')}`}</p>
           <nav aria-label="Legal">
             <ul className={s.legales}>
               {LEGAL.map((d) => <li key={d.id}><Link href={`/legal/${d.id}`}>{d.titulo}</Link></li>)}

@@ -9,8 +9,8 @@
     "preview": "vite preview",
     "test": "node --test \"tests/*.test.js\"",
     "test:reglas": "npx -y firebase-tools@15 emulators:exec --only firestore --project demo-kirei \"node --test --test-concurrency=1 tests/reglas/*.test.js\"",
-    "build:pages": "node scripts/compilar.mjs pages",
     "test:e2e": "playwright test",
+    "respaldo": "node scripts/respaldo.mjs",
     "test:e2e:emulador": "npx -y firebase-tools@15 emulators:exec --only firestore,auth --project demo-kirei \"npx playwright test\""
   },
   "dependencies": {

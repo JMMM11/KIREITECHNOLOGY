@@ -52,3 +52,27 @@ export function alertasInventario(productos) {
     borradores: productos.filter((p) => p.estado !== 'publicado'),
   };
 }
+
+// Ganancia de un pedido: ingreso de productos menos su costo (sin envío ni cargos, que no son margen).
+// costos: { productoId: centavos }. Si a una línea le falta el costo, la ganancia queda incompleta (no se inventa).
+export function utilidadPedido(p, costos) {
+  let ingreso = 0, costo = 0;
+  const sinCosto = [];
+  for (const i of p.items ?? []) {
+    ingreso += (i.precioCentavos ?? 0) * i.cantidad;
+    const c = costos[i.productoId];
+    if (c == null) sinCosto.push(i.nombre); else costo += c * i.cantidad;
+  }
+  return { ingreso, costo, utilidad: ingreso - costo, completa: sinCosto.length === 0, sinCosto };
+}
+
+// Totales de los pedidos vendidos (confirmados, enviados o entregados).
+export function utilidadTotal(pedidos, costos) {
+  const t = { ingreso: 0, costo: 0, utilidad: 0, pedidos: 0, incompletos: 0 };
+  for (const p of pedidos.filter((x) => CUENTA_COMO_VENTA.includes(x.estado))) {
+    const u = utilidadPedido(p, costos);
+    t.ingreso += u.ingreso; t.costo += u.costo; t.utilidad += u.utilidad; t.pedidos += 1;
+    if (!u.completa) t.incompletos += 1;
+  }
+  return t;
+}

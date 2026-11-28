@@ -362,11 +362,3 @@ export const PRODUCTOS = [
     fotos: [{ src: 'perfumes/63.png', ancho: 1080, alto: 1080 }], tono: 'foto',
   },
 ];
-
-// Fotos del teléfono de la portada (los audífonos Gengar MR37, que ya no están en el catálogo).
-// scripts/compilar.mjs las publica junto con las de los productos.
-export const FOTOS_PORTADA = [
-  f('Pokémon Series Clip-On Bluetooth Earphones MR37 gengar 2.png', 800, 800),
-  f('Pokémon Series Clip-On Bluetooth Earphones MR37 Gengar 8.avif', 800, 800),
-  f('Pokémon Series Clip-On Bluetooth Earphones MR37 gengar 3.png', 800, 800),
-];

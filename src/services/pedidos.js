@@ -1,6 +1,6 @@
 // Pedidos en Firestore. Recibe la base de datos como parámetro para que tests/reglas/ la pruebe contra el emulador.
-import { collection, doc, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, updateDoc } from 'firebase/firestore';
-import { idPedido, siguienteNumero } from '../lib/pedidos.js';
+import { Timestamp, arrayUnion, collection, doc, documentId, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, where } from 'firebase/firestore';
+import { cambioStock, idPedido, moverStock, siguienteNumero } from '../lib/pedidos.js';
 
 // Una transacción sube el contador (contadores/pedidos) y crea pedidos/KT-<número>: el número nunca se repite
 // aunque dos clientes compren a la vez. firestore.rules exige los dos pasos juntos.
@@ -16,7 +16,7 @@ export async function guardarPedido(db, datos, intentos = 14) {
         const actual = await tx.get(contador);
         const numero = siguienteNumero(actual.exists() ? actual.data().ultimo : null);
         const id = idPedido(numero);
-        tx.set(doc(db, 'pedidos', id), { ...datos, numero, creadoEn: serverTimestamp() });
+        tx.set(doc(db, 'pedidos', id), { ...datos, numero, creadoEn: serverTimestamp(), aceptadoEn: serverTimestamp() });
         tx.set(contador, { ultimo: numero });
         return { ...datos, id, numero, creadoEn: new Date().toISOString() };
       });
@@ -33,6 +33,32 @@ export async function listarPedidos(db, maximo = 200) {
   return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
 }
 
-// El cliente ve el estado y la nota de seguimiento en Mis pedidos.
-export const actualizarPedido = (db, id, { estado, seguimiento = '' }) =>
-  updateDoc(doc(db, 'pedidos', id), { estado, seguimiento: seguimiento.trim(), actualizadoEn: serverTimestamp() });
+// Productos publicados del carrito, leídos del servidor (no de la caché) para revisar precio y stock antes de pedir.
+export async function productosActuales(db, ids) {
+  const unicos = [...new Set(ids)].slice(0, 10);
+  if (!unicos.length) return [];
+  const snap = await getDocsFromServer(query(collection(db, 'productos'), where('estado', '==', 'publicado'), where(documentId(), 'in', unicos)));
+  return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+}
+
+// El administrador cambia el estado del pedido y/o del pago. Todo en una transacción: si el pedido pasa a confirmado
+// se descuentan las unidades del producto y del color (y vuelven si se cancela); si no alcanzan, no cambia nada.
+// Cada cambio queda en el historial con quién y cuándo. El cliente ve estado, pago y nota en Mis pedidos.
+export function cambiarPedido(db, pedido, { estado, pagoEstado, seguimiento = '' }, uid) {
+  const ref = doc(db, 'pedidos', pedido.id);
+  const signo = cambioStock(pedido.estado, estado);
+  return runTransaction(db, async (tx) => {
+    const ids = signo ? [...new Set((pedido.items ?? []).map((i) => i.productoId))] : [];
+    const refs = ids.map((id) => doc(db, 'productos', id));
+    const snaps = await Promise.all(refs.map((r) => tx.get(r)));
+    snaps.forEach((snap, n) => {
+      if (!snap.exists()) return;   // producto borrado: no hay stock que mover
+      tx.update(refs[n], moverStock({ id: snap.id, ...snap.data() }, pedido.items, signo));
+    });
+    tx.update(ref, {
+      estado, pagoEstado, seguimiento: seguimiento.trim(), actualizadoEn: serverTimestamp(),
+      historial: arrayUnion({ estado, pagoEstado, en: Timestamp.now(), por: uid }),
+    });
+    return { movioStock: signo };
+  });
+}

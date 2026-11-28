@@ -43,3 +43,10 @@
 }
 
 .cuentaAviso { padding: 12px 14px; border-radius: var(--radio-detalle); background: var(--superficie-2); font-size: var(--t-chico); }
+
+/* Datos para transferir y pasos de pago (transferencia y Yappy). */
+.banco { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin-top: 8px; font-size: var(--t-chico); }
+.banco dt { color: var(--texto-suave); }
+.banco dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.instrucciones { display: grid; gap: 10px; max-width: 560px; padding: 16px; border: 1px solid var(--borde); border-radius: var(--radio-tarjeta); background: var(--superficie); text-align: left; }
+.opcion .banco { grid-column: 2; }

@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { datosIniciales, listarCategorias, listarProductos } from '../services/tienda.js';
+import { cargarConfiguracion, datosIniciales, listarCategorias, listarProductos } from '../services/tienda.js';
+import { normalizarConfiguracion } from '../lib/configuracion.js';
 
 const DatosContext = createContext(null);
 
@@ -21,12 +22,18 @@ export function DatosProvider({ children }) {
 
   useEffect(() => { cargar(); }, [cargar]);
 
+  // La configuración llega aparte: si falla, la tienda sigue con la última guardada. Al llegar, los que usan
+  // useDatos se vuelven a dibujar con el teléfono, las tarifas y los datos legales al día.
+  const [configuracion, setConfiguracion] = useState(() => normalizarConfiguracion({}));
+  useEffect(() => { cargarConfiguracion().then(setConfiguracion).catch(() => {}); }, []);
+
   const valor = useMemo(() => ({
     ...estado,
+    configuracion,
     reintentar: cargar,
     productoPorId: (id) => estado.productos.find((p) => p.id === id),
     categoriaPorId: (id) => estado.categorias.find((c) => c.id === id),
-  }), [estado, cargar]);
+  }), [estado, cargar, configuracion]);
 
   return <DatosContext.Provider value={valor}>{children}</DatosContext.Provider>;
 }

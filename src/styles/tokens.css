@@ -48,6 +48,9 @@
   --favorito: #B3261E;
   /* Ejemplo */
   --e-ejemplo-fg: #4A4A4A;   --e-ejemplo-bg: #EFECE6;
+  --e-pago-pendiente-fg: #8A4B00; --e-pago-pendiente-bg: #FDEBD3;
+  --e-pago-pagado-fg: #FFFFFF;     --e-pago-pagado-bg: #1E6B3A;
+  --e-pago-rechazado-fg: #B3261E;  --e-pago-rechazado-bg: #FCEDEC;
 
   --fuente: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   /* Una sola familia, Poppins: 600 en títulos y botones, 400 en textos, 300 en frases grandes. */

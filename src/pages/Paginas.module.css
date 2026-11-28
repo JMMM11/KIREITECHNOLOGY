@@ -96,3 +96,4 @@
 .canal { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border: 1px solid var(--borde, #DDD8CF); border-radius: 16px; background: var(--superficie, #fff); }
 .canal a { overflow-wrap: anywhere; font-weight: 600; }
 .canalTitulo { font-size: 1rem; font-weight: 600; letter-spacing: 0; margin-bottom: 4px; }
+.legalBorrador { padding: 12px 14px; border-radius: var(--radio-detalle); background: var(--e-oferta-bg); color: var(--e-oferta-fg); font-size: var(--t-chico); }

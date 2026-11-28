@@ -1,0 +1,91 @@
+# Publica la tienda en Firebase (único destino): web en Hosting y reglas de Firestore, juntas.
+# Corre solo cuando el CI (pruebas, reglas en el emulador y compilación) pasó en main, y con ese mismo commit.
+#
+# Requiere una vez en GitHub > Settings > Secrets and variables > Actions (ver docs/OPERACION.md > Publicación):
+#   Secret   FIREBASE_SERVICE_ACCOUNT  JSON de la cuenta de servicio github-deploy (nunca en el repo).
+#   Variables VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID, VITE_FIREBASE_APP_ID,
+#             VITE_CLOUDINARY_CLOUD_NAME, VITE_CLOUDINARY_UPLOAD_PRESET y, opcionales, VITE_SENTRY_DSN y
+#             VITE_CF_ANALYTICS_TOKEN. Son datos públicos de la web: la seguridad está en firestore.rules.
+name: Publicar
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Una publicación a la vez; la más nueva espera a que termine la anterior (no se cancela a medias).
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    # Desde el CI: solo si salió verde y fue un push a main de este repositorio (nunca un PR de otra persona).
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: produccion
+      url: https://kirie-technology-93481.web.app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      # Sin la configuración de Firebase la web compila "sin base de datos": no guarda pedidos ni deja entrar al panel.
+      # Antes de publicar algo así, se detiene.
+      - name: Revisar configuración
+        env:
+          PROYECTO: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          CLAVE: ${{ vars.VITE_FIREBASE_API_KEY }}
+          APP: ${{ vars.VITE_FIREBASE_APP_ID }}
+          CUENTA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          falta=""
+          [ -n "$PROYECTO" ] || falta="$falta VITE_FIREBASE_PROJECT_ID"
+          [ -n "$CLAVE" ] || falta="$falta VITE_FIREBASE_API_KEY"
+          [ -n "$APP" ] || falta="$falta VITE_FIREBASE_APP_ID"
+          [ -n "$CUENTA" ] || falta="$falta FIREBASE_SERVICE_ACCOUNT(secret)"
+          if [ -n "$falta" ]; then echo "::error::Faltan en GitHub > Settings > Secrets and variables > Actions:$falta"; exit 1; fi
+
+      - name: Compilar con la configuración real
+        run: npm run build
+        env:
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          VITE_CLOUDINARY_CLOUD_NAME: ${{ vars.VITE_CLOUDINARY_CLOUD_NAME }}
+          VITE_CLOUDINARY_UPLOAD_PRESET: ${{ vars.VITE_CLOUDINARY_UPLOAD_PRESET }}
+          VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}
+          VITE_SENTRY_ENTORNO: production
+          VITE_CF_ANALYTICS_TOKEN: ${{ vars.VITE_CF_ANALYTICS_TOKEN }}
+
+      # La llave vive solo en el disco temporal de esta máquina, que GitHub borra al terminar.
+      - name: Publicar web y reglas en Firebase
+        env:
+          CUENTA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          PROYECTO: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+        run: |
+          llave="$RUNNER_TEMP/cuenta-servicio.json"
+          printf '%s' "$CUENTA" > "$llave"
+          chmod 600 "$llave"
+          GOOGLE_APPLICATION_CREDENTIALS="$llave" npx -y firebase-tools@15 deploy --only hosting,firestore:rules --project "$PROYECTO" --non-interactive
+          rm -f "$llave"

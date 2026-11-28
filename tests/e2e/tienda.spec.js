@@ -82,6 +82,11 @@ test('checkout: valida los datos, bloquea contra entrega bajo el mínimo y confi
   await enviar.click();
   await expect(page.getByText('Marca la casilla para que podamos usar tus datos en este pedido.')).toBeVisible();
   await page.getByRole('checkbox', { name: /acepto que Kirei Technology/i }).check();
+  await expect(page.getByText('Para comprar, acepta los términos y condiciones.')).toBeVisible();
+  await page.getByRole('checkbox', { name: /Acepto los términos y condiciones/i }).check();
+  // Transferencia: muestra cómo pagar sin inventar datos bancarios (sin configurar, se piden por WhatsApp).
+  await page.getByRole('radio', { name: /Transferencia bancaria/ }).check();
+  await expect(page.getByText('Te enviamos los datos de la cuenta por WhatsApp al confirmar tu pedido.')).toBeVisible();
   // WhatsApp no se abre de verdad: la prueba no sale a internet, solo revisa el mensaje armado.
   await context.route(/wa.me|whatsapp.com/, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: 'ok' }));
   const whatsapp = context.waitForEvent('page');
@@ -90,8 +95,10 @@ test('checkout: valida los datos, bloquea contra entrega bajo el mínimo y confi
   const url = decodeURIComponent(ventana.url());
   expect(url).toContain('wa.me/50761560839');
   expect(url).toContain('1 x Audífonos inalámbricos Heart Buds (Rojo): $27.50');
+  expect(url).toContain('Pago: Transferencia bancaria');
   await ventana.close();
   await expect(page.getByRole('heading', { name: /Pedido .+ recibido\./ })).toBeVisible();
+  await expect(page.getByText(/Pago por transferencia:/)).toBeVisible();
   await page.goto('/carrito');
   await expect(page.getByText('Tu carrito está vacío.')).toBeVisible();
 });
@@ -103,6 +110,11 @@ test('los enlaces directos y las rutas que no existen responden bien', async ({ 
   await expect(page.getByRole('heading', { name: 'Bocina Bluetooth Pokémon Gengar y Vulpix' })).toBeVisible();
   await page.goto('/legal/privacidad');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Política de privacidad');
+  // Sin responsable ni RUC configurados, los documentos legales se marcan como borrador y no inventan datos.
+  await page.goto('/legal/terminos');
+  await expect(page.getByText(/Borrador en revisión/)).toBeVisible();
+  await expect(page.getByText(/operada por \[pendiente: nombre del responsable\], con RUC \[pendiente\]/)).toBeVisible();
+  await expect(page.getByText(/Transferencia bancaria: los datos de la cuenta/)).toBeVisible();
   await page.goto('/ayuda/por-pedido');
   await expect(page.getByText('Búscanos en Yappy como @kireitechnology.', { exact: false })).toBeVisible();
   await page.goto('/producto/no-existe');

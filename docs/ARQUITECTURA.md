@@ -68,7 +68,7 @@ flowchart TD
 | `public/` | Archivos que se copian tal cual: logo, fuentes, íconos, `robots.txt`, `sitemap.xml` |
 | `Productos/`, `reparaciones/` | Fotos originales de productos y servicios |
 
-La compilación (`scripts/compilar.mjs`) va a `dist/`, que es lo que publica Firebase Hosting, o a `_pages/` para GitHub Pages. Copia las fotos livianas (`web/`) y genera `sitemap.xml` y `robots.txt` con `SITIO.url`. Los originales de las fotos, el código fuente y las pruebas no se publican.
+La compilación (`scripts/compilar.mjs`) va a `dist/`, que es lo que publica Firebase Hosting (único destino, con `.github/workflows/deploy.yml`). Copia las fotos originales de productos y su WebP sin pérdida (`Productos/optimizadas/`), las copias livianas de reparaciones y perfumes (`web/`), una página por producto (`producto/<id>/index.html`) con su vista previa para WhatsApp y redes, y genera `sitemap.xml` y `robots.txt` con `SITIO.url`. Colecciones nuevas: `configuracion` (datos comerciales, la edita el admin), `categorias` y `costos` (solo admin). Los pedidos guardan además `pagoEstado`, `historial`, `terminos`, `aceptadoEn` y `factura`.
 
 ## Base de datos
 

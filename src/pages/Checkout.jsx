@@ -14,42 +14,73 @@ import { errores, validarCorreo, validarNombre, validarRequerido, validarTelefon
 import { crearPedido } from '../services/tienda.js';
 import { useCarrito } from '../context/CarritoContext.jsx';
 import { useCuenta } from '../context/CuentaContext.jsx';
+import { useDatos } from '../context/DatosContext.jsx';
 import { conFirebase } from '../services/tienda.js';
 import { useTituloPagina } from '../hooks/useTituloPagina.js';
+import { MAX_ITEMS, NOMBRE_PAGO } from '../lib/pedidos.js';
+import { bancoCompleto } from '../lib/configuracion.js';
 import { SITIO, TARIFAS } from '../data/sitio.js';
 import s from './Checkout.module.css';
 
 const PASOS = ['Tus datos', 'Entrega', 'Pago'];
-const ENTREGAS = [
+// Se arman al dibujar: las tarifas vienen de la configuración de la tienda.
+const entregas = () => [
   { id: 'retiro', nombre: 'Retiro', detalle: 'Gratis. Coordinamos el lugar y la hora por WhatsApp.' },
-  { id: 'punto_encuentro', nombre: 'Punto de encuentro', detalle: `Costo ${formatoPrecio(TARIFAS.envioPuntoEncuentro)}. Lo coordinamos por WhatsApp.` },
+  { id: 'punto_encuentro', nombre: 'Punto de encuentro', detalle: TARIFAS.envioPuntoEncuentro == null ? 'El costo se confirma según la ubicación. Lo coordinamos por WhatsApp.' : `Costo ${formatoPrecio(TARIFAS.envioPuntoEncuentro)}. Lo coordinamos por WhatsApp.` },
   { id: 'domicilio', nombre: 'Envío a domicilio', detalle: `${formatoPrecio(TARIFAS.envioDomicilio)} dentro de Panamá.` },
 ];
-const NOMBRE_ENTREGA = Object.fromEntries(ENTREGAS.map((e) => [e.id, e.nombre]));
 
-function mensajeWhatsApp(pedido, lineas, totales, f) {
+// Totales tal como quedaron guardados en el pedido (los recalcula crearPedido, no la pantalla).
+const totalesDe = (p) => ({
+  subtotal: p.subtotalCentavos, envio: p.envioCentavos, envioPorConfirmar: p.envioCentavos == null,
+  cargoContraEntrega: p.cargoContraEntregaCentavos, total: p.totalCentavos,
+});
+
+function mensajeWhatsApp(pedido, f) {
+  const t = totalesDe(pedido);
+  const entrega = entregas().find((e) => e.id === pedido.entrega)?.nombre;
   return [
     `Hola Kirei, quiero hacer este pedido (${pedido.id}):`,
-    ...lineas.map((l) => `- ${l.cantidad} x ${l.nombre}${l.varianteNombre ? ` (${l.varianteNombre})` : ''}: ${formatoPrecio(l.precio * l.cantidad)}`),
+    ...pedido.items.map((l) => `- ${l.cantidad} x ${l.nombre}${l.varianteNombre ? ` (${l.varianteNombre})` : ''}: ${formatoPrecio(l.precioCentavos * l.cantidad)}`),
     '',
-    `Subtotal: ${formatoPrecio(totales.subtotal)}`,
-    `Entrega: ${NOMBRE_ENTREGA[f.entrega]}${totales.envioPorConfirmar ? ' (costo por confirmar)' : ` (${formatoPrecio(totales.envio)})`}`,
-    `Pago: ${f.pago === 'linea' ? `En línea con ${SITIO.pagoEnLinea}` : `Contra entrega (cargo ${formatoPrecio(totales.cargoContraEntrega)})`}`,
-    `Total: ${formatoPrecio(totales.total)}`,
+    `Subtotal: ${formatoPrecio(t.subtotal)}`,
+    `Entrega: ${entrega}${t.envioPorConfirmar ? ' (costo por confirmar)' : ` (${formatoPrecio(t.envio)})`}`,
+    `Pago: ${NOMBRE_PAGO[pedido.pago]}${pedido.pago === 'contra_entrega' ? ` (cargo ${formatoPrecio(t.cargoContraEntrega)})` : ''}`,
+    pedido.pago !== 'contra_entrega' ? 'Te envío el comprobante de pago por aquí.' : null,
+    `Total: ${formatoPrecio(t.total)}`,
     '',
     `Nombre: ${f.nombre.trim()}`,
     `Teléfono: ${f.telefono.trim()}`,
     f.correo.trim() ? `Correo: ${f.correo.trim()}` : null,
-    f.entrega === 'domicilio' ? `Dirección: ${f.direccion.trim()}` : null,
+    pedido.entrega === 'domicilio' ? `Dirección: ${f.direccion.trim()}` : null,
+    pedido.factura ? `Factura a nombre de: ${pedido.factura.nombre} (${pedido.factura.documento})` : null,
     f.nota.trim() ? `Nota: ${f.nota.trim()}` : null,
   ].filter((x) => x !== null).join('\n');
+}
+
+// Datos para transferir (de Configuración). Si falta alguno, no se inventan: se piden por WhatsApp.
+function DatosBanco() {
+  const b = SITIO.banco;
+  if (!bancoCompleto(b)) return <p className={s.opcionDetalle}>Te enviamos los datos de la cuenta por WhatsApp al confirmar tu pedido.</p>;
+  return (
+    <dl className={s.banco}>
+      <dt>Banco</dt><dd>{b.banco}</dd>
+      <dt>Titular</dt><dd>{b.titular}</dd>
+      <dt>Tipo de cuenta</dt><dd>{b.tipo}</dd>
+      <dt>Número</dt><dd>{b.numero}</dd>
+    </dl>
+  );
 }
 
 export default function Checkout() {
   useTituloPagina('Checkout');
   const { lineas, vaciar } = useCarrito();
   const [paso, setPaso] = useState(0);
-  const [f, setF] = useState({ nombre: '', telefono: '', correo: '', entrega: 'retiro', direccion: '', pago: 'linea', nota: '', acepto: false });
+  const { reintentar } = useDatos();   // se vuelve a dibujar cuando llega la configuración (tarifas, banco)
+  const [f, setF] = useState({
+    nombre: '', telefono: '', correo: '', entrega: 'retiro', direccion: '', pago: 'linea', nota: '',
+    acepto: false, aceptoTerminos: false, factura: false, facturaNombre: '', facturaDocumento: '',
+  });
   const [err, setErr] = useState({});
   const [envio, setEnvio] = useState({ estado: 'editando', pedido: null, enlace: '', error: '' });
   const formulario = useRef(null);
@@ -80,7 +111,12 @@ export default function Checkout() {
   const validarPaso = (n) => errores(
     n === 0 ? { nombre: validarNombre(f.nombre), telefono: validarTelefono(f.telefono), correo: validarCorreo(f.correo) }
       : n === 1 ? { direccion: f.entrega === 'domicilio' ? validarRequerido(f.direccion, 'Escribe la dirección: provincia, corregimiento, calle y una referencia.') : '' }
-      : { acepto: f.acepto ? '' : 'Marca la casilla para que podamos usar tus datos en este pedido.' },
+      : {
+        acepto: f.acepto ? '' : 'Marca la casilla para que podamos usar tus datos en este pedido.',
+        aceptoTerminos: f.aceptoTerminos ? '' : 'Para comprar, acepta los términos y condiciones.',
+        facturaNombre: f.factura ? validarRequerido(f.facturaNombre.trim().length >= 2 ? f.facturaNombre : '', 'Escribe el nombre o la razón social.') : '',
+        facturaDocumento: f.factura ? (/^[A-Za-z0-9-]{3,30}$/.test(f.facturaDocumento.trim()) ? '' : 'Escribe el RUC o la cédula, por ejemplo 8-123-456.') : '',
+      },
   );
 
   const enfocarError = () => requestAnimationFrame(() => formulario.current?.querySelector('[aria-invalid="true"]')?.focus());
@@ -96,20 +132,25 @@ export default function Checkout() {
   async function enviar() {
     setEnvio({ estado: 'enviando', pedido: null, enlace: '', error: '' });
     try {
-      const datos = { ...f, pago };
       const pedido = await crearPedido({
         uid: usuario?.uid,
         cliente: { nombre: f.nombre.trim(), telefono: f.telefono.trim(), correo: f.correo.trim(), direccion: f.entrega === 'domicilio' ? f.direccion.trim() : '' },
         entrega: f.entrega, pago, nota: f.nota,
-        items: lineas.map((l) => ({ productoId: l.productoId, variante: l.variante, varianteNombre: l.varianteNombre, nombre: l.nombre, precioCentavos: l.precio, cantidad: l.cantidad, foto: l.foto ?? null })),
-        totales: t,
+        factura: f.factura ? { nombre: f.facturaNombre.trim(), documento: f.facturaDocumento.trim() } : null,
+        items: lineas.map((l) => ({ productoId: l.productoId, variante: l.variante, vi: l.vi, varianteNombre: l.varianteNombre, nombre: l.nombre, precioCentavos: l.precio, cantidad: l.cantidad, foto: l.foto ?? null })),
       });
-      const enlace = `https://wa.me/${SITIO.whatsapp}?text=${encodeURIComponent(mensajeWhatsApp(pedido, lineas, t, datos))}`;
+      const enlace = `https://wa.me/${SITIO.whatsapp}?text=${encodeURIComponent(mensajeWhatsApp(pedido, f))}`;
       window.open(enlace, '_blank', 'noopener');
-      setEnvio({ estado: 'exito', pedido: { ...pedido, lineas, totales: t }, enlace, error: '' });
+      setEnvio({ estado: 'exito', pedido: { ...pedido, totales: totalesDe(pedido) }, enlace, error: '' });
       vaciar();
-    } catch {
-      setEnvio({ estado: 'error', pedido: null, enlace: '', error: 'No pudimos registrar tu pedido. Revisa tu conexión y vuelve a intentarlo.' });
+    } catch (e) {
+      setEnvio({
+        estado: 'error', pedido: null, enlace: '',
+        error: e.codigo === 'cambio'
+          ? `${e.message} Recarga la página para ver tu carrito al día.`
+          : 'No pudimos registrar tu pedido. Revisa tu conexión y vuelve a intentarlo.',
+      });
+      if (e.codigo === 'cambio') reintentar();
     }
   }
 
@@ -123,6 +164,13 @@ export default function Checkout() {
         <h1 className="display">Pedido {p.id} recibido.</h1>
         <Badge estado={p.estado} />
         <p className="sub">Abrimos WhatsApp con tu pedido. Envía el mensaje y te confirmamos el total de {formatoPrecio(p.totales.total)} y el pago.</p>
+        {p.pago === 'transferencia' && (
+          <div className={s.instrucciones}>
+            <p><strong>Pago por transferencia:</strong> transfiere {formatoPrecio(p.totales.total)} y envíanos el comprobante por WhatsApp con el número {p.id}. Tu pedido queda pendiente de pago hasta que lo verifiquemos.</p>
+            <DatosBanco />
+          </div>
+        )}
+        {p.pago === 'linea' && <p className="suave">Paga con Yappy a {SITIO.yappy} y envíanos el comprobante por WhatsApp con el número {p.id}.</p>}
         <div className={s.exitoAcciones}>
           <a className="btn btn-accion" href={envio.enlace} target="_blank" rel="noopener noreferrer">Abrir WhatsApp otra vez</a>
           {usuario
@@ -141,6 +189,8 @@ export default function Checkout() {
   }
 
   const etiquetaFinal = `Enviar pedido de ${formatoPrecio(t.total)} por WhatsApp`;
+  // Las reglas revisan cada línea contra su producto y no pasan de MAX_ITEMS (src/lib/pedidos.js).
+  const demasiados = lineas.length > MAX_ITEMS;
 
   return (
     <>
@@ -171,6 +221,13 @@ export default function Checkout() {
             </div>
           )}
 
+          {demasiados && (
+            <div className={s.alerta} role="alert">
+              <p>Cada pedido lleva hasta {MAX_ITEMS} productos distintos (y hasta 10 unidades de cada uno). Deja {MAX_ITEMS} en el carrito y haz otro pedido con el resto.</p>
+              <Link href="/carrito" className="btn btn-marca">Revisar carrito</Link>
+            </div>
+          )}
+
           <AnimatePresence mode="wait" initial={false}>
             <motion.fieldset key={paso} className={s.grupo} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.2 }}>
               <legend className={s.leyendaPaso}>{PASOS[paso]}</legend>
@@ -184,7 +241,7 @@ export default function Checkout() {
               {paso === 1 && (
                 <>
                   <div className={s.opciones} role="radiogroup" aria-label="Tipo de entrega">
-                    {ENTREGAS.map((e) => (
+                    {entregas().map((e) => (
                       <label key={e.id} className={s.opcion}>
                         <input type="radio" name="entrega" value={e.id} checked={f.entrega === e.id} onChange={cambiar('entrega')} />
                         <span className={s.opcionNombre}>{e.nombre}</span>
@@ -206,6 +263,14 @@ export default function Checkout() {
                       <span className={s.opcionDetalle}>Búscanos como {SITIO.yappy} y envíanos el comprobante por WhatsApp.</span>
                     </label>
                     <label className={s.opcion}>
+                      <input type="radio" name="pago" value="transferencia" checked={pago === 'transferencia'} onChange={cambiar('pago')} />
+                      <span className={s.opcionNombre}>Transferencia bancaria</span>
+                      <span className={s.opcionDetalle}>
+                        Transfiere el total y envíanos el comprobante por WhatsApp con el número de pedido. El pedido queda pendiente de pago hasta que lo verifiquemos.
+                      </span>
+                      {pago === 'transferencia' && <DatosBanco />}
+                    </label>
+                    <label className={s.opcion}>
                       <input type="radio" name="pago" value="contra_entrega" checked={pago === 'contra_entrega'} onChange={cambiar('pago')} disabled={!totales.contraEntregaPermitida} />
                       <span className={s.opcionNombre}>Contra entrega</span>
                       <span className={s.opcionDetalle}>
@@ -215,8 +280,28 @@ export default function Checkout() {
                       </span>
                     </label>
                   </div>
-                  {lineas.some((l) => l.precio > SITIO.porPedidoDesde) && <p className={s.cuentaAviso} role="note">{SITIO.porPedido}</p>}
+                  {lineas.some((l) => l.porPedido) && <p className={s.cuentaAviso} role="note">{SITIO.porPedido}</p>}
                   <Campo como="textarea" etiqueta="Nota" opcional placeholder="Algo que debamos saber" value={f.nota} onChange={cambiar('nota')} />
+                  <div className="campo">
+                    <label className={s.acepto}>
+                      <input type="checkbox" checked={f.factura} onChange={cambiar('factura')} />
+                      <span>Quiero factura</span>
+                    </label>
+                  </div>
+                  {f.factura && (
+                    <>
+                      <Campo etiqueta="Nombre o razón social" autoComplete="organization" maxLength={120} value={f.facturaNombre} onChange={cambiar('facturaNombre')} error={err.facturaNombre} />
+                      <Campo etiqueta="RUC o cédula" maxLength={30} placeholder="8-123-456" value={f.facturaDocumento} onChange={cambiar('facturaDocumento')} error={err.facturaDocumento}
+                        ayuda="Te enviamos la factura por WhatsApp o correo." />
+                    </>
+                  )}
+                  <div className="campo">
+                    <label className={s.acepto}>
+                      <input type="checkbox" checked={f.aceptoTerminos} onChange={cambiar('aceptoTerminos')} aria-invalid={err.aceptoTerminos ? 'true' : undefined} aria-describedby={err.aceptoTerminos ? 'terminos-error' : undefined} />
+                      <span>Acepto los <Link href="/legal/terminos">términos y condiciones</Link> y la política de <Link href="/legal/devoluciones">cambios y devoluciones</Link>.</span>
+                    </label>
+                    {err.aceptoTerminos && <p id="terminos-error" className="error-campo">{err.aceptoTerminos}</p>}
+                  </div>
                   <div className="campo">
                     <label className={s.acepto}>
                       <input type="checkbox" checked={f.acepto} onChange={cambiar('acepto')} aria-invalid={err.acepto ? 'true' : undefined} aria-describedby={err.acepto ? 'acepto-error' : undefined} />
@@ -232,7 +317,7 @@ export default function Checkout() {
 
           <div className={s.navegacion}>
             {paso > 0 && <button type="button" className="btn btn-fantasma" onClick={() => setPaso(paso - 1)}>Atrás</button>}
-            <button type="submit" className={`btn ${paso === PASOS.length - 1 ? 'btn-accion' : 'btn-marca'} ${s.siguiente}`} disabled={envio.estado === 'enviando'}>
+            <button type="submit" className={`btn ${paso === PASOS.length - 1 ? 'btn-accion' : 'btn-marca'} ${s.siguiente}`} disabled={envio.estado === 'enviando' || demasiados}>
               {paso === PASOS.length - 1 ? (envio.estado === 'enviando' ? 'Enviando pedido' : etiquetaFinal) : `Continuar a ${PASOS[paso + 1].toLowerCase()}`}
             </button>
           </div>

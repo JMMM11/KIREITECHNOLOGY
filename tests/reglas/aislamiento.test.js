@@ -8,7 +8,7 @@ import {
   setDoc, terminate, updateDoc, where,
 } from 'firebase/firestore';
 import { armarPedido } from '../../src/lib/pedidos.js';
-import { guardarPedido } from '../../src/services/pedidos.js';
+import { guardarPedido, cambiarPedido } from '../../src/services/pedidos.js';
 
 const PROYECTO = 'demo-kirei';
 const [HOST, PUERTO] = (process.env.FIRESTORE_EMULATOR_HOST ?? '127.0.0.1:8080').split(':');
@@ -27,7 +27,7 @@ const rechaza = (promesa) => assert.rejects(promesa, (e) => e.code === 'permissi
 const perfil = (cambios = {}) => ({ nombre: 'Ana Pérez', telefono: '6123 4567', direcciones: [], favoritos: [], creadoEn: serverTimestamp(), ...cambios });
 const pedido = (uid) => armarPedido({
   uid, cliente: { nombre: 'Ana Pérez', telefono: '6123 4567', correo: '', direccion: '' }, entrega: 'retiro', pago: 'linea', nota: '',
-  items: [{ productoId: 'p1', variante: 'unica', varianteNombre: '', nombre: 'Audífonos', precioCentavos: 2000, cantidad: 1, foto: null }],
+  items: [{ productoId: 'p1', variante: 'unica', vi: -1, varianteNombre: '', nombre: 'Audífonos', precioCentavos: 2000, cantidad: 1, foto: null }],
   totales: { subtotal: 2000, envio: 0, cargoContraEntrega: 0, total: 2000 },
 });
 
@@ -39,6 +39,8 @@ beforeEach(async () => {
   beto = base('beto', 'beto@ejemplo.com');
   dueno = base(DUENO, 'dueno@ejemplo.com');
   empleado = base('empleado', 'empleado@ejemplo.com');
+  // Las reglas revisan cada línea del pedido contra su producto.
+  await setDoc(doc(dueno, 'productos', 'p1'), { nombre: 'Audífonos', precioCentavos: 2000, estado: 'publicado' });
 });
 after(async () => {
   await Promise.all(apps.map(async (a) => { await terminate(getFirestore(a)); await deleteApp(a); }));
@@ -73,7 +75,7 @@ test('el dueño da acceso al panel; el admin nuevo trabaja pero no reparte acces
   await setDoc(doc(dueno, 'admins', 'empleado'), { nombre: 'Empleado', correo: 'empleado@ejemplo.com', agregadoEn: serverTimestamp() });
   const p = await guardarPedido(ana, pedido('ana'));
   assert.equal((await getDocs(collection(empleado, 'pedidos'))).size, 1);
-  await updateDoc(doc(empleado, 'pedidos', p.id), { estado: 'confirmado', seguimiento: '', actualizadoEn: serverTimestamp() });
+  await cambiarPedido(empleado, { ...p, estado: 'recibido' }, { estado: 'confirmado', pagoEstado: 'pagado' }, 'empleado');
   await rechaza(setDoc(doc(empleado, 'admins', 'beto'), { nombre: 'Beto', correo: '', agregadoEn: serverTimestamp() }));
   await rechaza(deleteDoc(doc(empleado, 'admins', 'empleado')));
   await rechaza(updateDoc(doc(empleado, 'admins', 'empleado'), { nombre: 'Otro' }));

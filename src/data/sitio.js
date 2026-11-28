@@ -1,16 +1,25 @@
+// Datos fijos de la tienda y valores INICIALES de los comerciales. Teléfono, WhatsApp, Yappy, correo, dirección,
+// lema, responsable, RUC, DV, banco y TARIFAS se editan en /admin > Configuración (Firestore configuracion/tienda)
+// y src/lib/configuracion.js los aplica sobre estos objetos al cargar la tienda.
 export const SITIO = {
   nombre: 'Kirei Technology',
   // Dirección principal de la tienda, sin "/" al final. Al comprar un dominio, cambia solo esta línea
   // (la usan index.html, el sitemap y robots.txt) y sigue docs/OPERACION.md > Dominio propio.
   url: 'https://kirie-technology-93481.web.app',
-  lema: 'POWER UP YOUR BEST SELF', // pendiente de confirmar
+  lema: 'POWER UP YOUR BEST SELF',
   telefono: '+507 6156 0839',
   whatsapp: '50761560839',
   // Perfumes (Aroma): los atiende otra persona, con su propio WhatsApp.
   telefonoAroma: '+507 6868 2290',
   whatsappAroma: '50768682290',
-  correo: '', // [pendiente]: al definirlo, las citas también se pueden enviar por correo a la tienda
+  correo: '', // [pendiente]: lo pone el dueño en Configuración
   instagram: ['kireitechnology'], // cuentas de Instagram, sin @
+  direccion: 'Panamá Oeste', // zona o dirección comercial (Configuración)
+  // Datos legales y bancarios: vacíos = [pendiente]. Nunca inventarlos; los llena el dueño en Configuración.
+  responsable: '',
+  ruc: '',
+  dv: '',
+  banco: { banco: '', titular: '', tipo: '', numero: '' },
   ubicacion: 'Tienda en línea desde Panamá Oeste',
   ubicacionPendiente: false, // sin local abierto al público: se vende solo en línea
   garantia: 'Garantía de 1 semana o según el daño, con revisión técnica.',
@@ -29,10 +38,10 @@ export const SITIO = {
   vistaPrevia: false,
   // Versión de la política de privacidad que acepta el cliente. Cámbiala al cambiar la política: queda guardada en cada pedido y cuenta.
   versionPrivacidad: '2026-11',
+  // Versión de los términos y condiciones que acepta el cliente en el checkout (se guarda en cada pedido).
+  versionTerminos: '2026-11',
   // UID del dueño: el único que da acceso al panel a otras personas. Debe coincidir con firestore.rules.
   duenoUid: 'SiAnST1DF5RATL2pq75ehocMwD73',
-  // Productos de más de este monto (centavos) se traen por pedido. Datos de la imagen de pedidos del dueño.
-  porPedidoDesde: 6000,
   porPedido: 'Producto por pedido: se reserva abonando el 50% por Yappy (@kireitechnology) y llega en 15 días, sin contar fines de semana. El saldo se paga al entregarlo.',
 };
 
