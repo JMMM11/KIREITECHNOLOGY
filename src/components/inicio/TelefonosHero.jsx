@@ -2,14 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import Foto from '../ui/Foto.jsx';
 import { PRODUCTOS } from '../../data/productos.js';
-import { formatoPrecio } from '../../lib/formatoPrecio.js';
-import { precioDe } from '../../lib/catalogo.js';
 import { rutaWeb } from '../../lib/fotos.js';
 import s from './TelefonosHero.module.css';
 
 const SECCIONES_MENU = ['Tecnología', 'Reparaciones', 'Aroma', 'Anime'];
-const gm2 = PRODUCTOS.find((p) => p.id === 'lenovo-gm2-pro');
-const desde = Math.min(...gm2.variantes.map((v) => precioDe(gm2, v)));
+// Producto estrella en el teléfono derecho: sus primeras fotos pasan solas en la pantalla 3D.
+const gengar = PRODUCTOS.find((p) => p.id === 'pokemon-mr37-gengar');
 
 // Un móvil con marco de titanio, isla, botones laterales y brillo. Todo el tamaño interior va en cqw: escala con el ancho del marco.
 function Movil({ className, children }) {
@@ -38,7 +36,7 @@ export default function TelefonosHero() {
     const seguir = () => (visible && !document.hidden ? api?.arrancar() : api?.parar());
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; seguir(); });
     const mover = (e) => { const r = caja.current.getBoundingClientRect(); api?.puntero(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1); };
-    const opciones = { quieto: !!reducir, foto: `${import.meta.env.BASE_URL}${encodeURI(rutaWeb(gm2.fotos[0].src, 640))}`, precio: formatoPrecio(desde) };
+    const opciones = { quieto: !!reducir, fotos: gengar.fotos.slice(0, 3).map((f) => `${import.meta.env.BASE_URL}${encodeURI(rutaWeb(f.src, 640))}`) };
     import('./escenaTelefonos.js')
       .then((m) => m.crearTelefonos(lienzo.current, opciones))
       .then((a) => {
@@ -80,13 +78,13 @@ export default function TelefonosHero() {
               <img src={`${import.meta.env.BASE_URL}marca/kirei-icono-naranja.svg`} alt="" width="14" height="26" />
               <span className={s.bolsa} />
             </div>
-            <p className={s.inicioTitulo}>Tecnología.<br /><span>Sin complicarte.</span></p>
+            <p className={s.inicioTitulo}>Producto<br /><span>estrella.</span></p>
             <div className={s.tarjeta}>
-              <div className={s.tarjetaFoto}><Foto foto={gm2.fotos[0]} alt="" sizes="160px" /></div>
-              <p className={s.tarjetaNombre}>{gm2.nombre}</p>
-              <p className={s.tarjetaPrecio}>Desde {formatoPrecio(desde)}</p>
+              <div className={s.tarjetaFoto}><Foto foto={gengar.fotos[0]} alt="" sizes="160px" /></div>
+              <p className={s.tarjetaNombre}>Pokémon MR37 Gengar</p>
+              <p className={s.tarjetaPrecio}>Audífonos de clip</p>
             </div>
-            <span className={s.boton}>Agregar al carrito</span>
+            <span className={s.boton}>Ver Gengar</span>
           </div>
         </Movil>
       </motion.div>
