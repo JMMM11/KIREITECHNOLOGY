@@ -163,3 +163,12 @@ test('vista previa al compartir: cada producto con su nombre, precio, foto y dat
   assert.ok(!raro.includes('"</script>'));
   assert.match(raro, /<title>A &quot;&lt;\/script&gt; \| Kirei Technology<\/title>/);
 });
+
+test('respaldo: las fechas quedan legibles y se respaldan todas las colecciones que usan las reglas', async () => {
+  const { aJson, COLECCIONES } = await import('../scripts/respaldo.mjs');
+  const fecha = { toDate: () => new Date('2026-11-28T10:00:00Z') };
+  assert.deepEqual(aJson({ a: fecha, b: [fecha, 1], c: { d: 'x' } }), { a: { __fecha: '2026-11-28T10:00:00.000Z' }, b: [{ __fecha: '2026-11-28T10:00:00.000Z' }, 1], c: { d: 'x' } });
+  const { readFileSync } = await import('node:fs');
+  const reglas = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
+  for (const m of reglas.matchAll(/match \/(?!databases)([a-z]+)\//g)) assert.ok(COLECCIONES.includes(m[1]), `el respaldo no incluye ${m[1]}`);
+});

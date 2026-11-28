@@ -47,13 +47,13 @@ npm run dev                  # http://localhost:5173
 | --- | --- |
 | `npm run dev` | Servidor de desarrollo con recarga automática |
 | `npm run build` | Compila la tienda en `dist/` para Firebase, con su sitemap y robots.txt |
-| `npm run build:pages` | Compila la versión de GitHub Pages en `_pages/` (vive en `/KIREITECHNOLOGY/`) |
 | `npm run preview` | Sirve la versión compilada para revisarla |
 | `npm test` | Pruebas de lógica: precios, pedidos, validaciones, datos y contraste |
 | `npm run test:reglas` | Pruebas de `firestore.rules` contra el emulador, incluido el aislamiento entre cuentas (necesita Java) |
 | `npm run test:e2e` | Pruebas en Chrome de los flujos de compra, en escritorio y celular, sin tocar la base real |
 | `npm run test:e2e:emulador` | Dos cuentas reales en los emuladores: una no ve los pedidos de la otra ni entra al panel (necesita Java) |
-| `python scripts/fotos-web.py` | Crea las copias livianas de las fotos nuevas de `Productos/` y `reparaciones/` |
+| `python scripts/fotos-web.py` | Prepara las fotos nuevas: WebP sin pérdida de `Productos/` y copias livianas de reparaciones y perfumes |
+| `npm run respaldo` | Respaldo de Firestore en `respaldos/` (pide la cuenta de administrador) |
 
 ## Publicar
 
@@ -64,7 +64,7 @@ npm run build
 npx firebase-tools deploy --only firestore:rules,hosting
 ```
 
-GitHub Pages se publica solo en cada push a `main` con `.github/workflows/pages.yml`: [jmmm11.github.io/KIREITECHNOLOGY](https://jmmm11.github.io/KIREITECHNOLOGY/).
+Lo normal es automático: al unir un PR a `main` con el CI en verde, `.github/workflows/deploy.yml` publica la web y las reglas en Firebase (único destino). Necesita el secreto y las variables que explica [docs/OPERACION.md](docs/OPERACION.md#publicar).
 
 Los pasos completos, cómo volver a una versión anterior y qué hacer si algo falla están en [docs/OPERACION.md](docs/OPERACION.md).
 

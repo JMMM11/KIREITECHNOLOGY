@@ -12,24 +12,28 @@ Guía para publicar la tienda, volver atrás y actuar cuando algo sale mal.
 
 ## Publicar
 
-La primera vez en cada computadora hay que iniciar sesión en Firebase (si no, sale `Failed to authenticate, have you run firebase login?`):
+**Lo normal: automático.** Al unir un PR a `main` (o hacer push a `main`), GitHub corre el CI (pruebas, reglas en el emulador y compilación) y, si sale verde, `.github/workflows/deploy.yml` publica la web en Firebase Hosting y las reglas de Firestore, juntas. Firebase es el único destino: GitHub Pages ya no se usa. En la pestaña **Actions** del repositorio se ve cada publicación y si funcionó.
 
-```bash
-npx firebase-tools login
-```
+El workflow se niega a publicar si falta la configuración de Firebase (así no sale una tienda que no guarda pedidos). Necesita, una vez, en GitHub > Settings > Secrets and variables > Actions:
 
-Se abre el navegador: entra con la cuenta de Google dueña del proyecto `kirie-technology` y acepta. Después:
+| Tipo | Nombre | Valor |
+| --- | --- | --- |
+| Secret | `FIREBASE_SERVICE_ACCOUNT` | El JSON completo de la cuenta de servicio (ver abajo). Nunca en el repositorio. |
+| Variable | `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID` | Los mismos de tu `.env.local` (son públicos). |
+| Variable | `VITE_CLOUDINARY_CLOUD_NAME`, `VITE_CLOUDINARY_UPLOAD_PRESET` | Para subir fotos desde el panel. |
+| Variable (opcional) | `VITE_SENTRY_DSN`, `VITE_CF_ANALYTICS_TOKEN` | Monitoreo de errores y analítica. Vacías = apagados. |
+
+**Cuenta de servicio (una vez):** Google Cloud Console > proyecto `kirie-technology` > IAM y administración > Cuentas de servicio > Crear cuenta de servicio, nombre `github-deploy`. Roles: **Administrador de Firebase Hosting** y **Administrador de reglas de Firebase**, más **Consumidor de Service Usage** (lo pide firebase-tools para revisar el proyecto). Después: la cuenta > Claves > Agregar clave > JSON. Pega el archivo completo en el secret `FIREBASE_SERVICE_ACCOUNT` y borra el archivo de tu computadora. Para publicar a mano desde GitHub: Actions > Publicar > Run workflow.
+
+**A mano (si hace falta):** la primera vez en cada computadora, `npx firebase-tools login`. Después, con `.env.local` completo:
 
 ```bash
 npm run build
 npx firebase-tools deploy --only firestore:rules,hosting
 ```
 
-- Solo cambiaste reglas: `npx firebase-tools deploy --only firestore:rules`.
-- Solo cambiaste la web: `npx firebase-tools deploy --only hosting`.
+- Sin `.env.local` la web compila **sin Firebase**: no guarda pedidos ni deja entrar al panel. No la publiques así.
 - Publica las reglas **antes o junto** con una web que use una colección nueva. Si no, esa sección mostrará el error de permisos.
-
-Después de publicar, abre la tienda en una ventana privada, abre la consola del navegador (F12) y revisa que no haya errores rojos, sobre todo de `Content Security Policy`.
 
 ## Que Google encuentre la tienda
 
@@ -90,14 +94,23 @@ Sentry es un servicio que te avisa por correo cuando a un cliente le falla algo 
 5. Deja `VITE_SENTRY_REPLAY=false` salvo que quieras grabar las sesiones con error; si lo activas, hay que avisarlo en la política de privacidad.
 6. Nunca pongas el "auth token" de Sentry en el proyecto: es secreto.
 
-## Analítica: Google Analytics y Meta Pixel
+## Analítica de visitas
 
-- **Google Analytics 4** te dice cuántas personas visitan, desde dónde llegan y qué productos miran. Es gratis.
-- **Meta Pixel** sirve para anuncios pagados en Facebook e Instagram: mide qué anuncio trajo a quién y arma públicos para volver a mostrarles anuncios. Solo vale la pena si vas a pagar publicidad en Meta.
+La tienda trae lista la analítica de **Cloudflare Web Analytics**: gratis, sin cookies y sin identificar a nadie (solo cuenta visitas por página). No se carga si el navegador pide no ser rastreado. Para activarla: crea una cuenta gratis en Cloudflare > Web Analytics > Add a site, escribe la dirección de la tienda, copia el **token** y guárdalo como variable `VITE_CF_ANALYTICS_TOKEN` en GitHub (y en tu `.env.local` si publicas a mano). La política de privacidad ya lo menciona.
 
-Las dos usan cookies que identifican a la persona, así que antes hay que agregar un aviso de cookies con "Aceptar" y "Rechazar", y no cargar nada hasta que acepte. También hay que actualizar la política de privacidad y la CSP de `firebase.json`.
+Google Analytics o Meta Pixel usan cookies que identifican a la persona: necesitarían un aviso de cookies con "Aceptar" y "Rechazar". Solo valen la pena si vas a pagar anuncios.
 
-Recomendación: por ahora no instales ninguna. Usa Search Console (gratis y sin cookies) para ver qué buscan en Google para llegar a ti, y las estadísticas de Instagram para tus publicaciones. Si después quieres Google Analytics o vas a pagar anuncios en Meta, crea la cuenta, pásame el ID de medición (`G-...`) o el ID del píxel y agrego el aviso de cookies con ellos.
+## Configuración, categorías y costos
+
+- **Configuración** (`/admin > Configuración`): WhatsApp, Yappy, correo, dirección, lema, responsable, RUC, DV, cuenta para transferencias y tarifas. La tienda los lee de Firestore (`configuracion/tienda`). Vacío = la tienda no lo muestra; los textos legales dicen `[pendiente]` y salen como borrador.
+- **Categorías** (`/admin > Categorías`): crear, editar, ocultar y borrar. Mientras no copies las del proyecto, la tienda usa las de `src/data/catalogos.js`.
+- **Costos** (`/admin > Costos`): costo por producto y ganancia de lo vendido. Solo los administradores los leen (reglas).
+
+## Pedidos y pagos
+
+- Cada pedido tiene **estado del pedido** (recibido, confirmado, enviado, entregado, cancelado) y **estado del pago** (pendiente, pagado, rechazado). Nace pendiente: una transferencia se marca pagada a mano, después de ver el comprobante.
+- Al **confirmar**, se descuentan las unidades del producto y del color; al **cancelar** uno confirmado, vuelven. Si no alcanzan, no cambia nada y avisa.
+- Las reglas revisan cada pedido contra los productos reales (precio, color, stock) y la configuración (envío, contra entrega). Por un límite de las reglas de Firestore, un pedido lleva **hasta 3 productos distintos** (con hasta 10 unidades de cada uno). Para quitar ese tope haría falta una Cloud Function, que exige el plan de pago.
 
 ## Productos
 
@@ -109,7 +122,9 @@ El dueño (UID fijo en `firestore.rules` y `src/data/sitio.js`) suma gente al eq
 
 ## Fotos
 
-La tienda sirve copias livianas en JPG (`Productos/web/`, `reparaciones/web/`); los originales no se publican. Al agregar fotos, corre `python scripts/fotos-web.py`: `npm test` falla si falta alguna copia.
+- **Productos:** la tienda muestra tus fotos originales de `Productos/`. Para las PNG, `python scripts/fotos-web.py` crea en `Productos/optimizadas/` una versión WebP **sin pérdida** (los mismos píxeles, ~45% menos peso) que el navegador baja si puede. Corre el script cada vez que agregues fotos: si falta alguna, `npm test` falla y no se publica (para no dejar fotos rotas). No borres esa carpeta.
+- **Reparaciones y perfumes:** sus originales pesan ~2 MB, así que se publican copias JPG en su carpeta `web/` (el mismo script las crea).
+- **Desde el panel:** las fotos que subes en `/admin` van a Cloudinary (necesita `VITE_CLOUDINARY_CLOUD_NAME` y `VITE_CLOUDINARY_UPLOAD_PRESET`, un preset **sin firma**).
 
 ## Pruebas de carga
 
@@ -118,15 +133,17 @@ Nunca contra producción.
 - Pedidos simultáneos contra el emulador: `npx -y firebase-tools@15 emulators:exec --only firestore --project demo-kirei "node tests/carga/pedidos-concurrentes.mjs"`.
 - Página y archivos contra un servidor local: `node tests/carga/estaticos.mjs http://localhost:5190 50 20` (con `npx vite preview` corriendo).
 
-## GitHub Pages
+## Respaldos
 
-La tienda también vive en https://jmmm11.github.io/KIREITECHNOLOGY/. GitHub Pages sirve la página desde la carpeta `/KIREITECHNOLOGY/` y no reescribe rutas como Firebase, por eso tiene su propio build (`npm run build:pages`, carpeta `_pages/`, con `404.html` para abrir rutas como `/producto/x`).
+Firestore no hace copias solo sin activar facturación. Una vez por semana (por ejemplo, el lunes):
 
-- Se publica solo en cada push a `main` (`.github/workflows/pages.yml`).
-- Configuración, una vez: Settings > Pages > Build and deployment > Source: **GitHub Actions**.
-- Para que lea Firestore: Settings > Secrets and variables > Actions > Variables, con los mismos nombres de `.env.example`. Sin ellas, usa los productos de `src/data/`.
-- Para iniciar sesión desde ahí: agrega `jmmm11.github.io` en Firebase Console > Authentication > Dominios autorizados.
-- GitHub Pages no permite encabezados propios: la CSP y demás encabezados de seguridad solo aplican en Firebase.
+```bash
+npm run respaldo
+```
+
+Pide el correo y la contraseña de un administrador, lee todas las colecciones (configuración, categorías, productos, costos, pedidos, citas, clientes, admins y comentarios) y deja un JSON por colección en `respaldos/AAAA-MM-DD/`. Esa carpeta no se sube a GitHub porque tiene datos de clientes: cópiala a un lugar privado (tu Google Drive personal, por ejemplo) y borra los respaldos de más de 3 meses. Si algún día activas facturación, Firestore ofrece copias automáticas diarias (Firestore > Recuperación ante desastres).
+
+Para recuperar un dato puntual, búscalo en el JSON y vuelve a escribirlo desde el panel. Las fechas quedan como `{ "__fecha": "2026-11-28T10:00:00.000Z" }`.
 
 ## Volver a una versión anterior
 
