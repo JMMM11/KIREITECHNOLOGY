@@ -1,5 +1,7 @@
 rules_version = '2';
 
+// Configuración y categorías: cualquiera las lee; solo el administrador las cambia.
+// Costos: solo el administrador los lee y escribe.
 // Productos: cualquiera lee los publicados; solo el administrador lee borradores y escribe.
 // Usuarios: cada cliente solo ve y cambia su perfil.
 // Pedidos: cualquiera los crea (con o sin cuenta); el cliente con cuenta ve los suyos; el administrador ve todos
@@ -34,6 +36,57 @@ service cloud.firestore {
     }
     function centavos(v) {
       return v is int && v >= 0;
+    }
+
+    // Configuración comercial (un solo documento: configuracion/tienda). La lee cualquiera porque la tienda la
+    // muestra (teléfono, tarifas, datos para transferir, RUC); solo el administrador la cambia.
+    // La forma debe coincidir con normalizarConfiguracion (src/lib/configuracion.js).
+    function tarifaValida(v) {
+      return v == null || (v is int && v >= 0 && v <= 100000);
+    }
+    function configValida(c) {
+      return c.keys().hasOnly(['telefono', 'whatsapp', 'yappy', 'correo', 'direccion', 'lema', 'responsable', 'ruc', 'dv', 'banco', 'tarifas', 'actualizadoEn'])
+        && c.keys().hasAll(['telefono', 'whatsapp', 'yappy', 'correo', 'direccion', 'lema', 'responsable', 'ruc', 'dv', 'banco', 'tarifas', 'actualizadoEn'])
+        && texto(c.telefono, 0, 20) && c.whatsapp is string && c.whatsapp.matches('[0-9]{0,15}')
+        && texto(c.yappy, 0, 40) && texto(c.correo, 0, 120) && texto(c.direccion, 0, 200) && texto(c.lema, 0, 60)
+        && texto(c.responsable, 0, 120) && texto(c.ruc, 0, 30) && texto(c.dv, 0, 4)
+        && c.banco is map && c.banco.keys().hasOnly(['banco', 'titular', 'tipo', 'numero'])
+        && texto(c.banco.banco, 0, 60) && texto(c.banco.titular, 0, 120) && texto(c.banco.tipo, 0, 30) && texto(c.banco.numero, 0, 40)
+        && c.tarifas is map && c.tarifas.keys().hasOnly(['envioDomicilio', 'envioPuntoEncuentro', 'contraEntregaMinimo', 'contraEntregaCargo'])
+        && c.tarifas.envioDomicilio is int && tarifaValida(c.tarifas.envioDomicilio)
+        && tarifaValida(c.tarifas.envioPuntoEncuentro)
+        && c.tarifas.contraEntregaMinimo is int && tarifaValida(c.tarifas.contraEntregaMinimo)
+        && c.tarifas.contraEntregaCargo is int && tarifaValida(c.tarifas.contraEntregaCargo)
+        && c.actualizadoEn == request.time;
+    }
+    match /configuracion/{id} {
+      allow read: if id == 'tienda';
+      allow create, update: if id == 'tienda' && esAdmin() && configValida(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Categorías: públicas (la tienda las muestra); las crea, edita y borra el administrador.
+    // La forma debe coincidir con normalizarCategoria (src/lib/categorias.js).
+    function categoriaValida(c) {
+      return c.keys().hasOnly(['seccion', 'nombre', 'frase', 'orden', 'visible'])
+        && c.keys().hasAll(['seccion', 'nombre', 'frase', 'orden', 'visible'])
+        && c.seccion in ['tecnologia', 'aroma', 'anime']
+        && texto(c.nombre, 1, 40) && texto(c.frase, 0, 120)
+        && c.orden is int && c.orden >= 0 && c.orden <= 999 && c.visible is bool;
+    }
+    match /categorias/{id} {
+      allow read: if true;
+      allow create, update: if esAdmin() && id.matches('[a-z0-9-]{2,40}') && categoriaValida(request.resource.data);
+      allow delete: if esAdmin() && !(id in ['aroma', 'anime']);
+    }
+
+    // Costo de cada producto (para ver la ganancia). Solo el administrador lo lee o lo escribe: nunca el cliente.
+    match /costos/{productoId} {
+      allow read, delete: if esAdmin();
+      allow create, update: if esAdmin()
+        && request.resource.data.keys().hasOnly(['costoCentavos', 'actualizadoEn'])
+        && centavos(request.resource.data.costoCentavos) && request.resource.data.costoCentavos <= 10000000
+        && request.resource.data.actualizadoEn == request.time;
     }
 
     match /productos/{id} {

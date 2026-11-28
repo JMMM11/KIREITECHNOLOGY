@@ -17,7 +17,7 @@ const DATOS_SUGERIDOS = ['Bluetooth', 'Batería', 'Pantalla', 'Resistencia al ag
 
 const aTexto = (c) => (c == null ? '' : (c / 100).toFixed(2));
 
-export default function EditorProducto({ producto, existentes, alTerminar }) {
+export default function EditorProducto({ producto, existentes, categorias, alTerminar }) {
   const esNuevo = producto === NUEVO;
   const [f, setF] = useState(() => ({
     nombre: producto.nombre, categoriaId: producto.categoriaId, marca: producto.marca ?? '',
@@ -107,7 +107,7 @@ export default function EditorProducto({ producto, existentes, alTerminar }) {
       <div className={s.rejilla}>
         <Campo etiqueta="Nombre" value={f.nombre} onChange={cambiar('nombre')} error={err.nombre} />
         <Campo etiqueta="Categoría" como="select" value={f.categoriaId} onChange={cambiar('categoriaId')}>
-          {CATEGORIAS.map((c) => <option key={c.id} value={c.id}>{c.nombre}</option>)}
+          {(categorias?.length ? categorias : CATEGORIAS).map((c) => <option key={c.id} value={c.id}>{c.nombre}{c.visible === false ? ' (oculta)' : ''}</option>)}
         </Campo>
         <Campo etiqueta="Marca" opcional value={f.marca} onChange={cambiar('marca')} />
         <Campo etiqueta="Estado" como="select" value={f.estado} onChange={cambiar('estado')} ayuda="Borrador: no sale en la tienda.">

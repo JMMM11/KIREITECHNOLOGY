@@ -7,6 +7,9 @@ import { PRODUCTOS } from '../data/productos.js';
 import { actualizarPedido, listarPedidos } from './pedidos.js';
 import { cambiarEstadoCita, listarCitas } from './citas.js';
 import { borrarComentario, cambiarEstadoComentario, listarComentarios } from './comentarios.js';
+import {
+  borrarCategoria, guardarCategoria, guardarConfiguracion, guardarCosto, leerCategorias, leerConfiguracion, leerCostos, sembrarCategorias,
+} from './configuracion.js';
 
 export const vigilarSesion = (fn) => onAuthStateChanged(auth, fn);
 export const entrar = (correo, clave) => signInWithEmailAndPassword(auth, correo, clave);
@@ -84,6 +87,16 @@ export function ajustarStock(items, signo) {
   });
 }
 export { esAdmin } from './cuenta.js';
+
+// Configuración, categorías y costos (services/configuracion.js; las reglas solo dejan escribir al administrador).
+export const configuracion = () => leerConfiguracion(db);
+export const guardarConfig = (datos) => guardarConfiguracion(db, datos);
+export const categorias = () => leerCategorias(db);
+export const guardarCat = (cat) => guardarCategoria(db, cat);
+export const borrarCat = (id) => borrarCategoria(db, id);
+export const sembrarCats = (locales, existentes) => sembrarCategorias(db, locales, existentes);
+export const costos = () => leerCostos(db);
+export const guardarCostoProducto = (id, centavos) => guardarCosto(db, id, centavos);
 export const comentarios = () => listarComentarios(db);
 export const estadoComentario = (id, estado) => cambiarEstadoComentario(db, id, estado);
 export const eliminarComentario = (id) => borrarComentario(db, id);

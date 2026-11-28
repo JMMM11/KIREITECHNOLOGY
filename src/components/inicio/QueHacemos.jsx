@@ -3,16 +3,16 @@ import Aparece from '../ui/Aparece.jsx';
 import Foto from '../ui/Foto.jsx';
 import Icono from '../ui/Icono.jsx';
 import { ICONOS, ICONOS_CATEGORIA } from '../iconos.js';
-import { CATEGORIAS } from '../../data/catalogos.js';
+import { useDatos } from '../../context/DatosContext.jsx';
 import { PRODUCTOS } from '../../data/productos.js';
 import s from './QueHacemos.module.css';
 
 // Foto de ambiente de la tienda: los Lenovo GM2 Pro.
 const ESCENA = PRODUCTOS.find((p) => p.id === 'lenovo-gm2-pro')?.fotos.find((f) => f.src.endsWith('LEnovogm2pro.avif'));
-const CATEGORIAS_TECNO = CATEGORIAS.filter((c) => c.seccion === 'tecnologia' && c.visible);
 
 // Introducción de la portada: qué hace y qué vende Kirei. La compra ocurre en cada sección, no aquí.
 export default function QueHacemos() {
+  const CATEGORIAS_TECNO = useDatos().categorias.filter((c) => c.seccion === 'tecnologia');
   return (
     <section className={`seccion ${s.seccion}`} aria-labelledby="que-hacemos">
       <div className="contenedor">

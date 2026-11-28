@@ -11,15 +11,20 @@ import ClientesAdmin from './ClientesAdmin.jsx';
 import ComentariosAdmin from './ComentariosAdmin.jsx';
 import ResumenAdmin from './ResumenAdmin.jsx';
 import InventarioAdmin from './InventarioAdmin.jsx';
+import CategoriasAdmin from './CategoriasAdmin.jsx';
+import CostosAdmin from './CostosAdmin.jsx';
+import ConfiguracionAdmin from './ConfiguracionAdmin.jsx';
 import { CATEGORIAS } from '../../data/catalogos.js';
 import { formatoPrecio } from '../../lib/formatoPrecio.js';
-import { entrar, esAdmin, importarLocales, salir, sobrantes, todosLosProductos, vigilarSesion } from '../../services/admin.js';
+import { categorias, entrar, esAdmin, importarLocales, salir, sobrantes, todosLosProductos, vigilarSesion } from '../../services/admin.js';
 import { SITIO } from '../../data/sitio.js';
 import { PRODUCTOS } from '../../data/productos.js';
 import s from './Admin.module.css';
 
-const VISTAS = [['resumen', 'Resumen'], ['productos', 'Productos'], ['inventario', 'Inventario'], ['pedidos', 'Pedidos'], ['citas', 'Citas'], ['clientes', 'Clientes'], ['comentarios', 'Comentarios']];
-const NOMBRE_CATEGORIA = Object.fromEntries(CATEGORIAS.map((c) => [c.id, c.nombre]));
+const VISTAS = [
+  ['resumen', 'Resumen'], ['pedidos', 'Pedidos'], ['productos', 'Productos'], ['inventario', 'Inventario'], ['categorias', 'Categorías'],
+  ['costos', 'Costos'], ['citas', 'Citas'], ['clientes', 'Clientes'], ['comentarios', 'Comentarios'], ['configuracion', 'Configuración'],
+];
 
 function Entrar() {
   const [f, setF] = useState({ correo: '', clave: '' });
@@ -56,9 +61,11 @@ function Productos() {
   const [error, setError] = useState('');
   const [editando, setEditando] = useState(null);
   const [importando, setImportando] = useState(false);
+  const [cats, setCats] = useState([]);
+  const nombreCategoria = (id) => (cats.length ? cats : CATEGORIAS).find((c) => c.id === id)?.nombre ?? id;
 
-  const cargar = () => todosLosProductos()
-    .then((l) => { setLista(l); setError(''); })
+  const cargar = () => Promise.all([todosLosProductos(), categorias().catch(() => [])])
+    .then(([l, c]) => { setLista(l); setCats(c.sort((a, b) => a.orden - b.orden)); setError(''); })
     .catch(() => setError('No pudimos leer los productos. Revisa que tu UID esté en las reglas de Firestore.'));
   useEffect(() => { cargar(); }, []);
 
@@ -76,6 +83,7 @@ function Productos() {
       <EditorProducto
         producto={editando}
         existentes={(lista ?? []).map((p) => p.id)}
+        categorias={cats}
         alTerminar={(cambio) => { setEditando(null); if (cambio) cargar(); }}
       />
     );
@@ -112,7 +120,7 @@ function Productos() {
               <span className={s.datos}>
                 <strong>{p.nombre}</strong>
                 <span className="suave chico">
-                  {NOMBRE_CATEGORIA[p.categoriaId] ?? p.categoriaId} · {formatoPrecio(p.precioCentavos)}
+                  {nombreCategoria(p.categoriaId)} · {formatoPrecio(p.precioCentavos)}
                   {p.stock === 0 ? ' · Agotado' : p.stock != null && ` · ${p.stock} ${p.stock === 1 ? 'unidad' : 'unidades'}`}
                 </span>
               </span>
@@ -171,6 +179,9 @@ export default function PanelAdmin() {
         resumen: <ResumenAdmin ir={setVista} />,
         productos: <Productos />,
         inventario: <InventarioAdmin />,
+        categorias: <CategoriasAdmin />,
+        costos: <CostosAdmin />,
+        configuracion: <ConfiguracionAdmin />,
         pedidos: <PedidosAdmin />,
         citas: <CitasAdmin />,
         clientes: <ClientesAdmin esDuenoTienda={esDuenoTienda} />,
