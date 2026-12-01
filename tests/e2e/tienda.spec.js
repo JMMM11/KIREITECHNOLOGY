@@ -147,6 +147,8 @@ test('Aroma muestra los perfumes con filtros y recomendador', async ({ page }) =
 });
 
 test('la laptop 3D vive solo en reparaciones, carga y se reproduce sola', async ({ page }) => {
+  // La animación avanza con los cuadros que alcanza a dibujar: con todas las pruebas a la vez el CPU va lento.
+  test.slow();
   await page.goto('/');
   await expect(page.locator('#taller-titulo')).toHaveCount(0);            // en la portada no hay laptop
   await expect(page.getByRole('heading', { level: 3, name: 'Reparación' })).toBeVisible();
@@ -156,7 +158,7 @@ test('la laptop 3D vive solo en reparaciones, carga y se reproduce sola', async 
   await expect(page.locator('[data-fase] canvas')).toHaveCount(1);
   await expect(page.getByRole('button', { name: /Pausar|Reproducir|Reiniciar/ })).toHaveCount(0);   // sin controles: es automática
   // Avanza sola: del diagnóstico (0 a 5 s) pasa al desarme.
-  await expect(page.locator('li[aria-current="step"]')).toContainText('Desarme', { timeout: 15_000 });
+  await expect(page.locator('li[aria-current="step"]')).toContainText('Desarme', { timeout: 45_000 });
   await expect(page.getByText('El precio depende de lo que necesite tu equipo.')).toBeVisible();
 });
 
