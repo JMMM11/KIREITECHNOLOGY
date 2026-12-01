@@ -207,6 +207,17 @@ Manual de marca del dueño (noviembre 2026). Los tokens viven en `src/styles/tok
   - `tema-aroma` (Aroma): papel y durazno, títulos en marino, líneas y etiquetas en cobre, tarjetas blancas con borde fino y la foto sobre arena.
 - **Excepciones a propósito:** el logo de Google en el botón de acceso conserva sus colores oficiales, y los marcos metálicos de los teléfonos de la portada y los materiales de la laptop 3D son materiales del dibujo, no colores de marca.
 - **Imagen para compartir:** `scripts/og/og.html` con fotos reales (tecnología, perfumes y reparación); se regenera con `node scripts/og/generar.mjs`.
+- **Logos (`public/marca/`):** los originales son `kirei-logo-fondo-claro.svg`, `kirei-logo-fondo-oscuro.svg`, `kirei-icono.svg` y `kirei-icono-naranja.svg`. De ellos sale el juego de tamaños fijos, que se regenera con `node scripts/marca.mjs` si cambian los originales:
+
+  | Archivo | Qué es | Para qué |
+  | --- | --- | --- |
+  | `kirei-logo-64x64.svg` | Ícono naranja, cuadrado | Avatar, favicon grande, firmas |
+  | `kirei-logo-120x40.svg` | Logo completo | Espacios chicos: firmas de correo, facturas |
+  | `kirei-logo-200x67.svg` | Logo completo | Encabezados, documentos |
+  | `kirei-logo-300x100.svg` | Logo completo | Afiches, presentaciones |
+  | `kirei-logo-1024x1024.png` | Ícono sobre blanco | Foto de perfil en redes, WhatsApp Business, app |
+
+  Se publican en `https://kirie-technology-93481.web.app/marca/<archivo>`.
 
 ## Portada y entrada de las páginas
 

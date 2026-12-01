@@ -172,3 +172,15 @@ test('respaldo: las fechas quedan legibles y se respaldan todas las colecciones 
   const reglas = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
   for (const m of reglas.matchAll(/match \/(?!databases)([a-z]+)\//g)) assert.ok(COLECCIONES.includes(m[1]), `el respaldo no incluye ${m[1]}`);
 });
+
+test('logos de la marca: cada tamaño encaja el dibujo sin deformarlo y existen los archivos', async () => {
+  const { viewBoxCentrado } = await import('../scripts/marca.mjs');
+  const { existsSync } = await import('node:fs');
+  for (const [w, h] of [[120, 40], [200, 67], [300, 100]]) {
+    const [, , vw, vh] = viewBoxCentrado(w, h).split(' ').map(Number);
+    assert.ok(Math.abs(vw / vh - w / h) < 0.01, `${w}x${h} se deforma`);
+    assert.ok(vw >= 394 && vh >= 78, `${w}x${h} recorta el logo`);
+    assert.ok(existsSync(new URL(`../public/marca/kirei-logo-${w}x${h}.svg`, import.meta.url)));
+  }
+  for (const n of ['kirei-logo-64x64.svg', 'kirei-logo-1024x1024.png']) assert.ok(existsSync(new URL(`../public/marca/${n}`, import.meta.url)), n);
+});
