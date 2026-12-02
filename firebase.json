@@ -92,7 +92,7 @@
         ]
       },
       {
-        "source": "@(marca|marcas|pagos|aroma)/**",
+        "source": "@(marca|marcas|pagos|aroma)/**/*.@(webp|png|jpg|jpeg|svg|avif)",
         "headers": [
           {
             "key": "Cache-Control",

@@ -7,12 +7,13 @@ import { ICONOS } from '../components/iconos.js';
 import { AYUDA } from '../data/textos.js';
 import { SITIO } from '../data/sitio.js';
 import { useTituloPagina } from '../hooks/useTituloPagina.js';
+import { PAGINAS } from '../data/paginas.js';
 import s from './Paginas.module.css';
 
 // Cada tema es una fila que se abre; la lista misma es el índice. /ayuda/pagos abre "Pagos".
 export default function Ayuda({ params = {} }) {
   const tema = AYUDA.find((a) => a.id === params.seccion);
-  useTituloPagina(tema ? `${tema.titulo}: ayuda` : 'Ayuda', tema ? `${tema.titulo} en Kirei Technology: ${tema.resumen}.` : 'Cómo comprar en Kirei Technology: pedidos por WhatsApp, pago con Yappy, entregas en Panamá y garantía.');
+  useTituloPagina(tema ? `${tema.titulo}: ayuda` : PAGINAS.ayuda.titulo, tema ? `${tema.titulo} en Kirei Technology: ${tema.resumen}.` : PAGINAS.ayuda.descripcion);
   const [abierto, setAbierto] = useState(params.seccion ?? null);
 
   useEffect(() => {
