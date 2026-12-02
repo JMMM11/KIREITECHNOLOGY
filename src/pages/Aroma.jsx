@@ -9,13 +9,14 @@ import { datosPerfume } from '../lib/aroma.js';
 import { enCategoria } from '../lib/catalogo.js';
 import { useDatos } from '../context/DatosContext.jsx';
 import { useTituloPagina } from '../hooks/useTituloPagina.js';
+import { PAGINAS } from '../data/paginas.js';
 import s from '../components/aroma/Aroma.module.css';
 
 const hablar = `https://wa.me/${SITIO.whatsappAroma}?text=${encodeURIComponent('Hola Kirei, quiero saber de los perfumes de Aroma.')}`;
 
 // Aroma: perfumería con el tema tema-aroma (papel, durazno, marino y cobre). Muestra los perfumes publicados en la categoría "aroma".
 export default function Aroma() {
-  useTituloPagina('Aroma', 'Perfumes de mujer y hombre en Panamá con Kirei Technology: Lattafa, Ariana Grande, Armaf y más. Envío a domicilio o retiro gratis.');
+  useTituloPagina(PAGINAS.aroma.titulo, PAGINAS.aroma.descripcion);
   const { productos } = useDatos();
   const [familia, setFamilia] = useState('');
   const [genero, setGenero] = useState('');

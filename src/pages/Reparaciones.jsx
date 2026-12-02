@@ -12,6 +12,7 @@ import { SITIO } from '../data/sitio.js';
 import { errores, validarNombre, validarRequerido, validarTelefono } from '../lib/validacion.js';
 import { crearCita } from '../services/tienda.js';
 import { useTituloPagina } from '../hooks/useTituloPagina.js';
+import { PAGINAS } from '../data/paginas.js';
 import { useCuenta } from '../context/CuentaContext.jsx';
 import s from './Paginas.module.css';
 
@@ -31,7 +32,7 @@ function textoCita(c) {
 }
 
 export default function Reparaciones() {
-  useTituloPagina('Reparación de computadoras', 'Reparación de computadoras y laptops en Panamá Oeste: diagnóstico, pantalla, batería, teclado, Windows y mantenimiento. Agenda por WhatsApp.');
+  useTituloPagina(PAGINAS.reparaciones.titulo, PAGINAS.reparaciones.descripcion);
   const [f, setF] = useState({ nombre: '', telefono: '', dispositivo: '', servicio: '', fechaPreferida: '', detalle: '', acepto: false });
   const [err, setErr] = useState({});
   const { perfil } = useCuenta();

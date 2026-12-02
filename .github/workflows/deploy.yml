@@ -1,5 +1,6 @@
 # Publica la tienda en Firebase (único destino): web en Hosting y reglas de Firestore, juntas.
-# Corre solo cuando el CI (pruebas, reglas en el emulador y compilación) pasó en main, y con ese mismo commit.
+# Corre cuando el CI (pruebas, reglas en el emulador y compilación) pasó en main, con ese mismo commit, y cada día
+# a la misma hora con lo último de main (para Google; ver más abajo).
 #
 # Requiere una vez en GitHub > Settings > Secrets and variables > Actions (ver docs/OPERACION.md > Publicación):
 #   Secret   FIREBASE_SERVICE_ACCOUNT  JSON de la cuenta de servicio github-deploy (nunca en el repo).
@@ -14,6 +15,10 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+  # Una vez al día (5:00 a. m. de Panamá) se vuelve a compilar con los productos de Firestore: lo que el dueño
+  # agrega o cambia en /admin entra al sitemap, a las páginas para Google y al feed de Merchant Center.
+  schedule:
+    - cron: '0 10 * * *'
 
 permissions:
   contents: read
@@ -27,7 +32,7 @@ jobs:
   publicar:
     # Desde el CI: solo si salió verde y fue un push a main de este repositorio (nunca un PR de otra persona).
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' ||
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push' &&
        github.event.workflow_run.head_repository.full_name == github.repository)

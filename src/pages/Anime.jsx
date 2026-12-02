@@ -1,9 +1,9 @@
 import SeccionTienda from './SeccionTienda.jsx';
+import { PAGINAS } from '../data/paginas.js';
 
 const DATOS = {
   categoriaId: 'anime',
-  titulo: 'Anime',
-  descripcion: 'Audífonos de clip y fundas para AirPods 4 de Pokémon en Panamá. Envío a domicilio o retiro gratis.',
+  ...PAGINAS.anime,
   vacio: {
     titulo: 'Zona Anime: próximamente.',
     texto: 'Llaveros, peluches, pines y más de tus series favoritas. Estamos preparando la sección.',

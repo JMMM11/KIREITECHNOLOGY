@@ -4,11 +4,12 @@ import Icono from '../components/ui/Icono.jsx';
 import { ICONOS } from '../components/iconos.js';
 import { SITIO } from '../data/sitio.js';
 import { useTituloPagina } from '../hooks/useTituloPagina.js';
+import { PAGINAS } from '../data/paginas.js';
 import s from './Paginas.module.css';
 
 // Todos los canales en un solo lugar. Se atiende por WhatsApp, sin horario fijo.
 export default function Contacto() {
-  useTituloPagina('Contacto', `Escríbenos por WhatsApp al ${SITIO.telefono} o por Instagram. Tienda en línea desde Panamá Oeste, pagos con Yappy o efectivo.`);
+  useTituloPagina(PAGINAS.contacto.titulo, PAGINAS.contacto.descripcion);
   const canales = [
     { icono: ICONOS.whatsapp, titulo: 'WhatsApp', enlace: SITIO.telefono, texto: 'Tecnología, reparaciones, citas y dudas. Respondemos lo antes posible.', href: `https://wa.me/${SITIO.whatsapp}` },
     { icono: ICONOS.whatsapp, titulo: 'WhatsApp de perfumes', enlace: SITIO.telefonoAroma, texto: 'Todo lo de Aroma: pedidos y dudas de perfumes.', href: `https://wa.me/${SITIO.whatsappAroma}` },

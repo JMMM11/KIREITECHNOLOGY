@@ -37,7 +37,14 @@ npx firebase-tools deploy --only firestore:rules,hosting
 
 ## Que Google encuentre la tienda
 
-Lo que ya hace el código: título y descripción propios en cada página, datos de negocio local (Panamá Oeste), preguntas frecuentes y, en cada producto, nombre, precio y disponibilidad en el formato que Google usa para mostrarlos en los resultados. `npm run build` genera `sitemap.xml` con cada producto publicado y `robots.txt`, que deja fuera el panel, la cuenta y el checkout.
+Lo que ya hace el código: título y descripción propios en cada página, datos de negocio local (Panamá Oeste), preguntas frecuentes y, en cada producto, nombre, precio y disponibilidad en el formato que Google usa para mostrarlos en los resultados. `npm run build` lee los productos y categorías publicados en Firestore (lo que editas en /admin; sin Firebase, los de `src/data`) y genera:
+
+- `sitemap.xml`: cada página pública y cada producto, con sus fotos (para Google Imágenes) y la fecha de su último cambio.
+- Un `index.html` propio por página (`/tecnologia`, cada categoría, `/aroma`, `/anime`, `/reparaciones`, `/ayuda`, `/contacto`, legales y cada producto) con su título, descripción, dirección canónica y datos para Google ya puestos: lista de productos en categorías y secciones, y el servicio de reparación en `/reparaciones`.
+- `feed-google.xml`: los productos con precio y foto en el formato de Google Merchant Center.
+- `robots.txt`, que deja fuera el panel, la cuenta y el checkout.
+
+**No hace falta indexar a mano cada día.** La publicación (`.github/workflows/deploy.yml`) corre en cada cambio de main y, además, todos los días a las 5:00 a. m. de Panamá, así que un producto nuevo del panel entra al sitemap en menos de un día. Google vuelve a leer el sitemap por su cuenta. Ojo: GitHub apaga las tareas diarias de un repositorio sin commits en 60 días; si pasa, actívala en GitHub > Actions > Publicar.
 
 Lo que tienes que hacer tú, una vez, cuando la tienda esté publicada en Firebase:
 
@@ -48,6 +55,12 @@ Lo que tienes que hacer tú, una vez, cuando la tienda esté publicada en Fireba
 5. En **Inspección de URL**, pega la portada y pulsa **Solicitar indexación**. Google tarda de días a semanas en mostrarla.
 6. Revisa un producto en la [prueba de resultados enriquecidos](https://search.google.com/test/rich-results): debe detectar "Producto".
 7. Crea tu ficha gratis en [Google Business Profile](https://www.google.com/business/) como negocio en línea de Panamá Oeste (sin dirección pública) con el enlace de la tienda y el WhatsApp. Es lo que más ayuda en búsquedas como "audífonos Panamá".
+
+Para salir con foto y precio en Google Shopping e Imágenes (gratis):
+
+1. Entra a [Google Merchant Center](https://merchants.google.com) con la misma cuenta y crea la tienda (país Panamá, moneda USD). Verifica y reclama la web con la cuenta de Search Console.
+2. Productos > Fuentes de datos > Agregar > **Archivo programado**, con la dirección `SITIO.url` + `/feed-google.xml`, y que lo lea a diario.
+3. Activa **Fichas gratuitas** (Crecimiento > Gestionar programas). Solo entran productos con precio: ponles precio a los perfumes en /admin para que salgan.
 
 Lo que más ayuda después: que cada producto tenga fotos y descripción propias, enlazar la tienda desde Instagram y WhatsApp Business, y pedir a los clientes que comenten.
 
@@ -80,7 +93,7 @@ Cuando compres un dominio (por ejemplo `kireitechnology.com`):
 3. Cambia `url` en `src/data/sitio.js` por `https://tudominio.com` (sin `/` al final). Con eso se actualizan la dirección canónica, Open Graph, los datos para Google, el sitemap y robots.txt.
 4. Firebase Console > Authentication > Configuración > **Dominios autorizados**: agrega el dominio (si no, el inicio de sesión con Google y Apple falla ahí).
 5. `npm run build` y `npx firebase-tools deploy --only hosting`.
-6. Search Console: agrega el dominio nuevo como propiedad y envía otra vez el sitemap. En la propiedad vieja usa **Cambio de dirección**.
+6. Search Console: agrega el dominio nuevo como propiedad (mejor de tipo **Dominio**, verificada con un registro TXT en el DNS) y envía otra vez el sitemap. En la propiedad vieja usa **Cambio de dirección**. En Merchant Center cambia la dirección del feed.
 7. Actualiza el enlace en Instagram, WhatsApp Business y Google Business Profile.
 
 ## Sentry: aviso cuando algo falla

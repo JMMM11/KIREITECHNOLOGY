@@ -12,6 +12,7 @@ import { ORDENES, SECCIONES } from '../data/catalogos.js';
 import { enCategoria, filtrarCatalogo } from '../lib/catalogo.js';
 import { useDatos } from '../context/DatosContext.jsx';
 import { useTituloPagina } from '../hooks/useTituloPagina.js';
+import { PAGINAS, metaCategoria } from '../data/paginas.js';
 import s from './Catalogo.module.css';
 
 const TECNO = SECCIONES.find((x) => x.id === 'tecnologia');
@@ -29,7 +30,8 @@ export default function Catalogo({ params = {}, buscar = false }) {
   const categoria = subcategorias.find((c) => c.id === params.categoria);
   const catId = categoria?.id ?? '';
   const enSeccion = useMemo(() => productos.filter((p) => subcategorias.some((c) => enCategoria(p, c.id))), [productos, subcategorias]);
-  useTituloPagina(categoria?.nombre ?? (buscar ? 'Buscar' : TECNO.nombre), categoria ? `${categoria.nombre} en Panamá: ${categoria.frase.toLowerCase()}. Retiro gratis o envío a domicilio.` : 'Audífonos inalámbricos, relojes inteligentes y accesorios en Panamá con garantía. Lenovo, LIGE, OLEVS y más.');
+  const meta = categoria ? metaCategoria(categoria) : buscar ? { titulo: 'Buscar', descripcion: PAGINAS.tecnologia.descripcion } : PAGINAS.tecnologia;
+  useTituloPagina(meta.titulo, meta.descripcion);
 
   const lista = useMemo(
     () => filtrarCatalogo(enSeccion, { categoria: catId, texto, orden, soloDisponibles }),
