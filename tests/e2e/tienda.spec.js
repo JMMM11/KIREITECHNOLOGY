@@ -111,6 +111,14 @@ test('los enlaces directos y las rutas que no existen responden bien', async ({ 
   await page.goto('/legal/privacidad');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Política de privacidad');
   // Sin responsable ni RUC configurados, los documentos legales se marcan como borrador y no inventan datos.
+  // Devoluciones tiene página propia; la dirección vieja lleva a la nueva y el pie la enlaza.
+  await page.goto('/legal/devoluciones');
+  await expect(page).toHaveURL(/\/devoluciones$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Política de devoluciones y garantía');
+  await expect(page.getByText(/dentro de los 7 días siguientes a la entrega, si el producto está sin usar y en su empaque/)).toBeVisible();
+  await expect(page.getByText(/Los perfumes abiertos no tienen devolución/)).toBeVisible();
+  await expect(page.getByText(/El reembolso se hace por transferencia bancaria/)).toBeVisible();
+  await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Devoluciones' })).toHaveAttribute('href', '/devoluciones');
   await page.goto('/legal/terminos');
   await expect(page.getByText(/Borrador en revisión/)).toBeVisible();
   await expect(page.getByText(/operada por \[pendiente: nombre del responsable\], con RUC \[pendiente\]/)).toBeVisible();

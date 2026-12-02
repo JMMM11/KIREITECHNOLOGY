@@ -8,7 +8,7 @@ import { datosLista, datosReparaciones, desdeFirestore, feedGoogle, htmlPagina, 
 import { rutaOptimizada } from '../src/lib/fotos.js';
 import { enCategoria } from '../src/lib/catalogo.js';
 import { SITIO } from '../src/data/sitio.js';
-import { LEGAL } from '../src/data/textos.js';
+import { LEGAL, rutaLegal } from '../src/data/textos.js';
 import { PAGINAS, metaCategoria, tituloCompleto } from '../src/data/paginas.js';
 import { FOTOS_REPARACION, GRUPOS_SERVICIO, SERVICIOS } from '../src/data/servicios.js';
 
@@ -79,7 +79,7 @@ const fotoTaller = urlFoto(FOTOS_REPARACION.portada.src);
 pagina('/reparaciones', PAGINAS.reparaciones, [datosReparaciones(SERVICIOS, fotoTaller)], { imagen: fotoTaller, ancho: FOTOS_REPARACION.portada.ancho, alto: FOTOS_REPARACION.portada.alto });
 pagina('/ayuda', PAGINAS.ayuda);
 pagina('/contacto', PAGINAS.contacto);
-for (const d of LEGAL) pagina(`/legal/${d.id}`, { titulo: d.tituloLargo, descripcion: d.descripcion });
+for (const d of LEGAL) pagina(rutaLegal(d), { titulo: d.tituloLargo, descripcion: d.descripcion });
 for (const p of productos) escribir(`/producto/${p.slug}`, htmlProducto(plantilla, p));
 
 // Sitemap con fotos (Google Imágenes) y fecha de último cambio de cada producto. Siempre con la dirección principal.
@@ -94,7 +94,7 @@ const entradas = [
   { loc: `${SITIO.url}/reparaciones`, imagenes: [...new Set(fotosTaller)] },
   { loc: `${SITIO.url}/ayuda` },
   { loc: `${SITIO.url}/contacto` },
-  ...LEGAL.map((d) => ({ loc: `${SITIO.url}/legal/${d.id}` })),
+  ...LEGAL.map((d) => ({ loc: `${SITIO.url}${rutaLegal(d)}` })),
   ...productos.map((p) => ({ loc: urlProducto(p), lastmod: fecha(p), imagenes: (p.fotos ?? []).map((f) => urlFoto(f.src)) })),
 ];
 writeFileSync(`${salida}/sitemap.xml`, sitemapXml(entradas));

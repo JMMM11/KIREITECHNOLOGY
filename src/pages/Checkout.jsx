@@ -298,7 +298,7 @@ export default function Checkout() {
                   <div className="campo">
                     <label className={s.acepto}>
                       <input type="checkbox" checked={f.aceptoTerminos} onChange={cambiar('aceptoTerminos')} aria-invalid={err.aceptoTerminos ? 'true' : undefined} aria-describedby={err.aceptoTerminos ? 'terminos-error' : undefined} />
-                      <span>Acepto los <Link href="/legal/terminos">términos y condiciones</Link> y la política de <Link href="/legal/devoluciones">cambios y devoluciones</Link>.</span>
+                      <span>Acepto los <Link href="/legal/terminos">términos y condiciones</Link> y la política de <Link href="/devoluciones">cambios y devoluciones</Link>.</span>
                     </label>
                     {err.aceptoTerminos && <p id="terminos-error" className="error-campo">{err.aceptoTerminos}</p>}
                   </div>

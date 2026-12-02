@@ -22,7 +22,7 @@ export const SITIO = {
   banco: { banco: '', titular: '', tipo: '', numero: '' },
   ubicacion: 'Tienda en línea desde Panamá Oeste',
   ubicacionPendiente: false, // sin local abierto al público: se vende solo en línea
-  garantia: 'Garantía de 1 semana o según el daño, con revisión técnica.',
+  garantia: 'Garantía de 30 días por defectos de fábrica, con revisión técnica.',
   cobertura: 'Envíos solo dentro de Panamá.',
   pagoEnLinea: 'Yappy',
   yappy: '@kireitechnology', // usuario de Yappy de la tienda (imagen de pedidos del dueño)

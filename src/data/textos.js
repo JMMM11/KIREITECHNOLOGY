@@ -28,7 +28,7 @@ export const INICIO = {
 // Ayuda: cada tema es una fila que se abre. "resumen" se lee con la fila cerrada.
 export const AYUDA = [
   {
-    id: 'garantia', titulo: 'Garantía', resumen: '1 semana o según el daño',
+    id: 'garantia', titulo: 'Garantía', resumen: '30 días por defectos de fábrica',
     parrafos: [SITIO.garantia, 'Si algo falla, escríbenos por WhatsApp. Revisamos el equipo y te decimos qué cubre.'],
   },
   {
@@ -166,14 +166,15 @@ export const LEGAL = [
       'Los tiempos de entrega son estimados. Kirei Technology no se hace responsable de demoras ocasionadas por situaciones fuera de su control (clima, restricciones de tráfico, etc.). En caso de retraso significativo, te notificaremos por WhatsApp.',
 
       '## 7. Garantía',
-      'Todos los productos vendidos por Kirei Technology cuentan con garantía de 1 semana o según el daño, con revisión técnica. Esta garantía cubre defectos de fabricación o funcionamiento no causados por mal uso del producto. Para hacer válida la garantía:',
+      'Todos los productos vendidos por Kirei Technology cuentan con garantía de 30 días por defectos de fábrica, con revisión técnica. Esta garantía cubre defectos de fabricación o funcionamiento no causados por mal uso del producto. Para hacer válida la garantía:',
       ['Contáctanos por WhatsApp al {telefono} dentro del plazo de garantía.', 'Describe el problema y, si es posible, adjunta fotos o video.', 'Coordinamos la revisión técnica del equipo.'],
       'La garantía no cubre daños por caídas, humedad, mal uso, modificaciones no autorizadas o desgaste natural.',
 
       '## 8. Devoluciones',
-      '[Pendiente: el dueño confirma el plazo y las condiciones de devolución.] Puedes solicitar la devolución de un producto dentro de los 7 días hábiles siguientes a la recepción, siempre que:',
-      ['El producto esté en las mismas condiciones en que fue entregado (sin uso, sin daños, con embalaje original).', 'Nos contactes por WhatsApp antes de devolver el producto para coordinar el proceso.'],
-      'Los gastos de devolución corren por cuenta del comprador, salvo que el motivo sea un defecto imputable a Kirei Technology. La devolución del importe se realizará por el mismo método de pago utilizado en un plazo máximo de 10 días hábiles tras recibir y revisar el producto.',
+      'Puedes solicitar la devolución de un producto dentro de los 7 días siguientes a la recepción, siempre que:',
+      ['El producto esté sin usar y en su empaque original, con todos sus accesorios.', 'Nos contactes por WhatsApp antes de devolver el producto para coordinar el proceso.'],
+      'Los perfumes abiertos no tienen devolución. La política completa está en kirie-technology-93481.web.app/devoluciones.',
+      'Los gastos de devolución corren por cuenta del comprador, salvo que el motivo sea un defecto imputable a Kirei Technology. La devolución del importe se realizará por transferencia bancaria en un plazo máximo de 10 días hábiles tras recibir y revisar el producto.',
       'Según la Ley 45 de 2007, el consumidor tiene derecho a retractarse de la compra en ventas a distancia dentro del plazo legal establecido.',
 
       '## 9. Responsabilidad',
@@ -218,28 +219,34 @@ export const LEGAL = [
   },
   {
     id: 'devoluciones',
+    ruta: '/devoluciones',   // página propia, fuera de /legal (se enlaza en el pie y está en el sitemap)
     titulo: 'Devoluciones',
-    tituloLargo: 'Política de devoluciones',
-    descripcion: 'Devoluciones y garantía en Kirei Technology: cómo solicitarlas por WhatsApp y qué cubren.',
+    tituloLargo: 'Política de devoluciones y garantía',
+    descripcion: 'Devoluciones en 7 días y garantía de 30 días por defectos de fábrica en Kirei Technology. Cómo solicitarlas por WhatsApp.',
     parrafos: [
-      '[Pendiente: el dueño confirma el plazo y las condiciones de devolución.]',
+      'Queremos que compres tranquilo. Aquí te explicamos cuándo puedes devolver un producto, qué cubre la garantía y cómo te devolvemos el dinero.',
+      '## Devoluciones',
+      'Aceptamos devoluciones dentro de los 7 días siguientes a la entrega, si el producto está sin usar y en su empaque original, con todos sus accesorios y manuales.',
       '## Garantía',
-      `${SITIO.garantia} Cubre defectos de fabricación o de funcionamiento que no vengan de mal uso. No cubre caídas, humedad, modificaciones ni desgaste normal.`,
+      `${SITIO.garantia} Cubre fallas de fabricación o de funcionamiento que no vengan de mal uso. No cubre caídas, golpes, humedad, modificaciones ni desgaste normal.`,
+      'Si el producto tiene un defecto de fábrica dentro de la garantía, lo revisamos y lo reparamos, lo cambiamos o te devolvemos el dinero.',
+      '## Perfumes',
+      'Los perfumes abiertos no tienen devolución, por higiene y porque no se pueden volver a vender. Un perfume sin abrir, con su sello, sigue la regla de los 7 días.',
+      '## Reembolsos',
+      'El reembolso se hace por transferencia bancaria, después de recibir y revisar el producto. Te pedimos los datos de tu cuenta por WhatsApp.',
+      'Si la devolución es por un defecto de fábrica, nosotros cubrimos el envío.',
+      'Productos por pedido: si no llegan en el plazo acordado, se devuelve el abono completo.',
       '## Cómo pedir una devolución o hacer válida la garantía',
       [
         `Escríbenos por WhatsApp al ${SITIO.telefono} con tu número de pedido.`,
         'Cuéntanos qué pasa y, si puedes, manda fotos o un video.',
         'Te decimos cómo y dónde revisamos el producto.',
       ],
-      '## Condiciones',
-      [
-        'El producto debe estar como lo recibiste: sin daños y con su caja y accesorios.',
-        'Si la devolución es por un defecto nuestro, nosotros cubrimos el envío.',
-        'El reembolso se hace por el mismo medio de pago, después de revisar el producto.',
-      ],
-      'Productos por pedido: si no llegan en el plazo acordado, se devuelve el abono completo.',
       'Como consumidor, también te protege la Ley 45 de 2007. Puedes acudir a la ACODECO (www.acodeco.gob.pa) si consideras que no respetamos tus derechos.',
-      'Última actualización: noviembre 2026.',
+      'Última actualización: diciembre 2026.',
     ],
   },
 ];
+
+// Dirección de cada documento legal: la propia si la tiene (devoluciones), si no /legal/<id>.
+export const rutaLegal = (d) => d.ruta ?? `/legal/${d.id}`;

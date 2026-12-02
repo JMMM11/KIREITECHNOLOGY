@@ -1,6 +1,6 @@
 import { Link } from 'wouter';
 import Aparece from '../components/ui/Aparece.jsx';
-import { LEGAL } from '../data/textos.js';
+import { LEGAL, rutaLegal } from '../data/textos.js';
 import { useTituloPagina } from '../hooks/useTituloPagina.js';
 import { useDatos } from '../context/DatosContext.jsx';
 import { SITIO } from '../data/sitio.js';
@@ -34,7 +34,7 @@ export default function Legal({ params = {} }) {
             <ul className={s.legalPestanas}>
               {LEGAL.map((d) => (
                 <li key={d.id}>
-                  <Link href={`/legal/${d.id}`} className={s.legalPestana} aria-current={d.id === doc.id ? 'page' : undefined}>{d.titulo}</Link>
+                  <Link href={rutaLegal(d)} className={s.legalPestana} aria-current={d.id === doc.id ? 'page' : undefined}>{d.titulo}</Link>
                 </li>
               ))}
             </ul>

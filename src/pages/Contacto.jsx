@@ -38,7 +38,7 @@ export default function Contacto() {
         </ul>
         <p className="suave">
           Antes de escribir, quizá tu duda ya está en <Link href="/ayuda">Ayuda</Link>, en la <Link href="/legal/envios">política de envíos</Link> o
-          en la <Link href="/legal/devoluciones">de devoluciones</Link>.
+          en la <Link href="/devoluciones">de devoluciones</Link>.
         </p>
       </div>
     </>

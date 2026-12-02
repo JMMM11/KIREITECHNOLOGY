@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Route, Switch, useLocation } from 'wouter';
+import { Redirect, Route, Switch, useLocation } from 'wouter';
 import Layout from './components/layout/Layout.jsx';
 import Cargando from './components/ui/Cargando.jsx';
 import LimiteError from './components/layout/LimiteError.jsx';
@@ -40,6 +40,9 @@ export default function App() {
             <Route path="/anime" component={Anime} />
             <Route path="/reparaciones" component={Reparaciones} />
             <Route path="/ayuda/:seccion?" component={Ayuda} />
+            <Route path="/devoluciones">{() => <Legal params={{ doc: 'devoluciones' }} />}</Route>
+            {/* La política de devoluciones vivía aquí: los enlaces viejos llevan a la nueva dirección. */}
+            <Route path="/legal/devoluciones"><Redirect to="/devoluciones" replace /></Route>
             <Route path="/legal/:doc?" component={Legal} />
             <Route path="/contacto" component={Contacto} />
             <Route path="/cuenta/:seccion?/:id?" component={Cuenta} />

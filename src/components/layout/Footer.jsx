@@ -3,7 +3,7 @@ import Logo from './Logo.jsx';
 import Icono from '../ui/Icono.jsx';
 import { ICONOS } from '../iconos.js';
 import { SECCIONES } from '../../data/catalogos.js';
-import { AYUDA, LEGAL } from '../../data/textos.js';
+import { AYUDA, LEGAL, rutaLegal } from '../../data/textos.js';
 import { SITIO } from '../../data/sitio.js';
 import { useDatos } from '../../context/DatosContext.jsx';
 import s from './Footer.module.css';
@@ -79,7 +79,7 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} {SITIO.nombre}{legales.length > 0 && ` · ${legales.join(' · ')}`}</p>
           <nav aria-label="Legal">
             <ul className={s.legales}>
-              {LEGAL.map((d) => <li key={d.id}><Link href={`/legal/${d.id}`}>{d.titulo}</Link></li>)}
+              {LEGAL.map((d) => <li key={d.id}><Link href={rutaLegal(d)}>{d.titulo}</Link></li>)}
             </ul>
           </nav>
           {SITIO.vistaPrevia && <p className={s.aviso}>Vista previa: algunos estados son de ejemplo.</p>}
