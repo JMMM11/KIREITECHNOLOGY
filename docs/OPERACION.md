@@ -23,7 +23,9 @@ El workflow se niega a publicar si falta la configuración de Firebase (así no 
 | Variable | `VITE_CLOUDINARY_CLOUD_NAME`, `VITE_CLOUDINARY_UPLOAD_PRESET` | Para subir fotos desde el panel. |
 | Variable (opcional) | `VITE_SENTRY_DSN`, `VITE_CF_ANALYTICS_TOKEN` | Monitoreo de errores y analítica. Vacías = apagados. |
 
-**Cuenta de servicio (una vez):** Google Cloud Console > proyecto `kirie-technology` > IAM y administración > Cuentas de servicio > Crear cuenta de servicio, nombre `github-deploy`. Roles: **Administrador de Firebase Hosting** y **Administrador de reglas de Firebase**, más **Consumidor de Service Usage** (lo pide firebase-tools para revisar el proyecto). Después: la cuenta > Claves > Agregar clave > JSON. Pega el archivo completo en el secret `FIREBASE_SERVICE_ACCOUNT` y borra el archivo de tu computadora. Para publicar a mano desde GitHub: Actions > Publicar > Run workflow.
+**Cuenta de servicio:** se usa la de Firebase que ya tenía el proyecto, `firebase-adminsdk-fbsvc@kirie-technology.iam.gserviceaccount.com`, con los roles **Administrador de Firebase Hosting**, **Administrador de reglas de Firebase** y **Consumidor de Service Usage** (Google Cloud Console > IAM). Su llave JSON está en el secret `FIREBASE_SERVICE_ACCOUNT`. **Nunca** la pegues en Variables: esas se ven. Para publicar a mano desde GitHub: Actions > Publicar > Run workflow.
+
+**Rotar la llave** (si se expuso, o una vez al año): Google Cloud Console > IAM y administración > Cuentas de servicio > esa cuenta > Claves > Agregar clave > JSON. Pega el archivo nuevo en el secret `FIREBASE_SERVICE_ACCOUNT` (Actualizar), corre Actions > Publicar > Run workflow para confirmar que sale en verde, y después borra la clave vieja en la misma pantalla de Claves. Borra también el archivo JSON de tu computadora.
 
 **A mano (si hace falta):** la primera vez en cada computadora, `npx firebase-tools login`. Después, con `.env.local` completo:
 

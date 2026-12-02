@@ -45,7 +45,7 @@ test('feed de Merchant Center: solo productos con precio y foto', () => {
   assert.match(feed, /<g:price>27.50 USD<\/g:price>/);
   assert.match(feed, /<g:brand>LIGE<\/g:brand>/);
   assert.match(feed, /<g:availability>backorder<\/g:availability>\s*<g:availability_date>2026-12-22<\/g:availability_date>/);
-  assert.match(feed, /<g:identifier_exists>no<\/g:identifier_exists>/);
+  assert.equal(feed.match(/<g:identifier_exists>no<\/g:identifier_exists>/g).length, 2, 'todos, con o sin marca');
 });
 
 test('documentos de Firestore (API REST) a objetos', () => {

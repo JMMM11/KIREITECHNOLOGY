@@ -155,7 +155,9 @@ export function feedGoogle(productos, hoy = new Date()) {
       `      <g:availability>${disponibilidad}</g:availability>`,
       disponibilidad === 'backorder' && `      <g:availability_date>${llegada}</g:availability_date>`,
       '      <g:condition>new</g:condition>',
-      p.marca ? `      <g:brand>${xml(p.marca)}</g:brand>` : '      <g:identifier_exists>no</g:identifier_exists>',
+      p.marca && `      <g:brand>${xml(p.marca)}</g:brand>`,
+      // Ningún producto tiene GTIN ni MPN: sin esto Google marca error en los que tienen marca.
+      '      <g:identifier_exists>no</g:identifier_exists>',
       p.categoriaId && `      <g:product_type>${xml(p.categoriaId)}</g:product_type>`,
       '    </item>',
     ].filter(Boolean).join('\n');

@@ -3,7 +3,7 @@
 # a la misma hora con lo último de main (para Google; ver más abajo).
 #
 # Requiere una vez en GitHub > Settings > Secrets and variables > Actions (ver docs/OPERACION.md > Publicación):
-#   Secret   FIREBASE_SERVICE_ACCOUNT  JSON de la cuenta de servicio github-deploy (nunca en el repo).
+#   Secret   FIREBASE_SERVICE_ACCOUNT  JSON de la cuenta de servicio de Firebase (firebase-adminsdk-fbsvc) (nunca en el repo).
 #   Variables VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID, VITE_FIREBASE_APP_ID,
 #             VITE_CLOUDINARY_CLOUD_NAME, VITE_CLOUDINARY_UPLOAD_PRESET y, opcionales, VITE_SENTRY_DSN y
 #             VITE_CF_ANALYTICS_TOKEN. Son datos públicos de la web: la seguridad está en firestore.rules.
