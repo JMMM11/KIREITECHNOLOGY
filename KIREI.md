@@ -44,13 +44,38 @@ Leer `README.md`, `docs/OPERACION.md`, `SECURITY.md`, `firestore.rules` y `.gith
 - Search Console: sitemap aceptado; se pide indexación de unas 10 páginas por día.
 - Merchant Center: en configuración, feed por URL, lectura diaria a las 7:00, solo Panamá.
 
+## Problemas conocidos sin resolver
+
+- Tope de 3 productos distintos por pedido (ver arriba). El checkout se lo explica al cliente.
+- Stock al confirmar: si dos personas piden la última unidad, la segunda confirmación se rechaza sola.
+- Textos de ayuda: un cambio en Configuración les llega en la siguiente visita del cliente, no al instante.
+- Prueba inestable: la de la laptop 3D falla a veces cuando corren todas juntas; sola pasa.
+- Respaldo: `npm run respaldo` aún no se ha corrido con la cuenta real.
+
 ## Pendientes del dueño
 
-- Urgente: cambiar la contraseña del admin y rotar la llave JSON de la cuenta de servicio (pasos en `docs/OPERACION.md > Publicar`).
-- GitHub: agregar la variable `VITE_CLOUDINARY_UPLOAD_PRESET` y apagar GitHub Pages.
+Urgente:
+- Cambiar la contraseña del admin (quedó escrita en un chat). Firebase > Authentication.
+- Rotar la llave JSON de la cuenta de servicio (pasos en `docs/OPERACION.md > Publicar`).
+
+Para publicar bien:
+- GitHub > Settings > Variables: revisar las `VITE_FIREBASE_*` y agregar `VITE_CLOUDINARY_UPLOAD_PRESET` (nombre de un preset "Unsigned" de Cloudinary).
+- Apagar GitHub Pages (Settings > Pages > Unpublish): el workflow se quitó, pero la copia vieja sigue en línea.
+- Ya publicado: en `/admin > Categorías` pulsar "Copiar las categorías actuales" y en `/admin > Configuración` revisar y guardar una vez.
+
+Antes de vender:
+- Datos legales (responsable, RUC, DV, correo) en `/admin > Configuración`. Sin ellos, las páginas legales salen como borrador.
+- Revisar textos legales con un asesor: plazo de devoluciones y años de conservación de cuentas (`src/data/textos.js`).
+- Trámites: Aviso de Operación (Panamá Emprende), RUC y facturación electrónica (DGI).
 - Poner precio a los 29 perfumes (sin precio no entran al feed de Merchant Center).
-- Datos legales (responsable, RUC, DV, correo) en `/admin > Configuración`.
-- Cada semana: `npm run respaldo`.
+
+Recurrente:
+- Cada semana: `npm run respaldo` y guardar la carpeta en un lugar privado.
+
+Puede esperar:
+- Datos bancarios (banco, titular, tipo, número) en `/admin > Configuración`. Mientras, se piden por WhatsApp.
+- Decisiones: ¿se acepta el tope de 3 productos? ¿El GM2 Pro es Lenovo? ¿Para qué modelo es la funda Batman? ¿De qué color son el control, el reloj retro y el LIGE de dama?
+- Analítica opcional: token de Cloudflare Web Analytics como variable `VITE_CF_ANALYTICS_TOKEN`.
 
 ## Comandos
 
