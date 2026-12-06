@@ -1,6 +1,6 @@
 .raiz { position: relative; }
 .boton {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px;
   border: 1.5px solid var(--borde-fuerte); border-radius: var(--radio-control); background: var(--superficie);
   font-size: var(--t-chico); white-space: nowrap; cursor: pointer;
 }
@@ -12,7 +12,7 @@
 .girada { rotate: 180deg; }
 .lista {
   position: absolute; z-index: 15; top: calc(100% + 8px); right: 0; min-width: 100%; width: max-content;
-  list-style: none; display: grid; gap: 2px; padding: 6px;
+  list-style: none; display: grid; gap: 2px; padding: 8px;
   border: 1px solid var(--borde); border-radius: var(--radio-tarjeta); background: var(--superficie);
   box-shadow: 0 16px 40px rgba(11, 31, 51, 0.14); transform-origin: top right;
 }
@@ -20,7 +20,7 @@
 .lista:focus-visible { outline: none; }
 .opcion {
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  min-height: 44px; padding: 10px 14px; border-radius: var(--radio-detalle);
+  min-height: 44px; padding: 8px 16px; border-radius: var(--radio-detalle);
   font-size: var(--t-chico); cursor: pointer;
 }
 .activa { background: var(--superficie-2); }

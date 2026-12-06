@@ -1,5 +1,5 @@
 .rejilla { list-style: none; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
-.tarjeta { display: grid; gap: 10px; padding-bottom: 12px; align-content: start; }
+.tarjeta { display: grid; gap: 8px; padding-bottom: 16px; align-content: start; }
 /* Brillo que cruza de izquierda a derecha: indica carga sin parpadear. */
 .foto, .linea {
   display: block; border-radius: var(--radio-detalle);
@@ -14,7 +14,7 @@
 .productoInfo { display: grid; gap: 16px; align-content: start; }
 .titulo { height: 36px; width: 85%; }
 .precio { height: 28px; width: 30%; }
-.boton { height: 52px; border-radius: var(--radio-control); margin-top: 12px; }
+.boton { height: 52px; border-radius: var(--radio-control); margin-top: 16px; }
 @media (min-width: 900px) { .producto { grid-template-columns: 1.1fr 1fr; gap: 56px; padding-top: 40px; } }
 
 @keyframes brillo { from { background-position: 100% 0; } to { background-position: -50% 0; } }

@@ -1,4 +1,4 @@
-.checkout { display: grid; gap: 28px; padding-bottom: 96px; }
+.checkout { display: grid; gap: 32px; padding-bottom: 96px; }
 .formulario { display: grid; gap: 24px; align-content: start; }
 .pasos { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--borde); }
 .paso { position: relative; }
@@ -11,11 +11,11 @@
 .pasoNumero { display: inline-grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%; border: 1.5px solid currentColor; font-size: var(--t-mini); }
 .paso[aria-current="step"] .pasoNumero { background: var(--marca); border-color: var(--marca); color: var(--marca-texto); }
 .pasoLinea { position: absolute; left: 0; right: 12px; bottom: -1px; height: 2px; background: var(--marca); }
-.grupo { display: grid; gap: 18px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.grupo { display: grid; gap: 16px; margin: 0; padding: 0; border: 0; min-width: 0; }
 .leyendaPaso { padding: 0; margin-bottom: 4px; font-size: var(--t-titulo); font-weight: 600; letter-spacing: -0.02em; }
-.opciones { display: grid; gap: 10px; }
+.opciones { display: grid; gap: 8px; }
 .opcion {
-  display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: start;
+  display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; align-items: start;
   padding: 16px; border: 1.5px solid var(--borde-fuerte); border-radius: var(--radio-detalle);
   background: var(--superficie); cursor: pointer;
 }
@@ -25,28 +25,28 @@
 .opcion:has(input:focus-visible) { outline: 3px solid var(--foco); outline-offset: 2px; }
 .opcionNombre { font-weight: 600; }
 .opcionDetalle { grid-column: 2; font-size: var(--t-chico); color: var(--texto-suave); }
-.acepto { display: flex; gap: 12px; align-items: flex-start; font-weight: 400 !important; font-size: var(--t-chico); cursor: pointer; }
+.acepto { display: flex; gap: 16px; align-items: flex-start; font-weight: 400 !important; font-size: var(--t-chico); cursor: pointer; }
 .acepto input { width: 20px; height: 20px; margin-top: 1px; flex: none; accent-color: var(--marca); }
-.navegacion { display: flex; flex-wrap: wrap; gap: 12px; }
+.navegacion { display: flex; flex-wrap: wrap; gap: 16px; }
 .siguiente { flex: 1; white-space: normal; }
-.alerta { display: grid; gap: 12px; justify-items: start; padding: 16px; border-radius: var(--radio-detalle); background: var(--error-bg); color: var(--error); }
+.alerta { display: grid; gap: 16px; justify-items: start; padding: 16px; border-radius: var(--radio-detalle); background: var(--error-bg); color: var(--error); }
 .lado { align-self: start; }
-.exito { display: grid; gap: 18px; justify-items: start; padding-block: 64px 112px; }
+.exito { display: grid; gap: 16px; justify-items: start; padding-block: 64px 112px; }
 .exitoIcono { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--e-entregado-bg); color: var(--e-entregado-fg); }
-.exitoAcciones { display: flex; flex-wrap: wrap; gap: 12px; }
+.exitoAcciones { display: flex; flex-wrap: wrap; gap: 16px; }
 .carritoPagina { display: grid; gap: 24px; padding-bottom: 96px; max-width: 760px; }
-.carritoAcciones { display: grid; gap: 12px; justify-items: center; }
+.carritoAcciones { display: grid; gap: 16px; justify-items: center; }
 @media (min-width: 1000px) {
   .checkout { grid-template-columns: 1.3fr 1fr; gap: 48px; }
   .lado { position: sticky; top: 24px; }
   .siguiente { flex: none; }
 }
 
-.cuentaAviso { padding: 12px 14px; border-radius: var(--radio-detalle); background: var(--superficie-2); font-size: var(--t-chico); }
+.cuentaAviso { padding: 16px 16px; border-radius: var(--radio-detalle); background: var(--superficie-2); font-size: var(--t-chico); }
 
 /* Datos para transferir y pasos de pago (transferencia y Yappy). */
-.banco { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin-top: 8px; font-size: var(--t-chico); }
+.banco { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin-top: 8px; font-size: var(--t-chico); }
 .banco dt { color: var(--texto-suave); }
 .banco dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
-.instrucciones { display: grid; gap: 10px; max-width: 560px; padding: 16px; border: 1px solid var(--borde); border-radius: var(--radio-tarjeta); background: var(--superficie); text-align: left; }
+.instrucciones { display: grid; gap: 8px; max-width: 560px; padding: 16px; border: 1px solid var(--borde); border-radius: var(--radio-tarjeta); background: var(--superficie); text-align: left; }
 .opcion .banco { grid-column: 2; }

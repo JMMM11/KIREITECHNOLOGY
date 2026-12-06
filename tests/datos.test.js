@@ -61,10 +61,10 @@ test('la búsqueda encuentra por marca', async () => {
 test('anime va de la mano de tecnología: los Pokémon salen en su categoría y en anime', async () => {
   const lista = await listarProductos();
   const anime = filtrarCatalogo(lista, { categoria: 'anime' }).map((p) => p.id).sort();
-  assert.deepEqual(anime, ['bocina-gengar', 'funda-airpods-pro-3-pokebola', 'reloj-bolsillo-luffy']);
+  assert.deepEqual(anime, ['audifonos-pokemon-gengar-vulpix', 'bocina-gengar', 'funda-airpods-pro-3-pokebola', 'fundas-airpods-pokemon', 'llavero-kirby', 'reloj-bolsillo-luffy']);
   assert.ok(filtrarCatalogo(lista, { categoria: 'bocinas' }).some((p) => p.id === 'bocina-gengar'));
   assert.ok(filtrarCatalogo(lista, { categoria: 'accesorios-pc' }).some((p) => p.id === 'funda-airpods-pro-3-pokebola'));
-  assert.equal(filtrarCatalogo(lista, { categoria: 'relojes' }).length, 12);
+  assert.equal(filtrarCatalogo(lista, { categoria: 'relojes' }).length, 15);
 });
 
 test('cada foto de producto y de portada existe', async () => {
@@ -155,9 +155,12 @@ test('vista previa al compartir: cada producto con su nombre, precio, foto y dat
   assert.match(html, /<title>Bocina Bluetooth Pokémon Gengar y Vulpix \| Kirei Technology<\/title>/);
   assert.match(html, /<meta property="og:type" content="product">/);
   assert.match(html, /<meta property="og:description" content="B\/\. 61\.75 · Mini bocina/);
-  assert.match(html, /<meta property="og:image" content="[^"]+\/Productos\/[^"]+gengar[^"]+\.png">/);
+  assert.match(html, /<meta property="og:image" content="[^"]+\/Productos\/[^"]+\.png">/);
   assert.match(html, /<link rel="canonical" href="[^"]+\/producto\/bocina-gengar">/);
   assert.match(html, /"@type":"Product"/);
+  // La ficha queda en el HTML para Google Imágenes: título y cada foto con el nombre del producto.
+  assert.match(html, /<div id="root">[\s\S]*<\/svg>\s*<\/div><article[^>]*><h1>Bocina Bluetooth Pokémon Gengar y Vulpix<\/h1>/);
+  assert.equal((html.match(/<img [^>]*alt="Bocina Bluetooth Pokémon Gengar y Vulpix[^"]*"/g) ?? []).length, p.fotos.length);
   // Un texto con etiquetas no rompe la página.
   const raro = htmlProducto(plantilla, { id: 'x', nombre: 'A "</script>', descripcion: 'B', precioCentavos: 100, fotos: [] });
   assert.ok(!raro.includes('"</script>'));

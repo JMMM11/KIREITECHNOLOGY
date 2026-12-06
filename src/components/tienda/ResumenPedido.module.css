@@ -1,9 +1,9 @@
-.resumen { display: grid; gap: 8px; padding: 20px; border: 1px solid var(--borde); border-radius: var(--radio-tarjeta); background: var(--superficie); align-self: start; }
+.resumen { display: grid; gap: 8px; padding: 24px; border: 1px solid var(--borde); border-radius: var(--radio-tarjeta); background: var(--superficie); align-self: start; }
 .titulo { font-size: 1.25rem; }
 .lista { list-style: none; }
-.totales { display: grid; gap: 8px; margin: 8px 0 0; padding-top: 14px; border-top: 1px solid var(--borde); }
-.totales div { display: flex; justify-content: space-between; gap: 12px; }
+.totales { display: grid; gap: 8px; margin: 8px 0 0; padding-top: 16px; border-top: 1px solid var(--borde); }
+.totales div { display: flex; justify-content: space-between; gap: 16px; }
 .totales dt { color: var(--texto-suave); }
 .totales dd { margin: 0; font-variant-numeric: tabular-nums; }
-.total { padding-top: 10px; border-top: 1px solid var(--borde); font-size: 1.125rem; font-weight: 600; }
+.total { padding-top: 8px; border-top: 1px solid var(--borde); font-size: 1.125rem; font-weight: 600; }
 .total dt { color: var(--texto); }

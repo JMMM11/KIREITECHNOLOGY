@@ -3,7 +3,7 @@
 // Mide el servidor de vista previa de esta máquina, no la red de GitHub Pages ni Firebase.
 const [base = 'http://localhost:5190', usuarios = '50', segundos = '20'] = process.argv.slice(2);
 const html = await (await fetch(`${base}/`)).text();
-const archivos = ['/', '/producto/lenovo-gm2-pro', ...[...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((m) => m[1]), '/Productos/LEnovogm2pro.avif'];
+const archivos = ['/', '/producto/lenovo-gm2-pro', ...[...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((m) => m[1]), '/Productos/Audífonos Lenovo con iluminación cian.png'];
 
 const tiempos = [];
 let errores = 0;

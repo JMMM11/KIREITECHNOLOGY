@@ -7,13 +7,12 @@ export const INICIO = {
   marcas: {
     titulo: 'Marcas con las que trabajamos.',
     lista: [
-      { nombre: 'Lenovo', logo: 'marcas/lenovo.png', ancho: 107, alto: 42 },
+      { nombre: 'Lenovo', logo: 'marcas/lenovo.svg', ancho: 120, alto: 40 },
       { nombre: 'Xiaomi', logo: 'marcas/xiaomi.png', ancho: 90, alto: 85 },
       { nombre: 'LIGE', logo: 'marcas/lige.png', ancho: 130, alto: 66 },
-      { nombre: 'Razer', logo: 'marcas/razer.png', ancho: 112, alto: 108 },
+      { nombre: 'Razer', logo: 'marcas/razer.svg', ancho: 64, alto: 64 },
       { nombre: 'Samsung', logo: 'marcas/samsung.png', ancho: 98, alto: 40 },
       { nombre: 'Huawei', logo: 'marcas/huawei.png', ancho: 100, alto: 90 },
-      { nombre: 'SHEIN', logo: 'marcas/shein.png', ancho: 100, alto: 34 },
       { nombre: 'Pokémon', logo: 'marcas/pokemon.png', ancho: 200, alto: 85 },
     ],
   },

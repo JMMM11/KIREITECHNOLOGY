@@ -8,7 +8,7 @@
 
 .marca {
   font-size: var(--t-chico); font-weight: 600; letter-spacing: 0.02em; color: var(--marca);
-  margin-bottom: clamp(14px, 2vw, 20px);
+  margin-bottom: clamp(16px, 2vw, 24px);
 }
 .titulo {
   font-family: var(--fuente-display); font-weight: 600;
@@ -22,9 +22,9 @@
   font-size: clamp(1.125rem, 2.2vw, 1.5rem); line-height: 1.35; letter-spacing: -0.01em; color: var(--texto-suave);
   max-width: 40ch; text-wrap: balance;
 }
-.enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; margin-top: clamp(20px, 3vw, 32px); }
+.enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; margin-top: clamp(24px, 3vw, 32px); }
 .enlace {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
   font-size: clamp(1.0625rem, 1.8vw, 1.25rem); font-weight: 600; color: var(--marca); text-decoration: none;
   transition: transform 160ms ease-out;
 }
