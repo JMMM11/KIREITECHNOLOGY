@@ -11,6 +11,7 @@ export const INICIO = {
       { nombre: 'Xiaomi', logo: 'marcas/xiaomi.svg', ancho: 120, alto: 32 },
       { nombre: 'LIGE', logo: 'marcas/lige.png', ancho: 130, alto: 66 },
       { nombre: 'Razer', logo: 'marcas/razer.svg', ancho: 64, alto: 64 },
+      { nombre: 'OLEVS', logo: 'marcas/olevs.svg', ancho: 80, alto: 64 },
       { nombre: 'Samsung', logo: 'marcas/samsung.svg', ancho: 120, alto: 18 },
       { nombre: 'Huawei', logo: 'marcas/huawei.png', ancho: 100, alto: 90 },
       { nombre: 'Pokémon', logo: 'marcas/pokemon.svg', ancho: 120, alto: 44 },
