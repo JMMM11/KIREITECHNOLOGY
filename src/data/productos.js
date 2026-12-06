@@ -55,7 +55,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'control-pro-switch', nombre: 'Control inalámbrico Pro para Nintendo Switch', nombreOriginal: 'Switch Pro Gamepad Wireless Gaming Controller for Nintendo Switch', categoriaId: 'gaming', marca: 'VILCORN',
-    precioCentavos: 4753, precioAntesCentavos: null, stock: 1, estado: 'publicado', destacado: true, licencia: null,
+    precioCentavos: 5000, precioAntesCentavos: null, stock: 1, estado: 'publicado', destacado: true, licencia: null,
     descripcion: "Control inalámbrico tipo Pro de VILCORN para Nintendo Switch, con diseño de aventura. También funciona en celular, Mac y PC, por Bluetooth o con cable.\n\n- Compatible: Nintendo Switch, Switch OLED y Switch Lite, Android, iOS (13, 14 y 15), Mac y PC (Steam)\n- Conexión: Bluetooth 5.0 o cable USB\n- Giroscopio: de 6 ejes\n- Vibración: doble motor\n- Función TURBO\n- Encendido de la consola con un botón\n- Joysticks 3D, gatillos con textura y agarre antideslizante\n- Batería: 400 mAh, carga en unas 2 horas y dura unas 12 horas\n- Incluye: control, cable de carga y manual\n\nQueda 1 unidad: escríbenos por WhatsApp para confirmar el color.",
     fotos: [f('Póster promocional del control KIREI S11.png', 1199, 1312), f('Control inalámbrico negro con detalles dorados.png', 1197, 1315), f('Kit de controlador Kirei Technology.png', 1254, 1254), f('Interruptor Kirei_ Tecnología al Toque.png', 1254, 1254), f('Escena sin control blanco y rojo.png', 1226, 1283)],
     tono: 'foto',
@@ -255,7 +255,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'llavero-kirby', nombre: 'Llavero Kirby', categoriaId: 'regalos', tambienEn: ['anime'],
-    precioCentavos: null, precioAntesCentavos: null, stock: null, estado: 'publicado', destacado: false, nuevo: true, licencia: null,
+    precioCentavos: 500, precioAntesCentavos: null, stock: null, estado: 'publicado', destacado: false, nuevo: true, licencia: null,
     descripcion: "Llavero de Kirby en rosado.\n\nEscríbenos por WhatsApp para confirmar precio y disponibilidad.",
     fotos: [f('Llavero Kirby_ dulces sonrisas rosadas.png', 1254, 1254)],
     tono: 'foto',

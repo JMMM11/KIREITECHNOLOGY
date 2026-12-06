@@ -94,7 +94,7 @@ Antes de vender:
 - Revisar textos legales con un asesor: plazo de devoluciones y años de conservación de cuentas (`src/data/textos.js`).
 - Trámites: Aviso de Operación (Panamá Emprende), RUC y facturación electrónica (DGI).
 - Poner precio a los 29 perfumes (sin precio no entran al feed de Merchant Center).
-- Precios oficiales (dic 2026, imágenes del dueño) ya puestos. Faltan: reloj XIMILI, cable USB-C Toocki, llavero Kirby, control Pro de Switch dorado (sigue en $47.53) y los perfumes. Productos nuevos sin fotos en Productos/: control con luces RGB ($45), broches de gato ($5 c/u) y funda para GM2 Pro ($5 c/u, verde y negro).
+- Precios oficiales (dic 2026, imágenes del dueño) ya puestos. Faltan: reloj XIMILI, cable USB-C Toocki y los perfumes. Productos nuevos sin fotos en Productos/: control con luces RGB ($45), broches de gato ($5 c/u) y funda para GM2 Pro ($5 c/u, verde y negro).
 - Revisar fotos contra la descripción: los Heart Buds dicen en la foto cancelación de ruido, IPX4 y 8 h (la descripción dice sin cancelación); el MEVADEN Y22 dice 7/14 días de batería (la descripción, 5 días); el XT62 tiene fotos en negro pero no hay variante negra; la bocina Gengar no tiene foto propia (solo Vulpix).
 - Licencias: gorra con la Trifuerza (Zelda), llavero Kirby, Chocolate Frog y Andén 9¾ (Harry Potter), Pokémon, One Piece y Batman son marcas ajenas. La foto de la bocina dice "Licencia oficial de Pokémon": confirmar o no usarla.
 
