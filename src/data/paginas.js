@@ -3,9 +3,9 @@
 import { SITIO } from './sitio.js';
 
 export const PAGINAS = {
-  tecnologia: { titulo: 'Tecnología', descripcion: 'Audífonos inalámbricos, relojes inteligentes y accesorios en Panamá con garantía. Lenovo, LIGE, OLEVS y más.' },
+  tecnologia: { titulo: 'Tecnología', descripcion: 'Audífonos inalámbricos, relojes inteligentes, bocinas, controles gaming y accesorios con garantía en Panamá. Lenovo, LIGE, OLEVS y más.' },
   aroma: { titulo: 'Aroma', descripcion: 'Perfumes de mujer y hombre en Panamá con Kirei Technology: Lattafa, Ariana Grande, Armaf y más. Envío a domicilio o retiro gratis.' },
-  anime: { titulo: 'Anime', descripcion: 'Bocinas, audífonos de clip y fundas para AirPods 4 de Pokémon en Panamá. Envío a domicilio o retiro gratis.' },
+  anime: { titulo: 'Anime', descripcion: 'Anime en Panamá: audífonos y bocina Pokémon Gengar, fundas Pokébola para AirPods, reloj One Piece y llavero Kirby. Envío o retiro gratis.' },
   reparaciones: { titulo: 'Reparación de computadoras', descripcion: 'Reparación de computadoras y laptops en Panamá Oeste: diagnóstico, pantalla, batería, teclado, Windows y mantenimiento. Agenda por WhatsApp.' },
   ayuda: { titulo: 'Ayuda', descripcion: 'Cómo comprar en Kirei Technology: pedidos por WhatsApp, pago con Yappy, entregas en Panamá y garantía.' },
   // Función: el teléfono puede cambiar en /admin > Configuración.

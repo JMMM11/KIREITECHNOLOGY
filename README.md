@@ -1,7 +1,6 @@
 # Kirei Technology
 
 **POWER UP YOUR BEST SELF**
-
 Tienda en línea de Kirei Technology, en Panamá. Vende audífonos, relojes, bocinas, accesorios y perfumes (sección Aroma), tiene una zona Anime y agenda reparaciones de computadoras. El pedido se confirma por WhatsApp.
 
 Sitio: https://kirie-technology-93481.web.app

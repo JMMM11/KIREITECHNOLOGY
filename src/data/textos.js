@@ -3,6 +3,15 @@ import { formatoPrecio } from '../lib/formatoPrecio.js';
 import { SITIO, TARIFAS } from './sitio.js';
 
 export const INICIO = {
+  // Producto destacado del hero (pantalla del teléfono 3D de adelante). Para cambiarlo:
+  // 1. productoId: el id de productos.js (el precio sale de ahí).
+  // 2. fotos: copias livianas, se hacen con  python scripts/fotos-destacado.py "Productos/a.png" "Productos/b.png" ...
+  // 3. pantalla: las dos líneas del título y el detalle que se leen en el teléfono (cortos: caben ~16 letras por línea).
+  destacado: {
+    productoId: 'audifonos-pokemon-gengar-vulpix',
+    fotos: ['destacado/1.webp', 'destacado/2.webp', 'destacado/3.webp', 'destacado/4.webp'],
+    pantalla: { titulo: ['Audífonos Pokémon', 'Gengar'], detalle: 'Inalámbricos · Estuche Pokémon' },
+  },
   // Logos oficiales en SVG (public/marcas/): pegados por el dueño o trazados de sus imágenes en alta.
   marcas: {
     titulo: 'Marcas con las que trabajamos.',

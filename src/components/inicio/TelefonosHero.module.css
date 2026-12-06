@@ -12,10 +12,9 @@
 .tres { position: absolute; inset: -8% -10%; z-index: 3; opacity: 0; transition: opacity 0.7s var(--ease-salida); pointer-events: none; }
 .tres :global(canvas) { display: block; width: 100%; height: 100%; }
 .escena[data-listo] .tres { opacity: 1; }
-.escena[data-listo] .lado { opacity: 0; transition: opacity 0.7s var(--ease-salida); }
-.lado { position: absolute; width: 38%; transform-style: preserve-3d; will-change: transform; animation: asoma 0.5s 0.9s backwards; }
-/* Los de CSS esperan un instante: si los 3D cargan antes, nunca se ven y no hay parpadeo. */
-@keyframes asoma { from { opacity: 0; } }
+/* Los de CSS solo aparecen si los 3D fallan (sin WebGL): así nunca se ven los dos a la vez. */
+.lado { position: absolute; width: 38%; transform-style: preserve-3d; will-change: transform; opacity: 0; transition: opacity 0.5s var(--ease-salida); }
+.escena[data-fallo] .lado { opacity: 1; }
 .izquierdo { left: 5%; top: 8%; z-index: 1; rotate: -7deg; }
 .izquierdo > div { transform: rotateY(16deg) rotateX(6deg); }
 .derecho { right: 5%; top: 0; z-index: 2; rotate: 6deg; }
@@ -48,7 +47,7 @@
 
 /* Pantalla de menú */
 .menu { display: grid; align-content: start; height: 100%; padding: 17cqw 8cqw 9cqw; background: linear-gradient(170deg, #0B1F33, #071524); }
-.menuEtiqueta { font-family: var(--fuente-display); font-size: 5.2cqw; font-weight: 600; letter-spacing: 0.02em; color: var(--accion); }
+.menuLogo { width: 44cqw; height: auto; }
 .menuLista { list-style: none; display: grid; margin-top: 8cqw; }
 .menuLista li {
   display: flex; align-items: center; justify-content: space-between; padding-block: 5cqw;
@@ -62,13 +61,12 @@
 
 /* Pantalla de inicio */
 .inicio { display: grid; align-content: start; gap: 5cqw; height: 100%; padding: 16cqw 7cqw 9cqw; background: linear-gradient(180deg, #0B1F33, #071524); }
-.inicioBarra { display: flex; align-items: center; justify-content: space-between; }
-.inicioBarra img { width: 3.6cqw; height: auto; }
-.bolsa { width: 6cqw; height: 6cqw; border: 0.8cqw solid #FFFFFF; border-radius: 1.6cqw; }
-.inicioTitulo { font-family: var(--fuente-display); font-size: 11.2cqw; font-weight: 600; line-height: 1.02; letter-spacing: -0.05em; color: #FFFFFF; }
+.inicioBarra { display: flex; justify-content: center; }
+.inicioBarra img { width: 36cqw; height: auto; }
+.inicioTitulo { text-align: center; font-family: var(--fuente-display); font-size: 8.4cqw; font-weight: 600; line-height: 1.02; letter-spacing: -0.05em; color: #FFFFFF; }
 .inicioTitulo span { color: var(--accion); }
 .tarjeta { display: grid; gap: 1.2cqw; padding: 3.4cqw; border-radius: 6cqw; background: #071524; border: 0.5cqw solid rgb(247 147 30 / 0.55); }
-.tarjetaFoto { display: grid; aspect-ratio: 1.3; border-radius: 4cqw; overflow: hidden; background: #FFFFFF; }
+.tarjetaFoto { display: grid; aspect-ratio: 1; border-radius: 4cqw; overflow: hidden; background: #FFFFFF; }
 .tarjetaFoto :global(img), .tarjetaFoto :global(picture) { width: 100%; height: 100%; object-fit: contain; }
 .tarjetaNombre { font-size: 4.6cqw; font-weight: 600; color: #FFFFFF; line-height: 1.2; }
 .tarjetaPrecio { font-size: 4.2cqw; color: #B7C4D3; }

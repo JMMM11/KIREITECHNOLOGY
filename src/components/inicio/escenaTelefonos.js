@@ -1,6 +1,6 @@
 // Escena three de los dos teléfonos de la portada: se importa bajo demanda. Animación automática, como el frasco de Aroma:
-// los teléfonos suben, flotan a destiempo, una luz los rodea y mueve los reflejos, y se inclinan un poco hacia el puntero.
-// Pantallas dibujadas en un lienzo: una con el logo de Kirei encendido y la otra con el producto estrella, la bocina Pokémon (datos de bocina-gengar en productos.js),
+// los teléfonos suben, flotan a destiempo, una luz los rodea y mueve los reflejos. (puntero() inclina los teléfonos si alguien lo llama; la portada no lo usa).
+// Pantallas dibujadas en un lienzo: una con el logo de Kirei encendido y la otra con el producto destacado (INICIO.destacado en textos.js),
 // cuyas fotos pasan solas encima de la pantalla (capas 3D: no se redibuja el lienzo en cada cuadro).
 import {
   ACESFilmicToneMapping, CanvasTexture, DirectionalLight, Group, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, PerspectiveCamera,
@@ -46,27 +46,26 @@ function pantallaLogo(logo) {
   x.fillStyle = 'rgb(255 255 255 / 0.5)'; x.beginPath(); x.roundRect(330, 1850, 240, 12, 6); x.fill();
   return c;
 }
-function pantallaGengar(icono) {
+function pantallaProducto(logo, { titulo, detalle, precio }) {
   const [c, x] = lienzo();
   const fondo = x.createLinearGradient(0, 0, 0, 1920); fondo.addColorStop(0, '#0B1F33'); fondo.addColorStop(1, '#071524');
   x.fillStyle = fondo; x.fillRect(0, 0, 900, 1920);
   const cy = (0.5 - TARJETA.y / PANT_H) * 1920, lx = (TARJETA.lado / PANT_W) * 900, ly = (TARJETA.lado / PANT_H) * 1920;
   const luz = x.createRadialGradient(450, cy, 40, 450, cy, 640); luz.addColorStop(0, 'rgb(247 147 30 / 0.3)'); luz.addColorStop(1, 'rgb(247 147 30 / 0)');
   x.fillStyle = luz; x.fillRect(0, 0, 900, 1920);
-  if (icono) x.drawImage(icono, 70, 150, 34, 64);
-  x.strokeStyle = 'rgb(255 255 255 / 0.85)'; x.lineWidth = 6; x.beginPath(); x.roundRect(770, 160, 56, 56, 10); x.stroke();
+  if (logo) x.drawImage(logo, 450 - 210, 128, 420, 100);   // logo de Kirei bajo la isla
   x.textAlign = 'center';
-  x.fillStyle = '#F7931E'; x.font = '600 34px Poppins, sans-serif'; x.letterSpacing = '6px'; x.fillText('PRODUCTO ESTRELLA', 450, 290); x.letterSpacing = '0px';
-  x.fillStyle = '#FFFFFF'; x.font = '600 80px Poppins, sans-serif'; x.fillText('Bocina Pokémon', 450, 392);
-  x.fillStyle = '#F7931E'; x.font = '600 80px Poppins, sans-serif'; x.fillText('Vulpix y Gengar', 450, 492);
+  x.fillStyle = '#F7931E'; x.font = '600 32px Poppins, sans-serif'; x.letterSpacing = '6px'; x.fillText('PRODUCTO DESTACADO', 450, 300); x.letterSpacing = '0px';
+  x.fillStyle = '#FFFFFF'; x.font = '600 72px Poppins, sans-serif'; x.fillText(titulo[0], 450, 392, 780);
+  x.fillStyle = '#F7931E'; x.font = '600 84px Poppins, sans-serif'; x.fillText(titulo[1], 450, 488, 780);
   // Marco de la tarjeta: las fotos van encima, en 3D.
   x.fillStyle = '#0B1F33'; x.strokeStyle = 'rgb(247 147 30 / 0.55)'; x.lineWidth = 5;
   x.beginPath(); x.roundRect(450 - lx / 2 - 9, cy - ly / 2 - 9, lx + 18, ly + 18, 54); x.fill(); x.stroke();
   const bajo = cy + ly / 2;
-  x.fillStyle = '#FFFFFF'; x.font = '600 50px Poppins, sans-serif'; x.fillText('Bocina Bluetooth', 450, bajo + 104);
-  x.fillStyle = '#B7C4D3'; x.font = '400 36px Poppins, sans-serif'; x.fillText('5 W · Bluetooth 5.4 · 6 h', 450, bajo + 164);
-  x.fillStyle = '#F7931E'; x.beginPath(); x.roundRect(90, bajo + 222, 720, 120, 60); x.fill();
-  x.fillStyle = '#111111'; x.font = '600 48px Poppins, sans-serif'; x.fillText('Ver bocina', 450, bajo + 299);
+  x.fillStyle = '#B7C4D3'; x.font = '400 38px Poppins, sans-serif'; x.fillText(detalle, 450, bajo + 100, 780);
+  if (precio) { x.fillStyle = '#FFFFFF'; x.font = '600 60px Poppins, sans-serif'; x.fillText(precio, 450, bajo + 176); }
+  x.fillStyle = '#F7931E'; x.beginPath(); x.roundRect(90, bajo + 230, 720, 120, 60); x.fill();
+  x.fillStyle = '#111111'; x.font = '600 48px Poppins, sans-serif'; x.fillText('Ver producto', 450, bajo + 307);
   x.fillStyle = 'rgb(255 255 255 / 0.5)'; x.beginPath(); x.roundRect(330, 1850, 240, 12, 6); x.fill();
   return c;
 }
@@ -80,7 +79,7 @@ function destello() {
   return new CanvasTexture(c);
 }
 
-// Galería del Gengar sobre la tarjeta: cada foto entra con fundido, se acerca despacio y la cruza un destello.
+// Galería del producto sobre la tarjeta: cada foto entra con fundido, se acerca despacio y la cruza un destello.
 function galeria(g, imgs) {
   const texs = imgs.filter(Boolean).map((i) => { const t = new Texture(i); t.colorSpace = SRGBColorSpace; t.anisotropy = 16; t.needsUpdate = true; return t; });
   if (!texs.length) return { animar() {}, texs };
@@ -127,7 +126,7 @@ function telefono(lienzo, materiales) {
   return { g, tex };
 }
 
-export async function crearTelefonos(contenedor, { quieto = false, fotos = [] } = {}) {
+export async function crearTelefonos(contenedor, { quieto = false, fotos = [], textos } = {}) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.setClearColor(0x000000, 0);
@@ -149,8 +148,8 @@ export async function crearTelefonos(contenedor, { quieto = false, fotos = [] } 
   };
   // Las letras de las pantallas usan Poppins: se espera a que cargue para no dibujar con otra fuente.
   const fuentes = Promise.all(['400 40px Poppins', '600 40px Poppins'].map((f) => document.fonts.load(f))).catch(() => {});
-  const [logo, icono, imgsGengar] = await Promise.all([cargar(`${RUTA}marca/kirei-logo-fondo-oscuro.svg`), cargar(`${RUTA}marca/kirei-icono-naranja.svg`), Promise.all(fotos.map(cargar)), fuentes]);
-  const izq = telefono(pantallaLogo(logo), materiales), der = telefono(pantallaGengar(icono), materiales);
+  const [logo, imgsGengar] = await Promise.all([cargar(`${RUTA}marca/kirei-logo-fondo-oscuro.svg`), Promise.all(fotos.map(cargar)), fuentes]);
+  const izq = telefono(pantallaLogo(logo), materiales), der = telefono(pantallaProducto(logo, textos), materiales);
   const gengar = galeria(der.g, imgsGengar);
   const grupoIzq = new Group(), grupoDer = new Group(); grupoIzq.add(izq.g); grupoDer.add(der.g);
   escena.add(grupoIzq, grupoDer);
@@ -159,7 +158,7 @@ export async function crearTelefonos(contenedor, { quieto = false, fotos = [] } 
   const medir = () => {
     const w = contenedor.clientWidth || 1, h = contenedor.clientHeight || 1;
     renderer.setSize(w, h, false); camara.aspect = w / h;
-    camara.position.set(0, 0.1, 5.3 * Math.max(1, 1.15 / camara.aspect)); camara.lookAt(0, 0.08, 0); camara.updateProjectionMatrix();   // encuadre ajustado: sin aire de sobra abajo
+    camara.position.set(0, 0.1, 4.7 * Math.max(1, 1.3 / camara.aspect)); camara.lookAt(0, 0.08, 0); camara.updateProjectionMatrix();   // encuadre ajustado: sin aire de sobra abajo
   };
   let id = 0;
   const obs = new ResizeObserver(() => { medir(); if (!id) renderer.render(escena, camara); }); obs.observe(contenedor); medir();

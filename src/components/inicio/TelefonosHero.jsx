@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import Foto from '../ui/Foto.jsx';
-import { rutaFoto } from '../../lib/fotos.js';
 import { PRODUCTOS } from '../../data/productos.js';
+import { INICIO } from '../../data/textos.js';
 import { formatoPrecio } from '../../lib/formatoPrecio.js';
 import s from './TelefonosHero.module.css';
 
 const SECCIONES_MENU = ['Tecnología', 'Reparaciones', 'Aroma', 'Anime'];
-// Producto estrella en el teléfono derecho: sus fotos pasan solas en la pantalla 3D.
-// La bocina Pokémon del catálogo; si un día deja de estar, el primer producto con fotos.
-const gengar = PRODUCTOS.find((p) => p.id === 'bocina-gengar' && p.fotos?.length) ?? PRODUCTOS.find((p) => p.estado === 'publicado' && p.fotos?.length);
+const RUTA = import.meta.env.BASE_URL;
+// Producto destacado en el teléfono derecho (INICIO.destacado): sus fotos livianas pasan solas en la pantalla 3D.
+const D = INICIO.destacado;
+const producto = PRODUCTOS.find((p) => p.id === D.productoId);
+const precio = producto?.precioCentavos ? formatoPrecio(producto.precioCentavos) : '';
+const FOTOS = D.fotos.map((f) => `${RUTA}${f}`);
 
 // Un móvil con marco de titanio, isla, botones laterales y brillo. Todo el tamaño interior va en cqw: escala con el ancho del marco.
 function Movil({ className, children }) {
@@ -28,41 +30,39 @@ function Movil({ className, children }) {
 }
 
 // Decorativo: lo que dice la portada está en el texto. Los teléfonos se dibujan en 3D en vivo (escenaTelefonos.js);
-// mientras cargan, o sin WebGL, se ven estos mismos teléfonos hechos en CSS, que flotan a destiempo.
+// mientras cargan solo se ve el resplandor; si fallan (sin WebGL) aparecen estos mismos teléfonos hechos en CSS, que flotan a destiempo.
 export default function TelefonosHero() {
   const reducir = useReducedMotion();
   const caja = useRef(null), lienzo = useRef(null);
-  const [listo, setListo] = useState(false);
+  const [listo, setListo] = useState(false), [fallo, setFallo] = useState(false);
   useEffect(() => {
     let api = null, vivo = true, visible = true;
     const seguir = () => (visible && !document.hidden ? api?.arrancar() : api?.parar());
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; seguir(); });
-    const mover = (e) => { const r = caja.current.getBoundingClientRect(); api?.puntero(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1); };
-    const opciones = { quieto: !!reducir, fotos: gengar.fotos.slice(0, 3).map((f) => `${import.meta.env.BASE_URL}${encodeURI(rutaFoto(f.src, 640))}`) };
+    const opciones = { quieto: !!reducir, fotos: FOTOS, textos: { titulo: D.pantalla.titulo, detalle: D.pantalla.detalle, precio } };
     import('./escenaTelefonos.js')
       .then((m) => m.crearTelefonos(lienzo.current, opciones))
       .then((a) => {
         if (!vivo) return a.destruir();
         api = a; setListo(true);
         io.observe(caja.current); document.addEventListener('visibilitychange', seguir);
-        if (!reducir) addEventListener('pointermove', mover);
         seguir();
       })
-      .catch(() => {});   // sin WebGL quedan los teléfonos de CSS
-    return () => { vivo = false; io.disconnect(); document.removeEventListener('visibilitychange', seguir); removeEventListener('pointermove', mover); api?.destruir(); };
+      .catch(() => { if (vivo) setFallo(true); });   // sin WebGL se muestran los teléfonos de CSS
+    return () => { vivo = false; io.disconnect(); document.removeEventListener('visibilitychange', seguir); api?.destruir(); };
   }, [reducir]);
   const flota = (alto, duracion, retraso) => (reducir ? {} : {
     animate: { y: [0, -alto, 0] },
     transition: { duration: duracion, ease: 'easeInOut', repeat: Infinity, delay: retraso },
   });
   return (
-    <div ref={caja} className={s.escena} data-listo={listo || undefined} aria-hidden="true">
+    <div ref={caja} className={s.escena} data-listo={listo || undefined} data-fallo={fallo || undefined} aria-hidden="true">
       <span className={s.resplandor} />
       <div ref={lienzo} className={s.tres} />
       <motion.div className={`${s.lado} ${s.izquierdo}`} {...flota(10, 5.2, 1.4)}>
         <Movil className={s.menuMovil}>
           <div className={s.menu}>
-            <span className={s.menuEtiqueta}>Kirei</span>
+            <img className={s.menuLogo} src={`${RUTA}marca/kirei-logo-fondo-oscuro.svg`} alt="" width="428" height="102" />
             <ul className={s.menuLista}>
               {SECCIONES_MENU.map((n, i) => (
                 <li key={n} data-activo={i === 0 ? '' : undefined}><span>{n}</span><b>›</b></li>
@@ -77,14 +77,13 @@ export default function TelefonosHero() {
         <Movil className={s.inicioMovil}>
           <div className={s.inicio}>
             <div className={s.inicioBarra}>
-              <img src={`${import.meta.env.BASE_URL}marca/kirei-icono-naranja.svg`} alt="" width="14" height="26" />
-              <span className={s.bolsa} />
+              <img src={`${RUTA}marca/kirei-logo-fondo-oscuro.svg`} alt="" width="428" height="102" />
             </div>
-            <p className={s.inicioTitulo}>Producto<br /><span>estrella.</span></p>
+            <p className={s.inicioTitulo}>{D.pantalla.titulo[0]}<br /><span>{D.pantalla.titulo[1]}</span></p>
             <div className={s.tarjeta}>
-              <div className={s.tarjetaFoto}><Foto foto={gengar.fotos[0]} alt="" sizes="160px" /></div>
-              <p className={s.tarjetaNombre}>{gengar.nombre}</p>
-              <p className={s.tarjetaPrecio}>{formatoPrecio(gengar.precioCentavos)}</p>
+              <div className={s.tarjetaFoto}><img src={FOTOS[0]} alt="" width="900" height="900" /></div>
+              <p className={s.tarjetaNombre}>{D.pantalla.detalle}</p>
+              <p className={s.tarjetaPrecio}>{precio}</p>
             </div>
             <span className={s.boton}>Ver producto</span>
           </div>

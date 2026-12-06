@@ -1,18 +1,42 @@
 import { Link } from 'wouter';
 import Aparece from '../ui/Aparece.jsx';
 import Foto from '../ui/Foto.jsx';
-import Icono from '../ui/Icono.jsx';
-import { ICONOS, ICONOS_CATEGORIA } from '../iconos.js';
-import { useDatos } from '../../context/DatosContext.jsx';
 import { PRODUCTOS } from '../../data/productos.js';
+import { FOTOS_REPARACION } from '../../data/servicios.js';
 import s from './QueHacemos.module.css';
 
-// Foto de ambiente de la tienda: los GM2 Pro con luz cian.
-const ESCENA = PRODUCTOS.find((p) => p.id === 'lenovo-gm2-pro')?.fotos.find((f) => f.src.includes('iluminación cian'));
+const fotoDe = (id, pista) => { const f = PRODUCTOS.find((p) => p.id === id)?.fotos ?? []; return (pista && f.find((x) => x.src.includes(pista))) || f[0]; };
+
+// Las cuatro secciones, cada una con una foto real de lo que vende. Toda la tarjeta lleva a su sección.
+const SECCIONES = [
+  { id: 'tecno', nombre: 'Tecnología', texto: 'Audífonos, relojes y accesorios con garantía.', href: '/tecnologia', ver: 'Ver tecnología',
+    foto: fotoDe('lenovo-gm2-pro', 'iluminación cian'), sizes: '(min-width: 900px) 52vw, 92vw' },
+  { id: 'taller', nombre: 'Reparaciones', texto: 'Diagnóstico, pantalla, batería, teclado y Windows.', href: '/reparaciones', ver: 'Ver reparaciones',
+    foto: FOTOS_REPARACION.portada, sizes: '(min-width: 900px) 40vw, 92vw' },
+  { id: 'aroma', nombre: 'Aroma', texto: 'Perfumes y fragancias.', href: '/aroma', ver: 'Ver perfumes',
+    foto: fotoDe('lattafa-mayar'), sizes: '(min-width: 900px) 20vw, 46vw' },
+  { id: 'anime', nombre: 'Anime', texto: 'Accesorios de tus series favoritas.', href: '/anime', ver: 'Ver anime',
+    foto: fotoDe('reloj-bolsillo-luffy'), sizes: '(min-width: 900px) 20vw, 46vw' },
+];
+
+function Tarjeta({ sec, i }) {
+  return (
+    <Aparece alVer como="article" i={i} className={`${s.tarjeta} ${s[sec.id]}`} aria-labelledby={`t-${sec.id}`}>
+      <div className={s.fotoFondo}>{sec.foto && <Foto foto={sec.foto} alt="" sizes={sec.sizes} />}</div>
+      <div className={s.velo} />
+      <div className={s.contenido}>
+        <h3 id={`t-${sec.id}`} className={s.nombre}>{sec.nombre}</h3>
+        <p className={s.texto}>{sec.texto}</p>
+        {/* El enlace se estira sobre toda la tarjeta (::after): un solo destino, un solo foco. */}
+        <Link href={sec.href} className={s.enlace}>{sec.ver} <span aria-hidden="true">›</span></Link>
+      </div>
+    </Aparece>
+  );
+}
 
 // Introducción de la portada: qué hace y qué vende Kirei. La compra ocurre en cada sección, no aquí.
 export default function QueHacemos() {
-  const CATEGORIAS_TECNO = useDatos().categorias.filter((c) => c.seccion === 'tecnologia');
+  const [tecno, taller, aroma, anime] = SECCIONES;
   return (
     <section className={`seccion ${s.seccion}`} aria-labelledby="que-hacemos">
       <div className="contenedor">
@@ -22,49 +46,12 @@ export default function QueHacemos() {
         </div>
 
         <div className={s.rejilla}>
-          <Aparece alVer como="article" className={`${s.tarjeta} ${s.tecno}`} aria-labelledby="t-tecno">
-            <div className={s.fotoFondo}>{ESCENA && <Foto foto={ESCENA} alt="" sizes="(min-width: 900px) 52vw, 92vw" />}</div>
-            <div className={s.velo} />
-            <div className={s.contenido}>
-              <h3 id="t-tecno" className={s.nombre}>Tecnología</h3>
-              <p className={s.texto}>Audífonos, relojes y accesorios con garantía. Aquí están los productos, con sus fotos, sus colores y sus precios.</p>
-              <ul className={s.categorias}>
-                {CATEGORIAS_TECNO.map((c) => {
-                  const ic = ICONOS_CATEGORIA[c.id];
-                  return (
-                    <li key={c.id}>
-                      <Link href={`/tecnologia/${c.id}`} className={s.chip}>
-                        {ic && <Icono de={ic.de} mov={ic.mov} entrada={false} tam={16} />}{c.nombre}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-              <Link href="/tecnologia" className={s.enlaceClaro}>Ver tecnología <span aria-hidden="true">›</span></Link>
-            </div>
-          </Aparece>
-
+          <Tarjeta sec={tecno} i={0} />
           <div className={s.columna}>
-            <Aparece alVer como="article" i={1} className={`${s.tarjeta} ${s.taller} tema-taller`} aria-labelledby="t-taller">
-              <Icono de={ICONOS.reparar.de} mov={ICONOS.reparar.mov} entrada={false} tam={28} />
-              <h3 id="t-taller" className={s.nombre}>Reparaciones</h3>
-              <p className={s.texto}>Diagnóstico, pantalla, batería, teclado y Windows. Mira cómo trabajamos.</p>
-              <Link href="/reparaciones" className={s.enlaceClaro}>Ver reparaciones <span aria-hidden="true">›</span></Link>
-            </Aparece>
-
+            <Tarjeta sec={taller} i={1} />
             <div className={s.par}>
-              <Aparece alVer como="article" i={2} className={`${s.tarjeta} ${s.aroma}`} aria-labelledby="t-aroma">
-                <Icono de={ICONOS_CATEGORIA.aroma.de} mov={ICONOS_CATEGORIA.aroma.mov} entrada={false} tam={28} />
-                <h3 id="t-aroma" className={s.nombre}>Aroma</h3>
-                <p className={s.texto}>Perfumes y fragancias.</p>
-                <Link href="/aroma" className={s.enlace}>Ver perfumes <span aria-hidden="true">›</span></Link>
-              </Aparece>
-              <Aparece alVer como="article" i={3} className={`${s.tarjeta} ${s.anime}`} aria-labelledby="t-anime">
-                <Icono de={ICONOS_CATEGORIA.anime.de} mov={ICONOS_CATEGORIA.anime.mov} entrada={false} tam={28} />
-                <h3 id="t-anime" className={s.nombre}>Anime</h3>
-                <p className={s.texto}>Accesorios de tus series favoritas.</p>
-                <Link href="/anime" className={s.enlaceClaro}>Ver anime <span aria-hidden="true">›</span></Link>
-              </Aparece>
+              <Tarjeta sec={aroma} i={2} />
+              <Tarjeta sec={anime} i={3} />
             </div>
           </div>
         </div>

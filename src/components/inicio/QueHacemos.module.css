@@ -1,4 +1,4 @@
-/* Lo que hacemos: cuatro mundos en una rejilla asimétrica. Mucho aire, esquinas grandes. */
+/* Lo que hacemos: cuatro secciones en una rejilla asimétrica, cada una con su foto y toda la tarjeta como enlace. */
 .seccion { padding-block: clamp(32px, 5vw, 64px) clamp(72px, 10vw, 136px); }   /* arriba poco: viene justo después de los teléfonos */
 .encabezado { display: grid; gap: 16px; margin-bottom: clamp(32px, 4vw, 56px); }
 .titulo { font-size: clamp(2.2rem, 6.4vw, 4.75rem); line-height: 1.04; letter-spacing: -0.045em; color: var(--marca); }
@@ -8,62 +8,46 @@
 .columna { display: grid; gap: 16px; }
 .par { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-.tarjeta { position: relative; display: grid; gap: 8px; align-content: end; overflow: hidden; isolation: isolate; border-radius: 28px; padding: clamp(24px, 3vw, 32px); }
-.nombre { font-family: var(--fuente-display); font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; }
-.texto { font-size: var(--t-chico); line-height: 1.5; max-width: 38ch; }
-
-/* Tecnología: foto grande con velo azul para leer el texto */
-.tecno { min-height: clamp(420px, 56vw, 640px); color: #FFFFFF; --foco: #FFFFFF; }
-.fotoFondo { position: absolute; inset: 0; z-index: -2; }
-.fotoFondo :global(img), .fotoFondo :global(picture) { width: 100%; height: 100%; object-fit: cover; }
-.velo { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(11 31 51 / 0.94) 0%, rgb(11 31 51 / 0.62) 42%, rgb(11 31 51 / 0.08) 78%); }
-.contenido { display: grid; gap: 16px; }
-.tecno .texto { color: #E4E9EF; font-size: clamp(0.9375rem, 1.6vw, 1.0625rem); }
-.categorias { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-.chip {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 99px;
-  font-size: var(--t-chico); font-weight: 600; color: #FFFFFF; text-decoration: none;
-  background: rgb(255 255 255 / 0.14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28); backdrop-filter: blur(10px);
-  transition: background-color 0.2s, transform 0.16s ease-out;
+.tarjeta {
+  position: relative; display: grid; align-content: end; overflow: hidden; isolation: isolate;
+  min-height: 260px; border-radius: 28px; padding: clamp(24px, 3vw, 32px);
+  background: var(--marca); color: #FFFFFF; cursor: pointer;
+  transition: transform var(--dur-corta) var(--ease-salida);
 }
-.chip:active { transform: scale(0.97); }
+.tarjeta:active { transform: scale(0.99); }
+.tarjeta:has(.enlace:focus-visible) { outline: 3px solid var(--marca); outline-offset: 4px; }
 
-/* Reparaciones: marino noche, hermana de la sección del taller */
-.taller { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); min-height: 240px; }
-.taller::before { content: ''; position: absolute; z-index: -1; right: -20%; top: -40%; width: 80%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgb(22 50 79 / 0.9), transparent); }
-.taller :global(svg) { color: var(--acento-texto); }
-.taller .texto { color: #B7C4D3; }
+/* Foto de fondo y velo marino abajo para leer el texto */
+.fotoFondo { position: absolute; inset: 0; z-index: -2; }
+.fotoFondo :global(img), .fotoFondo :global(picture) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-salida); }
+.velo { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(11 31 51 / 0.92) 0%, rgb(11 31 51 / 0.55) 42%, rgb(11 31 51 / 0.05) 80%); }
 
-/* Aroma y Anime */
-/* Aroma: champán con línea dorada; el título va en serif por el tema */
-/* Aroma: durazno, título en marino y detalle en cobre */
-.aroma { background: var(--durazno); color: var(--marca); min-height: 230px; }
-.aroma :global(svg) { color: var(--cobre); }
+/* Las chicas tienen el texto más cerca de la foto: velo más alto y más denso. */
+.aroma .velo, .anime .velo { background: linear-gradient(to top, rgb(11 31 51 / 0.95) 0%, rgb(11 31 51 / 0.78) 50%, rgb(11 31 51 / 0.2) 85%); }
+.contenido { display: grid; gap: 8px; }
+.nombre { font-family: var(--fuente-display); font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; color: #FFFFFF; }
+.texto { font-size: var(--t-chico); line-height: 1.5; max-width: 38ch; color: #E4E9EF; }
+.tecno .texto { font-size: clamp(0.9375rem, 1.6vw, 1.0625rem); }
 .aroma .nombre { font-weight: 300; letter-spacing: -0.01em; }
-.aroma .texto { color: var(--texto-suave); }
-.anime { background: var(--marca); color: #FFFFFF; --foco: #FFFFFF; min-height: 230px; }
-.anime :global(svg) { color: var(--accion); }
-.anime .texto { color: #D8D8D8; }
 
-.enlace, .enlaceClaro { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; text-decoration: none; }
-.enlace { color: var(--marca); }
-.enlaceClaro { color: #FFFFFF; }
-.enlace span, .enlaceClaro span { color: var(--accion); font-size: 1.3em; line-height: 1; transition: transform 0.2s var(--ease-salida); }
-.enlace:focus-visible { outline: 3px solid var(--foco); outline-offset: 4px; border-radius: 6px; }
-.enlaceClaro:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 4px; border-radius: 6px; }
+.enlace { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; font-weight: 600; color: #FFFFFF; text-decoration: none; outline: none; }
+.enlace::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }   /* toda la tarjeta es el enlace */
+.enlace span { color: var(--accion); font-size: 1.3em; line-height: 1; transition: transform 0.2s var(--ease-salida); }
 
 @media (hover: hover) and (pointer: fine) {
-  .enlace:hover, .enlaceClaro:hover { text-decoration: underline; text-underline-offset: 6px; }
-  .enlace:hover span, .enlaceClaro:hover span { transform: translateX(3px); }
-  .chip:hover { background: rgb(255 255 255 / 0.26); }
+  .tarjeta:hover .fotoFondo :global(img) { transform: scale(1.04); }
+  .tarjeta:hover .enlace { text-decoration: underline; text-underline-offset: 6px; }
+  .tarjeta:hover .enlace span { transform: translateX(4px); }
 }
 
 @media (min-width: 900px) {
-  .rejilla { grid-template-columns: 1.35fr 1fr; gap: 16px; }
-  .columna { grid-template-rows: auto 1fr; gap: 16px; }
-  .par { gap: 16px; }
+  .rejilla { grid-template-columns: 1.35fr 1fr; }
+  .columna { grid-template-rows: auto 1fr; }
   .tecno { min-height: 640px; }
-  .taller { min-height: 270px; }
-  .aroma, .anime { min-height: 270px; }
+  .taller { min-height: 300px; }
 }
 @media (max-width: 519px) { .par { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta, .fotoFondo :global(img), .enlace span { transition: none; }
+}
