@@ -9,12 +9,13 @@ export const INICIO = {
     lista: [
       { nombre: 'Lenovo', logo: 'marcas/lenovo.svg', ancho: 120, alto: 40 },
       { nombre: 'Xiaomi', logo: 'marcas/xiaomi.svg', ancho: 120, alto: 32 },
-      { nombre: 'LIGE', logo: 'marcas/lige.png', ancho: 130, alto: 66 },
+      { nombre: 'LIGE', logo: 'marcas/lige.svg', ancho: 120, alto: 56 },
       { nombre: 'Razer', logo: 'marcas/razer.svg', ancho: 64, alto: 64 },
       { nombre: 'OLEVS', logo: 'marcas/olevs.svg', ancho: 80, alto: 64 },
       { nombre: 'Samsung', logo: 'marcas/samsung.svg', ancho: 120, alto: 18 },
-      { nombre: 'Huawei', logo: 'marcas/huawei.png', ancho: 100, alto: 90 },
+      { nombre: 'Huawei', logo: 'marcas/huawei.svg', ancho: 120, alto: 27 },
       { nombre: 'Pokémon', logo: 'marcas/pokemon.svg', ancho: 120, alto: 44 },
+      { nombre: 'Nintendo', logo: 'marcas/nintendo.svg', ancho: 120, alto: 40 },
     ],
   },
   garantias: [

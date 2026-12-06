@@ -19,8 +19,8 @@ test('la portada carga con sus secciones y el carrusel de marcas', async ({ page
   const cinta = page.getByRole('list', { name: 'Marcas' });
   // La cinta nunca está quieta (es infinita): se llega a ella por su título.
   await page.locator('#marcas-titulo').scrollIntoViewIfNeeded();
-  // Los 8 logos con nombre (la copia repetida para el bucle está oculta a lectores de pantalla).
-  await expect(cinta.getByRole('img')).toHaveCount(8);
+  // Los 9 logos con nombre (la copia repetida para el bucle está oculta a lectores de pantalla).
+  await expect(cinta.getByRole('img')).toHaveCount(9);
   await expect(cinta.getByRole('img', { name: 'Lenovo' })).toHaveCount(1);
   // La cinta se mueve sola y el botón la detiene.
   const posicion = () => cinta.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
