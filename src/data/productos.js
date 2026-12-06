@@ -236,7 +236,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'gorra-emblema-dorado', nombre: 'Gorra con emblema dorado', categoriaId: 'regalos',
-    precioCentavos: null, precioAntesCentavos: null, stock: null, estado: 'publicado', destacado: false, nuevo: true, licencia: null,
+    precioCentavos: 2000, precioAntesCentavos: null, stock: null, estado: 'publicado', destacado: false, nuevo: true, licencia: null,
     descripcion: "Gorra con emblema dorado al frente, en negro y en gris.\n\nEscríbenos por WhatsApp para confirmar precio y disponibilidad.",
     fotos: [f('Gorra denim con emblema dorado y logo Kirei.png', 1327, 1185), f('Gorra gris con emblema dorado.png', 1327, 1185)],
     tono: 'foto',
