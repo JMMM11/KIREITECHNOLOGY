@@ -3,7 +3,7 @@
 @media (min-width: 900px) { .carrusel { --visibles: 4; --hueco: 20px; } }
 @media (min-width: 1200px) { .carrusel { --visibles: 5; } }
 
-.cabecera { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
+.cabecera { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; margin-bottom: 24px; }
 .controles { display: flex; align-items: center; gap: 8px; }
 .controles > :first-child:not(.flecha) { margin-right: 8px; }
 .flecha {

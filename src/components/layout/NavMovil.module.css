@@ -3,7 +3,7 @@
   --rebote: cubic-bezier(0.34, 1.45, 0.64, 1);
   position: fixed; left: 10px; right: 10px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 30;
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end;
-  height: var(--alto-nav-movil); padding: 0 4px 6px;
+  height: var(--alto-nav-movil); padding: 0 4px 8px;
   border-radius: 26px;
   background: rgb(255 255 255 / 0.72);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -17,7 +17,7 @@
   transition: transform 0.55s var(--rebote), opacity 0.25s ease-out;
 }
 .burbuja::before {
-  content: ''; position: absolute; top: -22px; left: 50%; width: 50px; height: 50px; margin-left: -25px; border-radius: 50%;
+  content: ''; position: absolute; top: -22px; left: 50%; width: 50px; height: 50px; margin-left: -24px; border-radius: 50%;
   background: var(--accion);
   box-shadow: 0 0 0 6px var(--bg), 0 10px 18px -4px rgb(247 147 30 / 0.55);   /* el anillo del color del fondo hace la muesca */
   transition: transform 0.45s var(--rebote);
@@ -26,7 +26,7 @@
 .burbuja[data-oculta]::before { transform: scale(0.6); }
 .item {
   position: relative; z-index: 1;
-  display: grid; justify-items: center; gap: 3px; min-height: 52px; padding: 6px 0 0;
+  display: grid; justify-items: center; gap: 4px; min-height: 52px; padding: 8px 0 0;
   border: 0; background: none; color: var(--texto-suave); font-size: 0.6875rem; text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -37,13 +37,13 @@
 .item:active .icono { scale: 0.9; }
 .conCuenta { position: relative; }
 .cuenta {
-  position: absolute; top: -6px; right: -10px; min-width: 18px; height: 18px; padding: 0 5px;
+  position: absolute; top: -6px; right: -10px; min-width: 18px; height: 18px; padding: 0 4px;
   border-radius: 9px; background: var(--accion); color: var(--accion-texto);
   font-size: 0.6875rem; font-weight: 600; line-height: 18px; text-align: center;
 }
 .lista { list-style: none; display: grid; }
 .opcion {
-  display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 4px;
+  display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 8px 4px;
   border-bottom: 1px solid var(--borde); font-weight: 600; text-decoration: none;
 }
 @media (prefers-reduced-motion: reduce) { .burbuja, .burbuja::before, .icono { transition: none; } }

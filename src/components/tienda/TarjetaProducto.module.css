@@ -8,16 +8,16 @@
 .oscuro { background: #0B1F33; }
 .oscuro img { padding: 4%; }
 .foto img { object-fit: cover; padding: 0; }
-.cuerpo { display: grid; gap: 4px; padding: 14px 14px 16px; flex: 1; align-content: start; }
+.cuerpo { display: grid; gap: 4px; padding: 16px 16px 16px; flex: 1; align-content: start; }
 .categoria { font-size: var(--t-mini); color: var(--texto-suave); }
 .nombre { font-size: 0.9375rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; }
 .enlace { text-decoration: none; }
 .enlace::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .enlace:focus-visible { outline: none; }
 .tarjeta:has(.enlace:focus-visible) { outline: 3px solid var(--foco); outline-offset: 3px; }
-.pie { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.pie { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
 @media (min-width: 700px) {
-  .cuerpo { padding: 16px 18px 18px; }
+  .cuerpo { padding: 16px 16px 16px; }
   .nombre { font-size: 1rem; }
 }
 @media (hover: hover) and (pointer: fine) {

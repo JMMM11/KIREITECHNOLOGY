@@ -1,11 +1,11 @@
 /* Taller en 3D: marino noche, el naranja de la marca como único acento y mucho aire. */
 .seccion { margin-top: clamp(48px, 7vw, 96px); padding-block: clamp(64px, 9vw, 128px) clamp(40px, 5vw, 64px); background: radial-gradient(70% 60% at 62% 46%, var(--fondo-taller-2), var(--fondo-taller) 75%); overflow: hidden; }
-.encabezado { display: grid; gap: 14px; justify-items: center; text-align: center; margin-bottom: clamp(20px, 3vw, 40px); }
+.encabezado { display: grid; gap: 16px; justify-items: center; text-align: center; margin-bottom: clamp(24px, 3vw, 40px); }
 .sobre { font-size: var(--t-chico); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--acento-texto); }
 .titulo { font-size: clamp(2.2rem, 6.4vw, 4.75rem); line-height: 1.04; letter-spacing: -0.045em; }
 .bajada { font-size: clamp(1.0625rem, 2vw, 1.375rem); color: var(--texto-claro); max-width: 36ch; text-wrap: balance; }
 
-.escenario { display: grid; gap: 20px; }
+.escenario { display: grid; gap: 24px; }
 .lienzo { position: relative; height: clamp(340px, 58svh, 560px); }
 .tres { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s var(--ease-salida); cursor: grab; touch-action: pan-y; }
 .tres:active { cursor: grabbing; }
@@ -13,7 +13,7 @@
 .tres :global(canvas) { display: block; width: 100%; height: 100%; }
 .cargando { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; color: var(--texto-claro); font-size: var(--t-chico); max-width: 44ch; margin: auto; }
 .lienzo[data-fase="cargando"] .cargando::after, .lienzo[data-fase="espera"] .cargando::after {
-  content: ''; display: block; width: 120px; height: 2px; margin: 14px auto 0; border-radius: 2px;
+  content: ''; display: block; width: 120px; height: 2px; margin: 16px auto 0; border-radius: 2px;
   background: linear-gradient(90deg, transparent, var(--accion), transparent) 0 0 / 50% 100% no-repeat, rgb(255 255 255 / 0.14);
   animation: carga 1.1s linear infinite;
 }
@@ -23,7 +23,7 @@
 .etiquetas { display: none; }
 .etiqueta { position: absolute; top: 0; left: 0; opacity: 0; will-change: transform, opacity; }
 .etiqueta i {
-  position: absolute; top: -11px; left: 18px; padding: 3px 10px; border-radius: 99px; white-space: nowrap;
+  position: absolute; top: -11px; left: 18px; padding: 4px 8px; border-radius: 99px; white-space: nowrap;
   font-style: normal; font-size: 0.75rem; font-weight: 600; color: #FFFFFF; background: rgb(7 21 36 / 0.78); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); backdrop-filter: blur(6px);
 }
 .etiqueta[data-lado="-1"] i { left: auto; right: 18px; }
@@ -31,9 +31,9 @@
 .etiqueta::after { content: ''; position: absolute; top: 0; left: 4px; width: 13px; height: 1px; background: rgb(255 255 255 / 0.5); }
 .etiqueta[data-lado="-1"]::after { left: auto; right: 4px; }
 
-.panel { display: grid; gap: 18px; align-content: center; }
-.pasos { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; }
-.marca { display: inline-flex; align-items: baseline; gap: 7px; font-size: var(--t-chico); font-weight: 600; color: rgb(255 255 255 / 0.62); transition: color 0.3s; }
+.panel { display: grid; gap: 16px; align-content: center; }
+.pasos { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.marca { display: inline-flex; align-items: baseline; gap: 8px; font-size: var(--t-chico); font-weight: 600; color: rgb(255 255 255 / 0.62); transition: color 0.3s; }
 .marca span { font-family: var(--fuente-display); font-size: 0.75rem; }
 .marca[aria-current] { color: #FFFFFF; }
 .marca[aria-current] span { color: var(--acento-texto); }

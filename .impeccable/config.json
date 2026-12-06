@@ -74,6 +74,15 @@
         ],
         "createdAt": "2026-10-22T02:55:32.939Z",
         "reason": "falso positivo: el inset lo da el hijo .container (16px/32px) y .section (72px+); verificado en capturas a 375px y 1366px"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "tests/datos.test.js"
+        ],
+        "createdAt": "2026-12-06T00:10:50.274Z",
+        "reason": "Claude: L163 is a regex inside a test assertion, not a rendered <img>"
       }
     ]
   }

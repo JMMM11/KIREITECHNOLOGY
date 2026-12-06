@@ -1,7 +1,7 @@
 .seccion { overflow: hidden; }
-.cabecera { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.cabecera { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
 .pausa {
-  min-height: 36px; padding: 0 14px; border: 1.5px solid var(--borde-fuerte); border-radius: 999px;
+  min-height: 36px; padding: 0 16px; border: 1.5px solid var(--borde-fuerte); border-radius: 999px;
   background: var(--superficie); color: var(--texto); font-size: var(--t-chico); font-weight: 600; cursor: pointer;
 }
 
@@ -16,7 +16,7 @@
 /* La segunda copia de la lista ocupa la otra mitad: moverse -50% (y medio espacio) deja todo en el mismo lugar. */
 @keyframes avanzar { to { transform: translateX(calc(-50% - 8px)); } }
 
-@media (min-width: 900px) { .marca { width: 200px; height: 116px; } .cinta { gap: 20px; } @keyframes avanzar { to { transform: translateX(calc(-50% - 10px)); } } }
+@media (min-width: 900px) { .marca { width: 200px; height: 116px; } .cinta { gap: 24px; } @keyframes avanzar { to { transform: translateX(calc(-50% - 10px)); } } }
 
 @media (prefers-reduced-motion: reduce) {
   .pausa { display: none; }

@@ -1,5 +1,5 @@
 .detalle { display: grid; gap: 32px; padding-block: 24px 64px; }
-.galeria { display: grid; gap: 12px; align-content: start; }
+.galeria { display: grid; gap: 16px; align-content: start; }
 .principal { aspect-ratio: 1; border-radius: var(--radio-tarjeta); border: 1px solid var(--borde); background: var(--superficie); overflow: hidden; }
 .oscuro { background: #0B1F33; border-color: #0B1F33; }
 .principalFoto { position: absolute; inset: 0; display: grid; place-items: center; }
@@ -15,10 +15,10 @@
 .info { display: grid; gap: 16px; align-content: start; justify-items: start; }
 .categoria { font-size: var(--t-chico); color: var(--texto-suave); text-decoration: none; min-height: 24px; }
 .nombre { font-size: var(--t-titulo); line-height: 1.12; }
-.insignias { display: flex; gap: 6px; flex-wrap: wrap; }
-.opciones { border: 0; margin: 0; padding: 0; display: grid; gap: 12px; }
+.insignias { display: flex; gap: 8px; flex-wrap: wrap; }
+.opciones { border: 0; margin: 0; padding: 0; display: grid; gap: 16px; }
 .opcionElegida { font-weight: 400; color: var(--texto-suave); }
-.muestras { display: flex; gap: 10px; flex-wrap: wrap; }
+.muestras { display: flex; gap: 8px; flex-wrap: wrap; }
 .muestra { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; }
 .muestra input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .color { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--borde-fuerte); }
@@ -30,7 +30,7 @@
 .opcionTexto:has(input:checked) { border-color: var(--marca); box-shadow: 0 0 0 1px var(--marca); }
 .opcionTexto:has(input:focus-visible) { outline: 3px solid var(--foco); outline-offset: 3px; }
 .opcionTexto:has(input:disabled) { opacity: 0.35; cursor: not-allowed; }
-.porPedido { padding: 12px 14px; border-radius: var(--radio-detalle); background: var(--e-oferta-bg); color: var(--e-oferta-fg); font-size: var(--t-chico); }
+.porPedido { padding: 16px 16px; border-radius: var(--radio-detalle); background: var(--e-oferta-bg); color: var(--e-oferta-fg); font-size: var(--t-chico); }
 .quedan { font-weight: 600; color: var(--e-ultimas-fg); }
 .cantidad { display: grid; gap: 8px; }
 .stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--borde-fuerte); border-radius: var(--radio-control); }
@@ -38,7 +38,7 @@
 .stepper button:disabled { opacity: 0.35; cursor: not-allowed; }
 .stepper output { min-width: 32px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
 .datos { list-style: none; display: grid; width: 100%; margin-top: 8px; border-top: 1px solid var(--borde); }
-.datos li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; font-size: 0.9375rem; color: var(--texto-suave); }
+.datos li { display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; font-size: 0.9375rem; color: var(--texto-suave); }
 .datos li + li { border-top: 1px solid var(--borde); }
 .datos li > span:first-child { color: var(--marca); margin-top: 1px; }
 @media (min-width: 900px) {

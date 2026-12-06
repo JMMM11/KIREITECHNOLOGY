@@ -72,6 +72,9 @@
   --dur: 200ms;
   --dur-larga: 250ms;
 
+  /* Escala de espacios de 8 en 8 (padding, margin, gap): 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 96, 112, 120, 128...
+     4px solo como medio paso en piezas chicas; 1-2px solo para ajustes ópticos. tests/espacios.test.js la vigila. */
+
   --gutter: 16px;
   --ancho: 1240px;
   --alto-header: 120px; /* dos filas: logo y buscador, luego secciones (o buscador en celular) */

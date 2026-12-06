@@ -79,7 +79,15 @@ export function htmlPagina(html, m, datos = []) {
   return html.replace('</head>', () => `${ld}</head>`);
 }
 
-export const htmlProducto = (html, p) => htmlPagina(html, { ...metaProducto(p), tipo: 'product', alt: p.nombre }, [datosProducto(p)]);
+// Además, la ficha del producto (nombre, texto y fotos con su nombre) va en el HTML, debajo de la pantalla de carga:
+// Google y Google Imágenes la leen sin JavaScript. React la reemplaza al arrancar (createRoot vacía #root).
+export function htmlProducto(html, p) {
+  const m = metaProducto(p);
+  const fotos = (p.fotos ?? []).map((f, i) => `<img src="${atributo(urlFoto(f.src))}" alt="${atributo(i ? `${p.nombre}, foto ${i + 1}` : p.nombre)}" width="${f.ancho}" height="${f.alto}" loading="lazy" style="max-width:100%;height:auto">`).join('');
+  const ficha = `<article style="max-width:960px;margin:0 auto;padding:24px"><h1>${atributo(p.nombre)}</h1><p>${atributo(m.descripcion)}</p>${fotos}</article>`;
+  html = html.replace(/(<div id="root">[\s\S]*?<\/svg>\s*<\/div>)/, (_, raiz) => raiz + ficha);
+  return htmlPagina(html, { ...m, tipo: 'product', alt: p.nombre }, [datosProducto(p)]);
+}
 
 // Lista de productos de una categoría o sección (Google entiende qué vende la página).
 export function datosLista(nombre, url, productos) {

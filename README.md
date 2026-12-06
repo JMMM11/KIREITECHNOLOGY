@@ -1,5 +1,37 @@
 # Kirei Technology
-Tienda en línea de Kirei Technology, en Panamá Oeste. Vende audífonos, relojes inteligentes y accesorios, tiene una zona Anime y agenda reparaciones de computadoras. La compra se confirma por WhatsApp y se paga con Yappy o contra entrega.
 
-## Contacto
-WhatsApp +507 6156 0839 · Instagram [@kireitechnology](https://www.instagram.com/kireitechnology/)
+**POWER UP YOUR BEST SELF**
+
+Tienda en línea de Kirei Technology, en Panamá. Vende audífonos, relojes, bocinas, accesorios y perfumes (sección Aroma), tiene una zona Anime y agenda reparaciones de computadoras. El pedido se confirma por WhatsApp.
+
+Sitio: https://kirie-technology-93481.web.app
+
+![Portada de la tienda](docs/capturas/inicio.jpg)
+
+| Catálogo | Producto | Celular |
+| --- | --- | --- |
+| ![Catálogo](docs/capturas/catalogo.jpg) | ![Producto](docs/capturas/producto.jpg) | ![Vista en celular](docs/capturas/movil.jpg) |
+
+| Anime | Aroma | Reparaciones |
+| --- | --- | --- |
+| ![Anime](docs/capturas/anime.jpg) | ![Aroma](docs/capturas/aroma.jpg) | ![Reparaciones](docs/capturas/reparaciones.jpg) |
+
+## Branding
+
+![Branding de Kirei Technology](docs/capturas/branding.jpg)
+
+<img src="public/marca/kirei-logo-fondo-claro.svg" alt="Logo Kirei Technology" width="300">
+
+| Elemento | Valor |
+| --- | --- |
+| Nombre | Kirei Technology |
+| Lema | POWER UP YOUR BEST SELF |
+| Marino (fondo) | `#0B1F33` |
+| Naranja (acento) | `#F7931E` |
+| Niebla (texto suave) | `#B7C4D3` |
+| Blanco | `#FFFFFF` |
+| Tipografía | Poppins |
+| Logos | [`public/marca/`](public/marca/) (fondo claro, fondo oscuro, ícono) |
+| Presentación de marca | [`Kirei-Technology-Branding.pptx`](Kirei-Technology-Branding.pptx) |
+
+Guía técnica, comandos y pendientes: [`KIREI.md`](KIREI.md) y [`docs/`](docs/).

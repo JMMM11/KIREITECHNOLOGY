@@ -38,7 +38,7 @@ button { cursor: pointer; }
 /* Botones compartidos: píldora, área táctil de 44px y respuesta física al presionar */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 48px; padding: 12px 24px;
+  min-height: 48px; padding: 8px 24px;
   border: 1.5px solid transparent; border-radius: var(--radio-control);
   font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none; white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
@@ -50,7 +50,7 @@ button { cursor: pointer; }
 .btn-marca { background: var(--marca); color: var(--marca-texto); }
 .btn-fantasma { background: transparent; border-color: currentColor; }
 .btn-bloque { width: 100%; }
-.enlace { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; text-decoration: none; }
+.enlace { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; }
 
 @media (hover: hover) and (pointer: fine) {
   .btn-accion:hover { background: var(--accion-hover); }
@@ -60,10 +60,10 @@ button { cursor: pointer; }
 }
 
 /* Campos de formulario */
-.campo { display: grid; gap: 6px; }
+.campo { display: grid; gap: 8px; }
 .campo label, .leyenda { font-weight: 600; font-size: 0.9375rem; }
 .entrada {
-  width: 100%; min-height: 48px; padding: 12px 14px;
+  width: 100%; min-height: 48px; padding: 8px 16px;
   border: 1.5px solid var(--borde-fuerte); border-radius: var(--radio-detalle);
   background: var(--superficie);
 }
@@ -71,7 +71,7 @@ textarea.entrada { min-height: 112px; resize: vertical; }
 .entrada:focus-visible { outline: 3px solid var(--foco); outline-offset: 1px; border-color: var(--foco); }
 .entrada[aria-invalid="true"] { border-color: var(--error); }
 .ayuda { font-size: var(--t-chico); color: var(--texto-suave); }
-.error-campo { display: flex; gap: 6px; align-items: flex-start; font-size: var(--t-chico); color: var(--error); }
+.error-campo { display: flex; gap: 8px; align-items: flex-start; font-size: var(--t-chico); color: var(--error); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -79,13 +79,13 @@ textarea.entrada { min-height: 112px; resize: vertical; }
 
 /* Campo con prefijo fijo (teléfono de Panamá): el prefijo va dentro del mismo borde. */
 .entrada-prefijo { display: flex; align-items: stretch; border: 1.5px solid var(--borde-fuerte); border-radius: var(--radio-detalle); background: var(--superficie); }
-.entrada-prefijo > span { display: flex; align-items: center; padding: 0 12px; border-right: 1px solid var(--borde); color: var(--texto-suave); font-weight: 600; }
+.entrada-prefijo > span { display: flex; align-items: center; padding: 0 16px; border-right: 1px solid var(--borde); color: var(--texto-suave); font-weight: 600; }
 .entrada-prefijo .entrada { border: 0; border-radius: inherit; min-width: 0; }
 .entrada-prefijo:has(.entrada[aria-invalid="true"]) { border-color: var(--error); }
 .entrada-prefijo:focus-within { outline: 3px solid var(--foco); outline-offset: 1px; border-color: var(--foco); }
 .entrada-prefijo .entrada:focus-visible { outline: none; }
 .entrada-clave { position: relative; }
-.entrada-clave .entrada { padding-right: 52px; }
+.entrada-clave .entrada { padding-right: 56px; }
 .ver-clave { position: absolute; top: 50%; right: 4px; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--radio-detalle); background: none; color: var(--texto-suave); cursor: pointer; }
 .ver-clave:hover { color: var(--texto); }
 .ver-clave:focus-visible { outline: 3px solid var(--foco); outline-offset: -2px; }
