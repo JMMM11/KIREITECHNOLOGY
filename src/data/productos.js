@@ -18,15 +18,14 @@ export const PRODUCTOS = [
   },
   {
     id: 'lenovo-xt62', nombre: 'Audífonos Lenovo XT62', nombreOriginal: 'Lenovo XT62 Earphones Wireless Bluetooth (Morado, Rosa, Purple)', categoriaId: 'audifonos', marca: 'Lenovo',
-    precioCentavos: 2500, precioAntesCentavos: null, stock: 3, estado: 'publicado', destacado: true, licencia: null,
+    precioCentavos: 2500, precioAntesCentavos: null, stock: 2, estado: 'publicado', destacado: true, licencia: null,
     descripcion: "Audífonos inalámbricos Lenovo XT62 con cancelación de ruido, control táctil y micrófono para llamadas. Livianos y resistentes al agua, para el día a día.\n\n- Bluetooth: 5.3, alcance de 10 m\n- Control: táctil\n- Cancelación de ruido: sí\n- Micrófono: incorporado\n- Sonido: drivers de 10 mm, 32 ohmios\n- Batería: unas 4.5 horas por carga; el estuche (300 mAh) los recarga\n- Carga completa: unas 1.5 horas\n- Resistentes al agua\n- Asistentes: Siri y Google Assistant\n- Incluye: 2 audífonos, estuche de carga, cable USB, manual y almohadillas en 3 tallas (S, M y L)\n\nEntrega inmediata.",
-    fotos: [f('Audífonos Lenovo Thinkplus Rosados.png', 1254, 1254), f('Audífonos Lenovo Rosados en Estuche Abierto.png', 1254, 1254), f('Audífonos Lenovo Thinkplus Lavanda.png', 1254, 1254), f('Audífonos Lenovo Rosados Abiertos.png', 1254, 1254), f('Audio de alta calidad para juegos.png', 1024, 1536), f('Audífonos inalámbricos Lenovo con estuche abierto.png', 1254, 1254), f('Estuche Lenovo Thinkplus con luces azules.png', 1254, 1254), f('Audífonos Thinkplus con control táctil.png', 1086, 1448), f('Audífonos Kirei de 25 horas.png', 1254, 1254), f('Diseño Compacto, Batería Duradera.png', 1024, 1536)],
+    fotos: [f('Audífonos Lenovo Thinkplus Rosados.png', 1254, 1254), f('Audífonos Lenovo Rosados en Estuche Abierto.png', 1254, 1254), f('Audífonos Lenovo Thinkplus Lavanda.png', 1254, 1254), f('Audífonos Lenovo Rosados Abiertos.png', 1254, 1254)],
     tono: 'foto',
     opcion: 'Color',
     variantes: [
       { id: 'morado', nombre: 'Morado', muestra: '#6B3FA0', stock: 1, foto: 2 },
       { id: 'rosa', nombre: 'Rosa', muestra: '#F2B8C9', stock: 1, foto: 0 },
-      { id: 'purple', nombre: 'Purple', muestra: '#9B59B6', stock: 1, foto: 2 },
     ],
   },
   {

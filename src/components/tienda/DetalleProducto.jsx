@@ -41,12 +41,15 @@ export default function DetalleProducto({ producto: p }) {
     setCantidad(1);
   };
 
+  // Fotos verticales u horizontales: se muestran enteras; recortarlas al cuadro les corta el título o el producto.
+  const noCuadrada = (f) => f?.ancho && f?.alto && Math.abs(f.ancho / f.alto - 1) > 0.05;
+
   return (
     <div className={s.detalle}>
       <div className={s.galeria}>
         <Profundidad className={`${s.principal} ${s[p.tono] ?? ''}`} intensidad={6}>
           <AnimatePresence mode="popLayout" initial={false}>
-            <motion.div key={fotoIndice} className={s.principalFoto} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+            <motion.div key={fotoIndice} className={`${s.principalFoto} ${noCuadrada(p.fotos[fotoIndice]) ? s.completa : ''}`} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
               <Foto foto={p.fotos[fotoIndice]} alt={p.nombre} prioridad sizes="(min-width: 900px) 50vw, 100vw" />
             </motion.div>
           </AnimatePresence>
