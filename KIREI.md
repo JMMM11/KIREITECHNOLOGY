@@ -94,7 +94,7 @@ Antes de vender:
 - Revisar textos legales con un asesor: plazo de devoluciones y años de conservación de cuentas (`src/data/textos.js`).
 - Trámites: Aviso de Operación (Panamá Emprende), RUC y facturación electrónica (DGI).
 - Poner precio a los 29 perfumes (sin precio no entran al feed de Merchant Center).
-- Poner precio a 7 de los 8 productos nuevos de diciembre: audífonos Pokémon Gengar/Vulpix, fundas Pokémon, reloj de bolsillo Chocolate Frog, reloj inteligente cuadrado dorado, reloj XIMILI, cable USB-C Toocki y llavero Kirby (la gorra ya está: $20).
+- Poner precio a 6 de los 8 productos nuevos de diciembre (la gorra está a $20 y los audífonos Pokémon a $60): fundas Pokémon, reloj de bolsillo Chocolate Frog, reloj inteligente cuadrado dorado, reloj XIMILI, cable USB-C Toocki y llavero Kirby.
 - Revisar fotos contra la descripción: los Heart Buds dicen en la foto cancelación de ruido, IPX4 y 8 h (la descripción dice sin cancelación); el MEVADEN Y22 dice 7/14 días de batería (la descripción, 5 días); el XT62 tiene fotos en negro pero no hay variante negra; la bocina Gengar no tiene foto propia (solo Vulpix).
 - Licencias: gorra con la Trifuerza (Zelda), llavero Kirby, Chocolate Frog y Andén 9¾ (Harry Potter), Pokémon, One Piece y Batman son marcas ajenas. La foto de la bocina dice "Licencia oficial de Pokémon": confirmar o no usarla.
 

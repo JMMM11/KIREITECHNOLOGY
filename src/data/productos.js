@@ -18,7 +18,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'lenovo-xt62', nombre: 'Audífonos Lenovo XT62', nombreOriginal: 'Lenovo XT62 Earphones Wireless Bluetooth (Morado, Rosa, Purple)', categoriaId: 'audifonos', marca: 'Lenovo',
-    precioCentavos: 2250, precioAntesCentavos: null, stock: 3, estado: 'publicado', destacado: true, licencia: null,
+    precioCentavos: 2500, precioAntesCentavos: null, stock: 3, estado: 'publicado', destacado: true, licencia: null,
     descripcion: "Audífonos inalámbricos Lenovo XT62 con cancelación de ruido, control táctil y micrófono para llamadas. Livianos y resistentes al agua, para el día a día.\n\n- Bluetooth: 5.3, alcance de 10 m\n- Control: táctil\n- Cancelación de ruido: sí\n- Micrófono: incorporado\n- Sonido: drivers de 10 mm, 32 ohmios\n- Batería: unas 4.5 horas por carga; el estuche (300 mAh) los recarga\n- Carga completa: unas 1.5 horas\n- Resistentes al agua\n- Asistentes: Siri y Google Assistant\n- Incluye: 2 audífonos, estuche de carga, cable USB, manual y almohadillas en 3 tallas (S, M y L)\n\nEntrega inmediata.",
     fotos: [f('Audífonos Lenovo Thinkplus Rosados.png', 1254, 1254), f('Audífonos Lenovo Rosados en Estuche Abierto.png', 1254, 1254), f('Audífonos Lenovo Thinkplus Lavanda.png', 1254, 1254), f('Audífonos Lenovo Rosados Abiertos.png', 1254, 1254), f('Audio de alta calidad para juegos.png', 1024, 1536), f('Audífonos inalámbricos Lenovo con estuche abierto.png', 1254, 1254), f('Estuche Lenovo Thinkplus con luces azules.png', 1254, 1254), f('Audífonos Thinkplus con control táctil.png', 1086, 1448), f('Audífonos Kirei de 25 horas.png', 1254, 1254), f('Diseño Compacto, Batería Duradera.png', 1024, 1536)],
     tono: 'foto',
@@ -190,7 +190,7 @@ export const PRODUCTOS = [
   // Lote de diciembre 2026: fotos nuevas del dueño. Precio [pendiente]: el cliente ve "Consultar precio por WhatsApp" y no entran al feed.
   {
     id: 'audifonos-pokemon-gengar-vulpix', nombre: 'Audífonos inalámbricos Pokémon Gengar y Vulpix', categoriaId: 'audifonos', tambienEn: ['anime'],
-    precioCentavos: null, precioAntesCentavos: null, stock: null, estado: 'publicado', destacado: false, nuevo: true, licencia: null,
+    precioCentavos: 6000, precioAntesCentavos: null, stock: null, estado: 'publicado', destacado: false, nuevo: true, licencia: null,
     descripcion: "Audífonos inalámbricos con estuche de diseño Pokémon, en dos versiones: Gengar en morado y Vulpix en blanco.\n\nEscríbenos por WhatsApp para confirmar precio, disponibilidad y detalles.",
     fotos: [f('Audífonos morados Kirei con diseño fantasma.png', 1254, 1254), f('Audífonos morados con diseño Gengar.png', 1254, 1254), f('Audífono Kirei en púrpura brillante.png', 1115, 1411), f('Audífono inalámbrico morado Kirei.png', 1115, 1411), f('Audífonos Alolan Vulpix Kirei Technology.png', 1254, 1254), f('Estuche blanco de audífonos con copo de nieve.png', 1254, 1254)],
     tono: 'foto',

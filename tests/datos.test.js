@@ -104,7 +104,7 @@ test('datos de producto para Google: precio, rango y disponibilidad', async () =
   assert.equal(gm2['@type'], 'Product');
   assert.deepEqual([gm2.offers['@type'], gm2.offers.price], ['Offer', '42.50']);
   const xt62 = datosProducto(porId('lenovo-xt62'));   // colores con el mismo precio: oferta simple
-  assert.equal(xt62.offers.price, '22.50');
+  assert.equal(xt62.offers.price, '25.00');
   assert.ok(gm2.image[0].startsWith('https://') && gm2.image[0].includes('/Productos/') && !gm2.image[0].includes('/web/'));
   const solo = { ...porId('heart-buds'), variantes: undefined };   // sin colores: un solo precio
   assert.equal(datosProducto({ ...solo, stock: null }).offers.availability, 'https://schema.org/BackOrder');   // sin unidades contadas: por pedido
