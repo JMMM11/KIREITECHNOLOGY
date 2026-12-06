@@ -1,6 +1,6 @@
 // Escena three de los dos teléfonos de la portada: se importa bajo demanda. Animación automática, como el frasco de Aroma:
 // los teléfonos suben, flotan a destiempo, una luz los rodea y mueve los reflejos, y se inclinan un poco hacia el puntero.
-// Pantallas dibujadas en un lienzo: una con el logo de Kirei encendido y la otra con el producto estrella, el Gengar,
+// Pantallas dibujadas en un lienzo: una con el logo de Kirei encendido y la otra con el producto estrella, la bocina Pokémon (datos de bocina-gengar en productos.js),
 // cuyas fotos pasan solas encima de la pantalla (capas 3D: no se redibuja el lienzo en cada cuadro).
 import {
   ACESFilmicToneMapping, CanvasTexture, DirectionalLight, Group, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, PerspectiveCamera,
@@ -57,16 +57,16 @@ function pantallaGengar(icono) {
   x.strokeStyle = 'rgb(255 255 255 / 0.85)'; x.lineWidth = 6; x.beginPath(); x.roundRect(770, 160, 56, 56, 10); x.stroke();
   x.textAlign = 'center';
   x.fillStyle = '#F7931E'; x.font = '600 34px Poppins, sans-serif'; x.letterSpacing = '6px'; x.fillText('PRODUCTO ESTRELLA', 450, 290); x.letterSpacing = '0px';
-  x.fillStyle = '#FFFFFF'; x.font = '600 80px Poppins, sans-serif'; x.fillText('Pokémon MR37', 450, 392);
-  x.fillStyle = '#F7931E'; x.font = '600 92px Poppins, sans-serif'; x.fillText('Gengar', 450, 492);
+  x.fillStyle = '#FFFFFF'; x.font = '600 80px Poppins, sans-serif'; x.fillText('Bocina Pokémon', 450, 392);
+  x.fillStyle = '#F7931E'; x.font = '600 80px Poppins, sans-serif'; x.fillText('Vulpix y Gengar', 450, 492);
   // Marco de la tarjeta: las fotos van encima, en 3D.
   x.fillStyle = '#0B1F33'; x.strokeStyle = 'rgb(247 147 30 / 0.55)'; x.lineWidth = 5;
   x.beginPath(); x.roundRect(450 - lx / 2 - 9, cy - ly / 2 - 9, lx + 18, ly + 18, 54); x.fill(); x.stroke();
   const bajo = cy + ly / 2;
-  x.fillStyle = '#FFFFFF'; x.font = '600 50px Poppins, sans-serif'; x.fillText('Audífonos de clip', 450, bajo + 104);
-  x.fillStyle = '#B7C4D3'; x.font = '400 36px Poppins, sans-serif'; x.fillText('Abiertos · Bluetooth 5.4 · 15 h', 450, bajo + 164);
+  x.fillStyle = '#FFFFFF'; x.font = '600 50px Poppins, sans-serif'; x.fillText('Bocina Bluetooth', 450, bajo + 104);
+  x.fillStyle = '#B7C4D3'; x.font = '400 36px Poppins, sans-serif'; x.fillText('5 W · Bluetooth 5.4 · 6 h', 450, bajo + 164);
   x.fillStyle = '#F7931E'; x.beginPath(); x.roundRect(90, bajo + 222, 720, 120, 60); x.fill();
-  x.fillStyle = '#111111'; x.font = '600 48px Poppins, sans-serif'; x.fillText('Ver Gengar', 450, bajo + 299);
+  x.fillStyle = '#111111'; x.font = '600 48px Poppins, sans-serif'; x.fillText('Ver bocina', 450, bajo + 299);
   x.fillStyle = 'rgb(255 255 255 / 0.5)'; x.beginPath(); x.roundRect(330, 1850, 240, 12, 6); x.fill();
   return c;
 }

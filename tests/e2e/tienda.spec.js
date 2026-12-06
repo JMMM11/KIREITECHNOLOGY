@@ -22,15 +22,13 @@ test('la portada carga con sus secciones y el carrusel de marcas', async ({ page
   // Los 9 logos con nombre (la copia repetida para el bucle está oculta a lectores de pantalla).
   await expect(cinta.getByRole('img')).toHaveCount(9);
   await expect(cinta.getByRole('img', { name: 'Lenovo' })).toHaveCount(1);
-  // La cinta se mueve sola y el botón la detiene.
+  // La cinta se mueve sola y sigue aunque el mouse pase por encima (sin botón de pausa).
   const posicion = () => cinta.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
+  await expect(page.getByRole('button', { name: /Pausar|Reanudar/ })).toHaveCount(0);
+  await cinta.hover({ force: true });   // force: la cinta nunca está quieta
   const antes = await posicion();
   await page.waitForTimeout(600);
   expect(await posicion()).not.toBe(antes);
-  await page.getByRole('button', { name: 'Pausar' }).click();
-  const quieta = await posicion();
-  await page.waitForTimeout(600);
-  expect(await posicion()).toBe(quieta);
   // Ninguna página debe moverse de lado en el celular.
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
 });
