@@ -8,8 +8,8 @@ import { crearPedido } from '../src/services/tienda.js';
 const ENTRADA = {
   cliente: { nombre: '  Ana Pérez ', telefono: '6123 4567', correo: '', direccion: 'no se usa en retiro' },
   entrega: 'retiro', pago: 'linea', nota: ' Llamar antes ',
-  items: [{ productoId: 'lenovo-gm2-pro', variante: 'unica', vi: -1, nombre: 'Lenovo GM2 Pro', varianteNombre: undefined, precioCentavos: 4250, cantidad: 2 }],
-  totales: { subtotal: 8500, envio: 0, cargoContraEntrega: 0, total: 8500 },
+  items: [{ productoId: 'lenovo-gm2-pro', variante: 'unica', vi: -1, nombre: 'Lenovo GM2 Pro', varianteNombre: undefined, precioCentavos: 2500, cantidad: 2 }],
+  totales: { subtotal: 5000, envio: 0, cargoContraEntrega: 0, total: 5000 },
 };
 
 test('número de pedido: empieza en KT-1001 y sigue del último guardado', () => {
@@ -25,7 +25,7 @@ test('armarPedido deja la forma que exigen las reglas', () => {
   assert.equal(p.cliente.direccion, '', 'la dirección solo se guarda para envío a domicilio');
   assert.equal(p.nota, 'Llamar antes');
   assert.equal(p.items[0].varianteNombre, '');
-  assert.equal(p.totalCentavos, 8500);
+  assert.equal(p.totalCentavos, 5000);
   assert.ok(!JSON.stringify(p).includes('undefined'));
   assert.deepEqual(Object.keys(p).sort(), ['cargoContraEntregaCentavos', 'cliente', 'consentimiento', 'entrega', 'envioCentavos', 'estado', 'factura', 'items', 'nota', 'pago', 'pagoEstado', 'subtotalCentavos', 'terminos', 'totalCentavos', 'uid']);
   assert.deepEqual([p.pagoEstado, p.factura, p.items[0].vi], ['pendiente', null, -1]);
@@ -34,9 +34,9 @@ test('armarPedido deja la forma que exigen las reglas', () => {
 });
 
 test('armarPedido: envío por confirmar queda en null y el total lo calcula él', () => {
-  const p = armarPedido({ ...ENTRADA, entrega: 'punto_encuentro', pago: 'contra_entrega', totales: { subtotal: 8500, envio: null, cargoContraEntrega: 500, total: 1 } });
+  const p = armarPedido({ ...ENTRADA, entrega: 'punto_encuentro', pago: 'contra_entrega', totales: { subtotal: 5000, envio: null, cargoContraEntrega: 500, total: 1 } });
   assert.equal(p.envioCentavos, null);
-  assert.equal(p.totalCentavos, 9000);
+  assert.equal(p.totalCentavos, 5500);
 });
 
 test('armarPedido rechaza pedidos vacíos u opciones desconocidas', () => {

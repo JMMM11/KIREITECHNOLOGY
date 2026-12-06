@@ -48,14 +48,14 @@ test('el buscador encuentra productos y avisa cuando no hay resultados', async (
 
 test('el carrito usa el color elegido', async ({ page }) => {
   await page.goto('/producto/heart-buds');
-  await expect(precio(page)).toHaveText('$27.50');
+  await expect(precio(page)).toHaveText('$25.00');
   await page.getByTitle('Rosado').click();
-  await expect(precio(page)).toHaveText('$27.50');
+  await expect(precio(page)).toHaveText('$25.00');
   await page.getByRole('button', { name: 'Agregar al carrito' }).click();
   await page.goto('/carrito');
   await expect(page.getByRole('main')).toContainText('Heart Buds');
   await expect(page.getByRole('main')).toContainText('Rosado');
-  await expect(page.getByRole('main')).toContainText('$27.50');
+  await expect(page.getByRole('main')).toContainText('$25.00');
 });
 
 test('los productos de entrega inmediata no dicen que son por pedido', async ({ page }) => {
@@ -78,7 +78,7 @@ test('checkout: valida los datos, bloquea contra entrega bajo el mínimo y confi
   await page.getByRole('button', { name: /Continuar a pago/ }).click();
   await expect(page.getByRole('radio', { name: /Contra entrega/ })).toBeDisabled();
   await expect(page.getByText(/Búscanos como @kireitechnology/)).toBeVisible();
-  const enviar = page.getByRole('button', { name: /Enviar pedido de \$27\.50 por WhatsApp/ });
+  const enviar = page.getByRole('button', { name: /Enviar pedido de \$25\.00 por WhatsApp/ });
   await enviar.click();
   await expect(page.getByText('Marca la casilla para que podamos usar tus datos en este pedido.')).toBeVisible();
   await page.getByRole('checkbox', { name: /acepto que Kirei Technology/i }).check();
@@ -94,7 +94,7 @@ test('checkout: valida los datos, bloquea contra entrega bajo el mínimo y confi
   const ventana = await whatsapp;
   const url = decodeURIComponent(ventana.url());
   expect(url).toContain('wa.me/50761560839');
-  expect(url).toContain('1 x Audífonos inalámbricos Heart Buds (Rojo): $27.50');
+  expect(url).toContain('1 x Audífonos inalámbricos Heart Buds (Rojo): $25.00');
   expect(url).toContain('Pago: Transferencia bancaria');
   await ventana.close();
   await expect(page.getByRole('heading', { name: /Pedido .+ recibido\./ })).toBeVisible();

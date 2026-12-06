@@ -11,7 +11,7 @@ export const PRODUCTOS = [
   // Lote de noviembre 2026 (captura del dueño): nombre, precio y stock tal cual. Fotos: las de Productos/ (dic 2026).
   {
     id: 'lenovo-gm2-pro', nombre: 'Lenovo GM2 Pro negro', nombreOriginal: 'Lenovo GM2 Pro TWS (Negro)', categoriaId: 'audifonos', marca: 'Lenovo',
-    precioCentavos: 4250, precioAntesCentavos: null, stock: 5, estado: 'publicado', destacado: true, licencia: null,
+    precioCentavos: 2500, precioAntesCentavos: null, stock: 5, estado: 'publicado', destacado: true, licencia: null,
     descripcion: "Audífonos inalámbricos GM2 Pro en negro, pensados para juegos, música y deporte. Tienen cancelación de ruido, control táctil y estuche de carga con puerto USB-C.\n\n- Bluetooth: 5.3\n- Control: táctil\n- Cancelación de ruido: sí\n- Sonido: imán de neodimio, 32 ohmios\n- Estuche: 350 mAh, carga completa en unas 2 horas, puerto USB-C\n- Peso: 50 g\n- No son resistentes al agua\n- Incluye: audífonos, estuche, cable, almohadillas de repuesto y manual\n\nEntrega inmediata.",
     fotos: [f('Audífonos inalámbricos Kirei con estuche iluminado.png', 1254, 1254), f('Audífonos Lenovo con iluminación cian.png', 1254, 1254), f('Audífonos Kirei con estuche negro luminoso.png', 1254, 1254), f('Audífonos Gamer KIREI de Baja Latencia.png', 805, 1953), f('Audífonos Gaming Kirei_ Especificaciones Técnicas.png', 1024, 1536), f('Especificaciones de Audífonos Gaming.png', 1024, 1536)],
     tono: 'foto',
@@ -31,7 +31,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'heart-buds', nombre: 'Audífonos inalámbricos Heart Buds', nombreOriginal: 'Heart Buds Pink & Red Fashion', categoriaId: 'audifonos', marca: 'NOCCLILI',
-    precioCentavos: 2750, precioAntesCentavos: null, stock: 2, estado: 'publicado', destacado: true, licencia: null,
+    precioCentavos: 2500, precioAntesCentavos: null, stock: 2, estado: 'publicado', destacado: true, licencia: null,
     descripcion: "Heart Buds: audífonos inalámbricos Bluetooth en forma de corazón. Son abiertos, de clip: se enganchan a la oreja sin entrar al oído, así escuchas tu música sin dejar de oír lo que pasa alrededor.\n\n- Diseño: abiertos, de clip a la oreja\n- Control: táctil\n- Carga completa: en 1 hora\n- Sin cancelación de ruido ni control de volumen\n- Colores: rojo y rosado\n\nUn regalo original. Entrega inmediata.",
     fotos: [f('Audífonos Corazón Kirei en Blanco y Rojo.png', 1254, 1254), f('Audífonos Corazón Kirei en Carga.png', 1254, 1254), f('Audífonos Corazón Kirei Technology.png', 1254, 1254), f('Audífonos Corazón Resistentes al Agua.png', 1136, 1385), f('Audífonos Corazón Rojo Kirei.png', 1024, 1536), f('Audífonos corazón rojo y estuche blanco.png', 1128, 1394), f('Cancelación Activa de Ruido.png', 1083, 1453), f('Logo Kirei Technology sobre mesa de vidrio.png', 1086, 1448)],
     tono: 'foto',
@@ -62,7 +62,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'mevaden-132-dorado', nombre: 'Reloj inteligente MEVADEN 1.32" dorado', nombreOriginal: 'MEVADEN 1.32 inch Female Fashion Smart Watch Bluetooth Call Women 100+Sport Modes Fitness Tracker Smartwatch for Ladies Y22 (Dorado)', categoriaId: 'relojes', marca: 'MEVADEN',
-    precioCentavos: 6200, precioAntesCentavos: null, stock: 1, estado: 'publicado', destacado: true, licencia: null,
+    precioCentavos: 5000, precioAntesCentavos: null, stock: 1, estado: 'publicado', destacado: true, licencia: null,
     descripcion: "Reloj inteligente MEVADEN Y22 de dama, en dorado, con pantalla táctil redonda de 1.32 pulgadas. Contesta llamadas desde la muñeca, te avisa de tus mensajes y cuida tu salud y tu actividad todo el día.\n\n- Pantalla: TFT redonda y táctil de 1.32 pulgadas, 360 x 360\n- Llamadas: por Bluetooth\n- Avisos: WhatsApp, Facebook, Instagram, Telegram y más\n- Salud: ritmo cardíaco y sueño\n- Deporte: más de 100 modos\n- Además: control de música y de la cámara, alarma, cronómetro y recordatorio para tomar agua\n- Carátulas: personalizables, puedes poner tu foto\n- Batería: unos 5 días\n- Agua: aguanta el uso diario; no sirve para nadar ni para agua caliente\n- Correa: desmontable\n- App: FitCloudPro, en español\n- Sin GPS\n\nNo es un dispositivo médico.",
     fotos: [f('Smartwatch Kirei con correa intercambiable.png', 1254, 1254), f('Contenido del Paquete del Reloj Y22.png', 1254, 1254), f('Contenido del paquete del reloj inteligente.png', 1254, 1254), f('Llamadas Bluetooth en tu smartwatch.png', 1254, 1254), f('Monitoreo de salud y sueño.png', 1254, 1254), f('Reloj Inteligente Multifuncional Kirei.png', 1579, 996), f('Infografía de seguimiento de salud con smartwatch.png', 1139, 1381), f('Batería inteligente para tus viajes.png', 991, 1587)],
     tono: 'foto',
@@ -76,7 +76,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'lige-2026-138-hombre', nombre: 'Reloj inteligente LIGE 1.38" de hombre', nombreOriginal: 'LIGE 2026 New Smart Watch Men 1.38" (Black & Black Steel)', categoriaId: 'relojes', marca: 'LIGE',
-    precioCentavos: 5620, precioAntesCentavos: null, stock: 2, estado: 'publicado', destacado: false, licencia: null,
+    precioCentavos: 5500, precioAntesCentavos: null, stock: 2, estado: 'publicado', destacado: false, licencia: null,
     descripcion: "Reloj inteligente LIGE para hombre, modelo 2026, con pantalla táctil redonda de 1.38 pulgadas. Contesta llamadas desde la muñeca y sigue tu salud y tu deporte.\n\n- Pantalla: TFT redonda y táctil de 1.38 pulgadas, 240 x 240\n- Llamadas: por Bluetooth 5.2\n- Salud: ritmo cardíaco, oxígeno en sangre, sueño y ejercicios de respiración\n- Deporte: 123 modos y aviso de sedentarismo\n- Además: clima, control de música y de la cámara, y buscar el teléfono\n- Resistencia al agua: IP68\n- Batería: 220 mAh, unos 5 días de uso; carga en 2.5 a 3 horas\n- Caja: aleación de zinc\n- App: Da Fit (Android 5.0 o más, iOS 9.0 o más)\n- Sin GPS\n- Opciones: negro y acero negro\n- Incluye: reloj, cable de carga, manual y caja original",
     fotos: [f('Smartwatch Kirei_ tecnología y bienestar.png', 1254, 1254), f('Smartwatch inteligente Kirei Technology.png', 1254, 1254), f('Especificaciones del smartwatch Kirei.png', 1322, 1190), f('Exploración extraordinaria_ smartwatch Kirei.png', 887, 1774), f('Mayor autonomía, rendimiento preciso.png', 1050, 1498), f('Monitoreo de Salud Inteligente 24_7.png', 1024, 1536), f('Monitoreo Deportivo de Alta Precisión.png', 1024, 1536), f('Relojes inteligentes para llamadas Bluetooth.png', 1254, 1254), f('Pantalla de llamadas en relojes inteligentes.png', 1254, 1254), f('Llamadas inalámbricas desde tu reloj.png', 1024, 1536)],
     tono: 'foto',
@@ -88,26 +88,26 @@ export const PRODUCTOS = [
   },
   {
     id: 'smartwatch-147-fitness', nombre: "Reloj inteligente LIGE 1.47\"", nombreOriginal: 'Smart Watch 1.47-inch Fitness (Pink mesh belt & Black silicone)', categoriaId: 'relojes', marca: 'LIGE',
-    precioCentavos: 5250, precioAntesCentavos: null, stock: 2, estado: 'publicado', destacado: false, licencia: null,
+    precioCentavos: 4500, precioAntesCentavos: null, stock: 2, estado: 'publicado', destacado: false, licencia: null,
     descripcion: "Reloj inteligente LIGE con pantalla táctil cuadrada de 1.47 pulgadas, para entrenar y cuidar tu salud. Te avisa de tus notificaciones; no hace llamadas.\n\n- Pantalla: IPS cuadrada de 1.47 pulgadas, 172 x 320, táctil y antihuellas\n- Salud: ritmo cardíaco, oxígeno en sangre, sueño y salud femenina\n- Deporte: más de 100 modos\n- Además: notificaciones, alarma y cronómetro\n- Bluetooth: 5.3\n- Batería: 180 mAh, de 3 a 5 días, carga magnética\n- Resistencia al agua: IP68\n- Medidas: 45 x 26.45 x 11.2 mm\n- App: Dee Fit (iOS 9 o más, Android 4.4 o más)\n- Opciones: malla rosada o silicona negra\n- Incluye: reloj, cable de carga, manual y caja",
     fotos: [f('Smartwatch rosa dorado con monitoreo inteligente.png', 1254, 1254), f('Smartwatch Kirei_ tecnología para tu bienestar.png', 1254, 1254), f('Relojes inteligentes KIREI con tecnología avanzada.png', 1254, 1254)],
     tono: 'foto',
     opcion: 'Correa',
     variantes: [
-      { id: 'malla-rosa', nombre: 'Malla rosada', muestra: '#F2B8C9', stock: 1, foto: 0 },
+      { id: 'malla-rosa', nombre: 'Malla rosada', muestra: '#F2B8C9', precioCentavos: 5000, stock: 1, foto: 0 },
       { id: 'silicona-negra', nombre: 'Silicona negra', muestra: '#1E1E1E', stock: 1, foto: 1 },
     ],
   },
   {
     id: 'olevs-esfera-azul', nombre: 'Reloj OLEVS 3646 de hombre, esfera azul', nombreOriginal: "OLEVS 3646 Men's Watches Silver (Azul)", categoriaId: 'relojes', marca: 'OLEVS',
-    precioCentavos: 3195, precioAntesCentavos: null, stock: 1, estado: 'publicado', destacado: false, licencia: null,
+    precioCentavos: 4000, precioAntesCentavos: null, stock: 1, estado: 'publicado', destacado: false, licencia: null,
     descripcion: "Reloj OLEVS 3646 de hombre, analógico de cuarzo, plateado con esfera azul y correa de acero inoxidable. No es inteligente: es un reloj clásico para vestir, con fecha y día de la semana.\n\n- Mecanismo: cuarzo\n- Esfera: redonda, azul, con fecha y día de la semana\n- Grosor: 11 mm\n- Correa: acero inoxidable plateado, cierre plegable con seguro\n- Vidrio: con recubrimiento\n- Resistencia al agua: 3 bar (salpicaduras y lluvia)\n- Peso: 120 g\n- Incluye: caja",
     fotos: [f('Reloj OLEVS en caja de lujo.png', 1254, 1254), f('Reloj OLEVS en caja elegante.png', 1254, 1254), f('Reloj OLEVS de lujo en muñeca ejecutiva.png', 1031, 1525), f('Relojes OLEVS_ Plata, Azul y Dorado.png', 958, 1642)],
     tono: 'foto',
   },
   {
     id: 'lige-dama', nombre: "Reloj LIGE de dama con correa de malla", nombreOriginal: 'LIGE Fashion Women Watch', categoriaId: 'relojes', marca: 'LIGE',
-    precioCentavos: 3830, precioAntesCentavos: null, stock: 1, estado: 'publicado', destacado: false, licencia: null,
+    precioCentavos: 4000, precioAntesCentavos: null, stock: 1, estado: 'publicado', destacado: false, licencia: null,
     descripcion: "Reloj LIGE de dama, analógico, con caja ultradelgada de acero inoxidable y correa de malla. Fino y elegante, con fecha automática.\n\n- Mecanismo: cuarzo japonés\n- Esfera: 40 mm, con fecha automática\n- Grosor: 8 mm\n- Correa: malla de acero de 20 mm, ajustable\n- Manecillas: brillan en la oscuridad\n- Cristal: mineral, resistente a rayones\n- Resistencia al agua: 3 bar (salpicaduras y lluvia)\n- Incluye: caja",
     fotos: [f('Reloj LIGE Rose Gold con Estuche Premium.png', 1254, 1254), f('Reloj LIGE Rose Gold y Accesorios.png', 1254, 1254)],
     tono: 'foto',
@@ -147,7 +147,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'reloj-bolsillo-anden-9-3-4', nombre: 'Reloj de bolsillo Andén 9¾, bronce', nombreOriginal: "Bronze Mysterious Number Puzzle Men's and Women's (9 3/4)", categoriaId: 'relojes', marca: 'SHUHANG',
-    precioCentavos: 1363, precioAntesCentavos: null, stock: 1, estado: 'publicado', destacado: false, licencia: null,
+    precioCentavos: 1200, precioAntesCentavos: null, stock: 1, estado: 'publicado', destacado: false, licencia: null,
     descripcion: "Reloj de bolsillo de cuarzo con acabado bronce, tapa grabada \"Platform 9¾ · King's Cross · London\" y cadena. Estilo retro, para hombre o mujer, ideal para regalar a un fan de la magia.\n\n- Mecanismo: cuarzo\n- Caja: redonda, acero inoxidable con acabado bronce\n- Tapa: abatible, con el Andén 9¾ en relieve\n- Reverso: grabado de hojas\n- Esfera: blanca, números arábigos y escala de 24 horas\n- Ventana: acrílico\n- Incluye: cadena",
     fotos: [f('Reloj de bolsillo Plataforma 9¾.png', 1303, 1207), f('Medallón metálico Plataforma 9¾ en latón envejecido.png', 1254, 1254), f('Reloj de bolsillo vintage KIREI (1).png', 1254, 1254), f('Reloj de bolsillo de bronce ornamentado.png', 1672, 941), f('Reloj de bolsillo vintage con cadena y grabados.png', 1672, 941)],
     tono: 'foto',
@@ -175,7 +175,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'caja-regalo-dedo-medio', nombre: 'Caja sorpresa "dedo medio"', nombreOriginal: 'Middle Finger Gift Box', categoriaId: 'regalos',
-    precioCentavos: 1493, precioAntesCentavos: null, stock: 2, estado: 'publicado', destacado: false, licencia: null,
+    precioCentavos: 500, precioAntesCentavos: null, stock: 2, estado: 'publicado', destacado: false, licencia: null,
     descripcion: "Caja de broma: al abrirla salta una mano dorada haciendo el gesto del dedo medio. La tapa dice \"Just for you\" y cierra con imanes. Un regalo gracioso o un adorno para el escritorio.\n\n- Medidas: 5 x 5 x 5 cm\n- Material: plástico\n- Mecanismo: resorte, la mano salta al abrir\n- Cierre: tapa con imanes\n- Color: caja negra, mano dorada\n- Edad: 14 años en adelante",
     fotos: [f('Caja sorpresa KIREI con mano dorada.png', 1254, 1254), f('Caja negra con mano dorada brillante.png', 1254, 1254), f('Cajas negras con manos doradas brillantes.png', 1254, 1254), f('Caja negra brillante con mensaje dorado.png', 1254, 1254)],
     tono: 'foto',
@@ -202,7 +202,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'fundas-airpods-pokemon', nombre: 'Fundas Pokémon para audífonos', categoriaId: 'accesorios-pc', tambienEn: ['anime'],
-    precioCentavos: null, precioAntesCentavos: null, stock: null, estado: 'publicado', destacado: false, nuevo: true, licencia: null,
+    precioCentavos: 1200, precioAntesCentavos: null, stock: null, estado: 'publicado', destacado: false, nuevo: true, licencia: null,
     descripcion: "Fundas con diseño Pokémon para el estuche de tus audífonos: Jigglypuff, Bulbasaur y Snorlax.\n\nEscríbenos por WhatsApp para confirmar precio y si sirve para tu modelo de audífonos antes de pedirla.",
     fotos: [f('Cargador Jigglypuff en rosa kawaii.png', 1254, 1254), f('Accesorio rosa estilo Poké Ball.png', 1254, 1254), f('Anuncio de funda Bulbasaur Kirei.png', 1254, 1254), f('Estuche Snorlax Kirei con Anillo.png', 1254, 1254)],
     tono: 'foto',
@@ -215,14 +215,14 @@ export const PRODUCTOS = [
   },
   {
     id: 'reloj-bolsillo-chocolate-frog', nombre: 'Reloj de bolsillo Chocolate Frog, dorado', categoriaId: 'relojes',
-    precioCentavos: null, precioAntesCentavos: null, stock: null, estado: 'publicado', destacado: false, nuevo: true, licencia: null,
+    precioCentavos: 1200, precioAntesCentavos: null, stock: null, estado: 'publicado', destacado: false, nuevo: true, licencia: null,
     descripcion: "Reloj de bolsillo dorado con tapa grabada estilo Chocolate Frog y cadena. Ideal para regalar a un fan de la magia.\n\nEscríbenos por WhatsApp para confirmar precio y disponibilidad.",
     fotos: [f('Relicario dorado Chocolate Frog.png', 1254, 1254), f('Medallón dorado de Chocolate Frog.png', 1254, 1254), f('Reloj de bolsillo dorado Kirei.png', 1254, 1254)],
     tono: 'foto',
   },
   {
     id: 'smartwatch-cuadrado-dorado', nombre: 'Reloj inteligente cuadrado dorado', categoriaId: 'relojes',
-    precioCentavos: null, precioAntesCentavos: null, stock: null, estado: 'publicado', destacado: false, nuevo: true, licencia: null,
+    precioCentavos: 3500, precioAntesCentavos: null, stock: null, estado: 'publicado', destacado: false, nuevo: true, licencia: null,
     descripcion: "Reloj inteligente de pantalla cuadrada con caja y correa doradas.\n\nEscríbenos por WhatsApp para confirmar precio, funciones y disponibilidad.",
     fotos: [f('Smartwatch dorado con flores y música.png', 1254, 1254), f('Reloj dorado con música y flores.png', 1286, 1223), f('Smartwatch dorado con gráfico cardíaco.png', 1185, 1327)],
     tono: 'foto',
