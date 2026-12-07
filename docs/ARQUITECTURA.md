@@ -223,7 +223,7 @@ Manual de marca del dueño (noviembre 2026). Los tokens viven en `src/styles/tok
 
 La portada (`src/pages/Inicio.jsx`) presenta lo que Kirei hace y vende; los productos y los precios viven en cada sección (`/tecnologia`, `/aroma`, `/anime`).
 
-- `HeroKirei`: título grande y dos teléfonos inclinados en 3D en vivo (`TelefonosHero` + `escenaTelefonos.js`, con three, cargado bajo demanda): suben solos, flotan a destiempo, una luz naranja los rodea y se inclinan hacia el puntero. Uno muestra el logo de Kirei encendido y el otro la tienda (Lenovo GM2 Pro). Mientras cargan, o sin WebGL, se ven los mismos teléfonos hechos en CSS.
+- `HeroKirei`: carrusel de productos (datos en `INICIO.hero`). Info, cifras y precio a la izquierda; a la derecha la foto en 2.5D (`escenaProfundidad.js`, WebGL puro con un shader y un mapa de profundidad, cargado bajo demanda): la foto se corre según su profundidad hacia el mouse y, sin mouse, gira sola; el cambio de diapositiva es un fundido que muestra primero lo cercano. Pasa cada 7 s y se detiene con el mouse encima o el foco dentro. Mientras carga, sin WebGL o con movimiento reducido se ve la foto fija.
 - `QueHacemos`: Tecnología, Reparaciones, Aroma y Anime.
 - `Conceptos`: Reparación, Mejoras y Tienda en tres filas tipográficas grandes. La laptop en 3D no está en la portada: vive solo en `/reparaciones`.
 - `Aparece` (`src/components/ui`): la entrada de marca (sube desde un desenfoque de 8 px, escalonada 0,15 s). La usan las cabeceras de todas las páginas.

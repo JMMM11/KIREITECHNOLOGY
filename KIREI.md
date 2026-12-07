@@ -34,7 +34,7 @@ Leer `README.md`, `docs/OPERACION.md`, `SECURITY.md`, `firestore.rules` y `.gith
 ## Mapa del proyecto (qué hay en cada parte)
 
 - `src/pages/`: una página por ruta (Inicio, Catalogo, Producto, Aroma, Anime, Reparaciones, Ayuda, Checkout, Cuenta, Admin, legales). Rutas en `src/App.jsx`.
-- `src/components/`: piezas por sección: `inicio/` (portada, teléfonos 3D), `tienda/` (tarjetas, detalle, carrito), `aroma/`, `reparaciones/` (laptop 3D), `cuenta/`, `admin/` (panel), `layout/` (cabecera, pie, menú móvil), `ui/` (botones, fotos, modales).
+- `src/components/`: piezas por sección: `inicio/` (portada con carrusel 2.5D), `tienda/` (tarjetas, detalle, carrito), `aroma/`, `reparaciones/` (laptop 3D), `cuenta/`, `admin/` (panel), `layout/` (cabecera, pie, menú móvil), `ui/` (botones, fotos, modales).
 - `src/data/`: datos fijos. `productos.js` (catálogo base, precios en centavos), `catalogos.js` (categorías y secciones), `servicios.js` (reparaciones), `sitio.js` (teléfono, WhatsApp, Yappy), `textos.js` (legales), `paginas.js` (títulos y SEO por página).
 - `src/services/`: Firebase (Firestore, Auth) y lectura de la tienda. Sin `VITE_FIREBASE_PROJECT_ID` la web corre "local" con `src/data/`.
 - `src/lib/`: lógica pura y probada: precios, totales, pedidos, SEO, sitemap, feed, fotos.
@@ -53,6 +53,7 @@ Leer `README.md`, `docs/OPERACION.md`, `SECURITY.md`, `firestore.rules` y `.gith
 - En variantes, `foto: N` es el índice de la foto de ese color dentro de `fotos`.
 - `precioCentavos: null` = "Consultar precio por WhatsApp" y el producto no entra al feed de Google.
 - Después de cambiar `productos.js`, el dueño pulsa "Publicar catálogo del proyecto" en `/admin > Productos` (la tienda en línea lee Firestore, no el archivo).
+- Carrusel de la portada (`INICIO.hero` en `src/data/textos.js`): una diapositiva por producto, con foto 1376 x 768 y su mapa de profundidad gris en `public/hero/` (.webp). Nombre, precio y enlace salen del producto. Las cifras de cada diapositiva tienen que ser ciertas.
 - Imagen al compartir: editar `scripts/og/og.html` y correr `node scripts/og/generar.mjs`.
 - Capturas del README: con la web en modo local (`VITE_FIREBASE_PROJECT_ID=` vacío), Playwright a 1366 x 860 y celular 390 x 844.
 - Lote de diciembre 2026: fotos nuevas del dueño (117, con nombres de IA que no siempre dicen el producto real). `Collage de tecnología y diseño Kirei.png` es de marca, no de producto.

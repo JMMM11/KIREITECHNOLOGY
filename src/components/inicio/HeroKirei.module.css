@@ -1,40 +1,101 @@
-/* Hero limpio: mucho aire, tipografía grande y apretada, colores del manual (azul marino y naranja sobre papel). */
+/* Portada oscura tipo vitrina: foto 2.5D de fondo (producto a la derecha), info y precio a la izquierda.
+   El fondo coincide con el de las fotos (#0A0815) para que no se note el borde. Corte a 900 px: igual que MOVIL en HeroKirei.jsx. */
 .hero {
-  display: grid; justify-items: center; gap: clamp(24px, 4vw, 48px);
-  padding: clamp(56px, 10vw, 120px) 0 clamp(16px, 3vw, 40px);
-  background: var(--bg); overflow: hidden; text-align: center;
+  --hero-fondo: #0A0815;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; align-items: center;
+  min-height: clamp(600px, 88svh, 780px);
+  background: var(--hero-fondo); color: #FFFFFF;
 }
-.texto { display: grid; justify-items: center; gap: 0; }
 
-.marca {
-  font-size: var(--t-chico); font-weight: 600; letter-spacing: 0.02em; color: var(--marca);
-  margin-bottom: clamp(16px, 2vw, 24px);
+/* Escena: cubre toda la sección. Fotos fijas debajo (carga y sin WebGL), el lienzo 2.5D encima cuando está listo. */
+.escena { position: absolute; inset: 0; z-index: -1; }
+.foto, .lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.foto { object-fit: cover; object-position: 50% 50%; opacity: 0; transition: opacity 0.8s var(--ease-salida); }
+.foto[data-activa] { opacity: 1; }
+.lienzo { opacity: 0; transition: opacity 0.6s var(--ease-salida); }
+.escena[data-listo] .lienzo { opacity: 1; }
+/* Oscurece la izquierda para que el texto se lea sobre cualquier foto. */
+.velo {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgb(10 8 21 / 0.92) 0%, rgb(10 8 21 / 0.6) 32%, transparent 58%),
+    linear-gradient(0deg, rgb(10 8 21 / 0.7) 0%, transparent 28%);
 }
+
+/* Nombre gigante y tenue al fondo, como una marca de agua. */
+.marcaAgua {
+  position: absolute; z-index: -1; left: 50%; bottom: -0.2em; translate: -50% 0;
+  font-family: var(--fuente-display); font-weight: 700; font-size: clamp(6rem, 19vw, 17rem);
+  line-height: 1; letter-spacing: -0.05em; white-space: nowrap; pointer-events: none;
+  color: rgb(255 255 255 / 0.045);
+}
+
+.contenido { display: grid; gap: clamp(16px, 3vw, 32px); padding-block: clamp(48px, 7vw, 88px); }
+.marca { font-size: var(--t-chico); font-weight: 600; letter-spacing: 0.02em; color: var(--accion); }
+.marca span { color: var(--niebla); font-weight: 500; }
+
+.diapo { display: grid; gap: 16px; max-width: 34rem; }
+.etiqueta { font-size: var(--t-chico); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--niebla); }
 .titulo {
-  font-family: var(--fuente-display); font-weight: 600;
-  font-size: clamp(2.6rem, 8.2vw, 6.25rem); line-height: 1.02; letter-spacing: -0.045em;
-  color: var(--marca); max-width: 14ch;
+  font-family: var(--fuente-display); font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
+  line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance;
 }
-.linea { display: block; }
-.suave { color: var(--texto-suave); }
-.sub {
-  margin-top: clamp(16px, 2.4vw, 24px);
-  font-size: clamp(1.125rem, 2.2vw, 1.5rem); line-height: 1.35; letter-spacing: -0.01em; color: var(--texto-suave);
-  max-width: 40ch; text-wrap: balance;
-}
-.enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; margin-top: clamp(24px, 3vw, 32px); }
-.enlace {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
-  font-size: clamp(1.0625rem, 1.8vw, 1.25rem); font-weight: 600; color: var(--marca); text-decoration: none;
-  transition: transform 160ms ease-out;
-}
-.enlace span { color: var(--accion); font-size: 1.3em; line-height: 1; transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
-.enlace:active { transform: scale(0.97); }
-.enlace:focus-visible { outline: 3px solid var(--foco); outline-offset: 4px; border-radius: 6px; }
-@media (hover: hover) and (pointer: fine) {
-  .enlace:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
-  .enlace:hover span { transform: translateX(3px); }
-}
+.titulo span { display: block; font-weight: 300; color: rgb(255 255 255 / 0.82); }
+.titulo strong { display: block; font-weight: 700; }
+.frase { font-size: var(--t-sub); line-height: 1.5; color: var(--niebla); max-width: 32rem; text-wrap: pretty; }
 
-/* Los móviles (TelefonosHero) ocupan el ancho que les dé la escena. */
-.escena { width: 100%; max-width: 680px; padding-inline: var(--gutter); }
+/* Cifras en una tarjeta de vidrio, como en una ficha técnica. */
+.datos {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 0;
+  border: 1px solid rgb(255 255 255 / 0.12); border-radius: 16px;
+  background: rgb(255 255 255 / 0.05); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.datos > div { padding: 16px; border-left: 1px solid rgb(255 255 255 / 0.08); }
+.datos > div:first-child { border-left: 0; }
+.datos dt { font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.datos dd { margin: 2px 0 0; font-size: var(--t-chico); color: var(--niebla); }
+
+.compra { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.precio { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem); font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 32px;
+  border-radius: 999px; background: var(--accion); color: var(--accion-texto);
+  font-weight: 600; text-decoration: none;
+  transition: background-color var(--dur-corta, 160ms) ease-out, transform 160ms ease-out;
+}
+.boton:active { transform: scale(0.97); }
+.boton:focus-visible, .flecha:focus-visible, .punto:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .boton:hover { background: var(--accion-hover); } }
+
+/* Controles: flechas y una barra por diapositiva que se llena mientras corre la espera. */
+.controles { display: flex; align-items: center; gap: 8px; }
+.flecha {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.25); background: rgb(255 255 255 / 0.04); color: #FFFFFF;
+  font-size: 1.5rem; line-height: 1; cursor: pointer;
+  transition: background-color 160ms ease-out, transform 160ms ease-out;
+}
+.flecha:active { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) { .flecha:hover { background: rgb(255 255 255 / 0.12); } }
+.puntos { display: flex; gap: 8px; }
+.punto { display: grid; align-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.punto span { display: block; height: 3px; border-radius: 3px; background: rgb(255 255 255 / 0.25); overflow: hidden; position: relative; }
+.punto span::after { content: ''; position: absolute; inset: 0; background: #FFFFFF; transform-origin: left; transform: scaleX(0); }
+.punto[aria-current] span::after { transform: scaleX(1); }
+.punto span[data-corre]::after { animation: llenar 7s linear forwards; }
+@keyframes llenar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Teléfono y tableta: la foto arriba, encuadrada a la derecha donde está el producto; la info debajo. */
+@media (max-width: 899px) {
+  .hero { min-height: 0; align-items: start; }
+  .escena { position: relative; inset: auto; z-index: 0; aspect-ratio: 6 / 5; max-height: 62svh; width: 100%; }
+  .foto { object-position: 90% 50%; }
+  .velo { background: linear-gradient(0deg, var(--hero-fondo) 0%, transparent 35%); }
+  .hero { grid-template-rows: auto auto; }
+  .contenido { margin-top: -16px; padding-block: 0 40px; position: relative; }
+  .marcaAgua { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .foto, .lienzo { transition: none; }
+}

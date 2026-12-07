@@ -14,7 +14,13 @@ const precio = (page) => page.getByRole('main').locator('p').filter({ hasText: /
 
 test('la portada carga con sus secciones y el carrusel de marcas', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Tecnología. Sin complicarte.');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Kirei Technology');
+  // Carrusel del hero: la flecha cambia de producto y el botón lleva a su ficha.
+  const hero = page.getByRole('region', { name: 'Productos destacados' });
+  await expect(hero.getByText('Audífonos · Edición Pokémon')).toBeVisible();
+  await hero.getByRole('button', { name: 'Producto siguiente' }).click();
+  await expect(hero.getByText('Bocina Bluetooth · Edición Pokémon')).toBeVisible();
+  await expect(hero.getByRole('link', { name: 'Ver producto' })).toHaveAttribute('href', '/producto/bocina-gengar');
   await expect(page.getByRole('heading', { name: 'Marcas con las que trabajamos.' })).toBeVisible();
   const cinta = page.getByRole('list', { name: 'Marcas' });
   // La cinta nunca está quieta (es infinita): se llega a ella por su título.
