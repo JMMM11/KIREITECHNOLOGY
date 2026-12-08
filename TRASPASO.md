@@ -40,6 +40,14 @@ Cambiar la portada de los "teléfonos 3D" (al dueño le parecía complicada) por
   - Se borró el preset viejo `kirei-productos`, que no tenía "Disallow public ID".
   - El panel acepta solo JPG, PNG o WebP de hasta 10 MB.
   - Las fotos se muestran hasta 2400 px con `q_auto:best`.
+- **Portada de Aroma nueva:** el dueño dijo que el frasco 3D en vivo "aparece ahí todo raro". Pidió algo como la referencia "Signature Scent": fondo naranja, "PERFUMES" detrás, frascos sobre un tronco, y el musgo del proyecto PLanta que sale al pasar el mouse.
+  - Se quitó three de Aroma: se borraron `escenaFrasco.js` y `public/aroma/frasco.webp`. `frasco.glb` pasó a `scripts/modelo3d/` (ya no se sirve).
+  - El tronco es el de PLanta (`log-bare.webp` y `log-moss.webp`, que el zip cargaba desde assets.uberdesigner.ai). Se bajaron a `Productos/hero aroma/`. Un tronco hecho en Blender no le gustó al dueño ("q feo"); se descartó.
+  - Frascos: el de Kirei (ámbar) y uno redondo rosado, los dos con etiqueta Kirei (el dueño: "no tiene sentido q uno si tenga y otro no").
+  - Sin pasar el mouse no hay musgo; tampoco pasada automática al cargar (lo pidió el dueño).
+  - Se quitaron de la portada "Una primera impresión inesperada.", "Perfumería Kirei" y el enlace "Pedidos: ..." (el dueño: "eso está de más").
+  - El dueño dejó en la raíz otro tronco plano (con y sin luz naranja); se movió a `Productos/hero aroma/tronco-plano*.webp`, sin usar.
+  - `PLanta.zip` se borró.
 - **Pendientes del dueño:** se reordenaron en `KIREI.md`. Merchant Center, el asesor legal, los trámites y la ubicación quedaron como decididos o fuera de la lista.
 
 **Cuarta vuelta (actual).** El dueño dijo del 2.5D con mapa de profundidad: "tan raros todo mal", "tiene q ser mejor". Pidió: "quítale el fondo a las imágenes, métele mejores cosas", con la referencia HEADPHONE.

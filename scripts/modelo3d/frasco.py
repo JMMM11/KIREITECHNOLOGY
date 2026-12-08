@@ -1,5 +1,4 @@
-# Frasco "AROMA" de Kirei para la portada de Aroma: exporta el modelo (public/modelos/frasco.glb) que three dibuja en vivo,
-# y una imagen fija de alta calidad (public/aroma/frasco.webp) que se ve mientras carga o si el navegador no tiene WebGL.
+# Frasco "AROMA" de Kirei: exporta el modelo (scripts/modelo3d/frasco.glb) que usa portada-aroma.py para la portada de Aroma.
 # Es un frasco decorativo de Kirei, no un producto en venta. Paleta: marino, cobre, naranja.
 # Uso: blender -b -P scripts/modelo3d/frasco.py -- <carpeta_del_proyecto>
 import bpy, sys, math
@@ -13,7 +12,6 @@ def hexa(h):  # sRGB -> lineal
     c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
     return tuple(((v + 0.055) / 1.055) ** 2.4 if v > 0.04045 else v / 12.92 for v in c)
 
-# Los nombres de material los usa three para poner sus materiales físicos (src/components/aroma/escenaFrasco.js).
 def mat(nombre, color, metal=0.0, rugoso=0.5, trans=0.0, ior=1.45):
     m = bpy.data.materials.new(nombre); m.use_nodes = True
     p = m.node_tree.nodes['Principled BSDF']
@@ -73,40 +71,10 @@ cuello = bpy.context.object; cuello.name = 'Cuello'; cuello.data.materials.appen
 for o in partes:
     for p in o.data.polygons: p.use_smooth = True
 
-# Modelo para la web: piezas aplicadas, sin cámara ni luces.
+# Modelo: piezas aplicadas, sin cámara ni luces.
 bpy.ops.object.select_all(action='DESELECT')
 for o in partes: o.select_set(True)
-bpy.ops.export_scene.gltf(filepath=f'{RAIZ}/public/modelos/frasco.glb', export_format='GLB', use_selection=True, export_apply=True,
+bpy.ops.export_scene.gltf(filepath=f'{RAIZ}/scripts/modelo3d/frasco.glb', export_format='GLB', use_selection=True, export_apply=True,
                           export_yup=True, export_texcoords=True, export_materials='EXPORT', export_cameras=False, export_lights=False)
 
-# Imagen fija: el mismo encuadre que la escena web, con luz de estudio.
-def luz(nombre, pos, energia, tam, color):
-    l = bpy.data.lights.new(nombre, 'AREA'); l.energy = energia; l.size = tam; l.color = hexa(color)
-    o = bpy.data.objects.new(nombre, l); sc.collection.objects.link(o); o.location = pos
-    o.rotation_euler = (Vector((0, 0, 0.6)) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler()
-luz('Clave', (2.2, -2.6, 2.6), 380, 2.0, '#FFF1E0')
-luz('Relleno', (-2.6, -1.6, 1.2), 120, 3.0, '#E4E9EF')
-luz('Contra', (-0.8, 2.6, 2.2), 420, 1.6, '#FDEBD3')
-luz('Naranja', (1.6, 1.4, 0.2), 160, 1.2, '#F7931E')
-sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True
-sc.world.node_tree.nodes['Background'].inputs['Color'].default_value = (*hexa('#071524'), 1)
-sc.world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.8
-giro = bpy.data.objects.new('Giro', None); sc.collection.objects.link(giro)
-for o in partes: o.parent = giro
-giro.rotation_euler = (0, 0, math.radians(-18))   # se gira el conjunto, no cada pieza
-cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
-cam.data.lens = 85; cam.location = (0, -5.2, 1.0)
-cam.rotation_euler = (Vector((0, 0, 0.6)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
-sc.render.engine = 'CYCLES'; sc.cycles.samples = 160; sc.cycles.use_denoising = True
-sc.cycles.max_bounces = 12; sc.cycles.transmission_bounces = 12
-sc.render.film_transparent = True; sc.render.resolution_x = 1000; sc.render.resolution_y = 1250
-sc.view_settings.view_transform = 'AgX'
-sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
-try:
-    prefs = bpy.context.preferences.addons['cycles'].preferences; prefs.compute_device_type = 'OPTIX'; prefs.get_devices()
-    for d in prefs.devices: d.use = True
-    sc.cycles.device = 'GPU'
-except Exception as e: print('sin GPU', e)
-sc.render.filepath = f'{RAIZ}/public/aroma/frasco.png'
-bpy.ops.render.render(write_still=True)
 print('LISTO')

@@ -1,52 +1,100 @@
-/* Portada de Aroma: estudio a oscuras (marino noche). "AROMA." grande a la izquierda, el frasco flotando a la derecha.
-   Todo entra solo, escalonado. Paleta Kirei y Poppins: 300 para lo grande, 600 para botones. */
+/* Portada de Aroma: estudio ámbar. "PERFUMES" enorme arriba, detrás de los frascos; el tronco cruza abajo.
+   Abajo el texto y los botones, y el lema a la derecha. Poppins: 300 para lo grande, 600 para botones. */
 .portada {
-  position: relative; overflow: hidden; min-height: clamp(600px, calc(100svh - var(--alto-header)), 1000px);   /* cabe bajo el encabezado */
-  display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 56px 6% 64px;   /* título arriba y texto abajo, sin encimarse en pantallas bajas */
-  background: var(--marino-noche); color: #FFFFFF; --foco: #FFFFFF;
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: clamp(640px, calc(100svh - var(--alto-header)), 1000px);   /* cabe bajo el encabezado */
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 24px 32px;
+  padding: 40px 5% 48px;
+  background:
+    linear-gradient(to bottom, transparent 62%, rgba(26, 10, 4, 0.72)),
+    radial-gradient(70% 75% at 50% 38%, #E27A30 0%, #BF5A1C 38%, #7A300E 74%, #3A1607 100%);
+  color: #FFFFFF; --foco: #FFFFFF;
 }
 
 /* .portada delante: la página de Aroma pinta sus h1 y h2 en marino; aquí van claros. */
 .portada .titulo {
-  position: relative; z-index: 1; margin: 0; display: flex;
-  font-family: var(--fuente); font-weight: 300; font-size: clamp(4rem, 12.5vw, 12rem); line-height: 0.9; letter-spacing: 0.04em; color: #FFFFFF;
+  grid-column: 1 / -1; justify-self: center; position: relative; z-index: 1; margin: 0; display: flex;
+  font-family: var(--fuente); font-weight: 300; font-size: clamp(4rem, 14.5vw, 15rem); line-height: 0.9; letter-spacing: -0.01em; color: #FFFFFF;
 }
 .titulo span { display: inline-block; animation: letra 1.1s var(--ease-salida) both; }
-.titulo span:last-child { color: var(--accion); }
-@keyframes letra { from { opacity: 0; transform: translateY(0.35em); filter: blur(14px); } }
+@keyframes letra { from { opacity: 0; transform: translateX(-30%); filter: blur(18px); } }
 
-.frasco { position: absolute; right: 4%; top: 4%; bottom: 4%; width: 44%; z-index: 2; }
-.foto, .lienzo { position: absolute; inset: 0; width: 100%; height: 100%; }
-.foto { object-fit: contain; animation: sube 1.6s 0.2s var(--ease-salida) both; transition: opacity 0.6s; }
-.lienzo { opacity: 0; transition: opacity 0.6s; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }   /* sin bordes visibles */
-.lienzo :global(canvas) { display: block; width: 100%; height: 100%; }
-.frasco[data-listo] .lienzo { opacity: 1; }
-.frasco[data-listo] .foto { opacity: 0; }
-@keyframes sube { from { opacity: 0; transform: translateY(14%) scale(0.92); filter: blur(10px); } }
+/* Escena: el tronco (2200x789) cruza abajo y se sale por los lados; los frascos se apoyan en su borde de arriba
+   y sobresalen hacia el título. Posiciones en % del tronco (ver aroma-capas.py). */
+.escena {
+  position: absolute; z-index: 2; left: 50%; bottom: -1%; width: 98%; aspect-ratio: 2200 / 789; translate: -50% 0;
+  animation: escena 1.6s 0.3s var(--ease-salida) both;
+}
+@keyframes escena { from { opacity: 0; transform: translateY(8%) scale(1.04); filter: blur(12px); } }
+.capa { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 3%, #000 14%, #000 86%, transparent 97%);
+  mask-image: linear-gradient(to right, transparent 3%, #000 14%, #000 86%, transparent 97%); }   /* los cortes del tronco se esfuman; los frascos no */
 
-.nota { margin: 0 0 16px; font-size: clamp(1.15rem, 1.9vw, 1.6rem); font-weight: 300; line-height: 1.3; color: #FDEBD3; }
+.halo {
+  position: absolute; left: 30%; bottom: 40%; width: 56%; height: 110%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 196, 120, 0.5), rgba(247, 147, 30, 0.18) 55%, transparent);
+  filter: blur(24px); animation: late 6s 2s ease-in-out infinite alternate;
+}
+@keyframes late { to { opacity: 0.65; transform: scale(0.94); } }
 
-.copia { position: relative; z-index: 3; display: grid; gap: 16px; max-width: 40ch; animation: entra2 1s 1.9s var(--ease-salida) both; }
-@keyframes entra2 { from { opacity: 0; transform: translateY(30px); filter: blur(8px); } }
-.sobre { font-size: var(--t-chico); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accion); }
-.portada .lema { margin: 0; font-family: var(--fuente); font-weight: 300; font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.01em; color: #FFFFFF; }
-.lema span { color: var(--accion); }
-.texto { font-size: clamp(0.95rem, 1.4vw, 1.0625rem); font-weight: 300; line-height: 1.5; color: #B7C4D3; }
+/* Frascos: --x centro y --y base, en % del tronco; el ancho en % del ancho del tronco. */
+.frasco { position: absolute; z-index: 2; left: calc(var(--x) - var(--w) / 2); bottom: calc(100% - var(--y)); width: var(--w); height: auto; pointer-events: none;
+  filter: drop-shadow(0 0 24px rgba(255, 170, 80, 0.35)); animation: frasco 1.4s var(--ease-salida) both; }
+.rosa { --x: 30%; --y: 40%; --w: 11.8%; animation-delay: 0.9s; }
+.kirei { --x: 72%; --y: 30%; --w: 14%; animation-delay: 0.7s; }
+@keyframes frasco { from { opacity: 0; transform: translateY(-12%); filter: blur(10px); } }
+/* Sombra de contacto y brillo al pie de cada frasco */
+.sombra { position: absolute; z-index: 1; height: 4%; border-radius: 50%; pointer-events: none; translate: 0 -50%;
+  background: radial-gradient(closest-side, rgba(10, 4, 1, 0.9), rgba(10, 4, 1, 0.4) 60%, transparent); filter: blur(3px); }
+.sombra::after { content: ''; position: absolute; inset: -60% 10%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 190, 110, 0.45), transparent); mix-blend-mode: screen; filter: blur(8px); }
+.sombraRosa { left: 22.5%; width: 15%; top: 40%; }
+.sombraKirei { left: 63%; width: 18%; top: 30%; }
+
+/* Polvo ámbar que sube desde el tronco */
+.polvo { position: absolute; left: 20%; right: 20%; top: -60%; bottom: 60%; pointer-events: none; }
+.polvo span {
+  position: absolute; bottom: 0; width: 4px; height: 4px; border-radius: 50%;
+  background: #FFD29A; box-shadow: 0 0 8px 2px rgba(247, 147, 30, 0.6); opacity: 0;
+  animation: polvo 7s linear infinite;
+}
+.polvo span:nth-child(3n) { width: 2px; height: 2px; }
+@keyframes polvo {
+  15% { opacity: 0.9; }
+  80% { opacity: 0.4; }
+  to { opacity: 0; transform: translate(16px, -280px); }
+}
+
+
+.tarjeta {
+  grid-column: 1; grid-row: 3; align-self: end; position: relative; z-index: 3; display: grid; gap: 8px; max-width: 24rem;
+  text-shadow: 0 1px 16px rgba(20, 8, 2, 0.55);
+  animation: entra 1s 1.9s var(--ease-salida) both;
+}
+@keyframes entra { from { opacity: 0; transform: translateY(24px); filter: blur(8px); } }
+.texto { margin: 0; font-size: clamp(0.95rem, 1.3vw, 1.0625rem); font-weight: 300; line-height: 1.5; color: #F1DFCB; }
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 8px; }
 .boton { min-height: 48px; }
-.telefono { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-chico); font-weight: 600; color: #FFFFFF; text-underline-offset: 4px; }
-.telefono:focus-visible, .boton:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+.boton:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
 
-/* Celular: título arriba, frasco al centro y el texto abajo, en orden normal */
+.portada .lema {
+  grid-column: 2; grid-row: 3; justify-self: end; align-self: end; position: relative; z-index: 3; margin: 0;
+  font-family: var(--fuente); font-weight: 300; font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.08; letter-spacing: -0.01em; color: #FFFFFF;
+  text-shadow: 0 2px 24px rgba(20, 8, 2, 0.6); animation: entra 1s 2.1s var(--ease-salida) both;
+}
+.lema span { display: block; color: #FFC27A; }
+
+/* Celular: título, escena más ancha que la pantalla (el tronco se recorta a los lados), lema y tarjeta. */
 @media (max-width: 699px) {
-  .portada { min-height: 100svh; display: grid; justify-content: normal; grid-template-rows: auto auto auto; align-content: start; gap: 8px;
-    padding: 24px 6% calc(var(--alto-nav-movil) + 24px); }
-  .portada .titulo { position: static; font-size: clamp(3.5rem, 19vw, 6rem); }
-  .frasco { position: relative; inset: auto; width: 100%; height: 36svh; }
-  .nota { display: none; }
-  .copia { position: static; max-width: none; }
+  .portada { min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 16px;
+    padding: 32px 6% calc(var(--alto-nav-movil) + 24px);
+    background: radial-gradient(110% 50% at 50% 30%, #E27A30 0%, #BF5A1C 40%, #7A300E 78%, #3A1607 100%); }
+  .portada .titulo { font-size: clamp(3rem, 16vw, 5rem); }
+  .escena { position: relative; left: auto; bottom: auto; width: 150%; margin: 40% 0 0 -25%; translate: none; }
+  .portada .lema, .tarjeta { grid-column: 1; grid-row: auto; justify-self: start; }
+  .tarjeta { max-width: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .titulo span, .foto, .copia { animation: none; }
+  .titulo span, .escena, .halo, .frasco, .tarjeta, .lema { animation: none; }
+  .polvo { display: none; }
 }

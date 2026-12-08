@@ -26,7 +26,7 @@ export default function Aroma() {
 
   return (
     <div className={`tema-aroma ${s.pagina}`}>
-      <PortadaAroma destino="fragancias" telefono={SITIO.telefono} enlaceTelefono={hablar} />
+      <PortadaAroma destino="fragancias" />
 
       <section className={`contenedor ${s.bloque}`} aria-labelledby="familias-titulo">
         <Aparece alVer como="h2" id="familias-titulo" className={s.titulo}>Familias olfativas</Aparece>
