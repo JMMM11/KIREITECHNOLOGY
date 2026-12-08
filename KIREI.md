@@ -81,12 +81,14 @@ Leer `README.md`, `docs/OPERACION.md`, `SECURITY.md`, `firestore.rules` y `.gith
 
 ## Pendientes del dueño
 
+Paso a paso de todo lo manual (dónde entrar y qué tocar): `PENDIENTES.md`. Mantenerlo al día y darle al dueño en el chat cualquier tarea nueva.
+
 Urgente:
 - Cambiar la contraseña del admin (quedó escrita en un chat). Firebase > Authentication.
 - Rotar la llave JSON de la cuenta de servicio (pasos en `docs/OPERACION.md > Publicar`).
 
 Para publicar bien:
-- GitHub > Settings > Variables: revisar las `VITE_FIREBASE_*` y agregar `VITE_CLOUDINARY_CLOUD_NAME` y `VITE_CLOUDINARY_UPLOAD_PRESET` = `kirei_productos` (preset "Unsigned" ya creado en Cloudinary el 8 dic 2026, con "Disallow public ID"; ya está en `.env.local`).
+- GitHub > Settings > Variables: falta `VITE_FIREBASE_AUTH_DOMAIN` = `kirie-technology.firebaseapp.com` (sin ella no funciona el inicio de sesión en la web publicada). Las de Cloudinary ya están (8 dic 2026, preset `kirei_productos`).
 - Apagar GitHub Pages (Settings > Pages > Unpublish): el workflow se quitó, pero la copia vieja sigue en línea.
 - Ya publicado: en `/admin > Categorías` pulsar "Copiar las categorías actuales" y en `/admin > Configuración` revisar y guardar una vez.
 
