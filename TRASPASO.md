@@ -48,6 +48,7 @@ Cambiar la portada de los "teléfonos 3D" (al dueño le parecía complicada) por
   - Se quitaron de la portada "Una primera impresión inesperada.", "Perfumería Kirei" y el enlace "Pedidos: ..." (el dueño: "eso está de más").
   - El dueño dejó en la raíz otro tronco plano (con y sin luz naranja); se movió a `Productos/hero aroma/tronco-plano*.webp`, sin usar.
   - `PLanta.zip` se borró.
+  - En pantallas anchas la escena se limita por el alto de la pantalla (si no, los frascos se cortaban arriba). En iPhone los frascos salían borrosos: Safari no mezcla el `blur` de la entrada con el `drop-shadow`; las entradas ya no usan blur.
 - **Pendientes del dueño:** se reordenaron en `KIREI.md`. Merchant Center, el asesor legal, los trámites y la ubicación quedaron como decididos o fuera de la lista.
 
 **Cuarta vuelta (actual).** El dueño dijo del 2.5D con mapa de profundidad: "tan raros todo mal", "tiene q ser mejor". Pidió: "quítale el fondo a las imágenes, métele mejores cosas", con la referencia HEADPHONE.

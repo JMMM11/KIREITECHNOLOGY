@@ -22,10 +22,10 @@
 /* Escena: el tronco (2200x789) cruza abajo y se sale por los lados; los frascos se apoyan en su borde de arriba
    y sobresalen hacia el título. Posiciones en % del tronco (ver aroma-capas.py). */
 .escena {
-  position: absolute; z-index: 2; left: 50%; bottom: -1%; width: 98%; aspect-ratio: 2200 / 789; translate: -50% 0;
+  position: absolute; z-index: 2; left: 50%; bottom: -1%; width: min(98%, calc(min(100svh - var(--alto-header), 1000px) * 1.7)); aspect-ratio: 2200 / 789; translate: -50% 0;
   animation: escena 1.6s 0.3s var(--ease-salida) both;
 }
-@keyframes escena { from { opacity: 0; transform: translateY(8%) scale(1.04); filter: blur(12px); } }
+@keyframes escena { from { opacity: 0; transform: translateY(8%) scale(1.04); } }
 .capa { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none;
   -webkit-mask-image: linear-gradient(to right, transparent 3%, #000 14%, #000 86%, transparent 97%);
   mask-image: linear-gradient(to right, transparent 3%, #000 14%, #000 86%, transparent 97%); }   /* los cortes del tronco se esfuman; los frascos no */
@@ -40,15 +40,15 @@
 /* Frascos: --x centro y --y base, en % del tronco; el ancho en % del ancho del tronco. */
 .frasco { position: absolute; z-index: 2; left: calc(var(--x) - var(--w) / 2); bottom: calc(100% - var(--y)); width: var(--w); height: auto; pointer-events: none;
   filter: drop-shadow(0 0 24px rgba(255, 170, 80, 0.35)); animation: frasco 1.4s var(--ease-salida) both; }
-.rosa { --x: 30%; --y: 40%; --w: 11.8%; animation-delay: 0.9s; }
-.kirei { --x: 72%; --y: 30%; --w: 14%; animation-delay: 0.7s; }
-@keyframes frasco { from { opacity: 0; transform: translateY(-12%); filter: blur(10px); } }
+.rosa { --x: 30%; --y: 44%; --w: 11.8%; animation-delay: 0.9s; }
+.kirei { --x: 72%; --y: 34%; --w: 14%; animation-delay: 0.7s; }
+@keyframes frasco { from { opacity: 0; transform: translateY(-12%); } }   /* sin blur: Safari no lo mezcla con el drop-shadow y el frasco queda borroso */
 /* Sombra de contacto y brillo al pie de cada frasco */
 .sombra { position: absolute; z-index: 1; height: 4%; border-radius: 50%; pointer-events: none; translate: 0 -50%;
   background: radial-gradient(closest-side, rgba(10, 4, 1, 0.9), rgba(10, 4, 1, 0.4) 60%, transparent); filter: blur(3px); }
 .sombra::after { content: ''; position: absolute; inset: -60% 10%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 190, 110, 0.45), transparent); mix-blend-mode: screen; filter: blur(8px); }
-.sombraRosa { left: 22.5%; width: 15%; top: 40%; }
-.sombraKirei { left: 63%; width: 18%; top: 30%; }
+.sombraRosa { left: 22.5%; width: 15%; top: 44%; }
+.sombraKirei { left: 63%; width: 18%; top: 34%; }
 
 /* Polvo ámbar que sube desde el tronco */
 .polvo { position: absolute; left: 20%; right: 20%; top: -60%; bottom: 60%; pointer-events: none; }
