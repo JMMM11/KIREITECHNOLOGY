@@ -1,5 +1,15 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+
+/* Barra de desplazamiento con la paleta Kirei: fondo neutro, barra marino y naranja al pasar el mouse.
+   Chrome, Edge y Safari usan ::-webkit-scrollbar (permite hover y bordes redondos); Firefox, scrollbar-color. */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--superficie-2); }
+::-webkit-scrollbar-thumb { background: var(--marca); border: 3px solid var(--superficie-2); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accion); }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: var(--marca) var(--superficie-2); }
+}
 body {
   margin: 0;
   min-height: 100svh;
