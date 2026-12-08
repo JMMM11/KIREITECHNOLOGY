@@ -2,7 +2,7 @@
 
 Si encuentras un problema de seguridad en la tienda de Kirei Technology, por favor no lo publiques en un issue abierto.
 
-Escríbenos por WhatsApp al +507 6156 0839 con:
+Escríbenos por WhatsApp al +507 6156-0839 con:
 
 - Qué encontraste y en qué página o parte del sistema.
 - Los pasos para reproducirlo.

@@ -7,11 +7,8 @@ export const SITIO = {
   // (la usan index.html, el sitemap y robots.txt) y sigue docs/OPERACION.md > Dominio propio.
   url: 'https://kirie-technology-93481.web.app',
   lema: 'POWER UP YOUR BEST SELF',
-  telefono: '+507 6156 0839',
+  telefono: '+507 6156-0839',
   whatsapp: '50761560839',
-  // Perfumes (Aroma): los atiende otra persona, con su propio WhatsApp.
-  telefonoAroma: '+507 6868 2290',
-  whatsappAroma: '50768682290',
   correo: '', // [pendiente]: lo pone el dueño en Configuración
   instagram: ['kireitechnology'], // cuentas de Instagram, sin @
   direccion: 'Panamá Oeste', // zona o dirección comercial (Configuración)

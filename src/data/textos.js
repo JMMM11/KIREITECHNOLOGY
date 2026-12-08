@@ -3,30 +3,30 @@ import { formatoPrecio } from '../lib/formatoPrecio.js';
 import { SITIO, TARIFAS } from './sitio.js';
 
 export const INICIO = {
-  // Carrusel de la portada: un producto por diapositiva, con su foto en 2.5D a la derecha y la info a la izquierda.
+  // Carrusel de la portada: un producto por diapositiva, recortado en piezas que flotan sobre un podio,
+  // con una palabra gigante detrás. Precio, colores, nombre y enlace salen de productos.js por productoId.
   // Para agregar uno:
-  // 1. foto (1376 x 768, producto a la derecha y fondo oscuro a la izquierda) y su mapa de profundidad en gris
-  //    (blanco = cerca) en public/hero/, en .webp. El nombre, el precio y el enlace salen de productos.js por productoId.
-  // 2. datos: 3 o 4 cifras cortas que sean ciertas (salen de la descripción del producto). No inventar.
+  // 1. Foto sin fondo en 'Productos/hero 4k/Hero <piezas> sin fondo.webp' y su mapa de profundidad gris
+  //    'Hero <piezas> profundidad.png'; agregar el nombre en scripts/hero-piezas.py y correr
+  //    python scripts/hero-piezas.py (corta cada pieza y escribe src/data/heroPiezas.json).
+  // 2. tono: color del podio, el aura y las chispas. palabra: la palabra gigante (corta, en mayúsculas).
+  // 3. datos: 3 o 4 cifras cortas que sean ciertas (salen de la descripción del producto). No inventar.
   hero: [
     {
       productoId: 'audifonos-pokemon-gengar-vulpix',
-      foto: 'hero/audifonos.webp', prof: 'hero/audifonos-prof.webp',
+      piezas: 'audifonos', tono: '#8C52F2', palabra: 'GENGAR',
       etiqueta: 'Audífonos · Edición Pokémon',
-      titulo: ['Tu música,', 'con Gengar.'],
       frase: 'Audífonos inalámbricos con estuche de diseño Pokémon. Elige Gengar en morado o Vulpix en blanco.',
       datos: [
         { valor: 'Sin cables', etiqueta: 'inalámbricos' },
         { valor: 'Estuche', etiqueta: 'con diseño Pokémon' },
         { valor: '2 diseños', etiqueta: 'Gengar y Vulpix' },
       ],
-      marcaAgua: 'Gengar',
     },
     {
       productoId: 'bocina-gengar',
-      foto: 'hero/bocinas.webp', prof: 'hero/bocinas-prof.webp',
+      piezas: 'bocinas', tono: '#9485FA', palabra: 'POKÉMON',
       etiqueta: 'Bocina Bluetooth · Edición Pokémon',
-      titulo: ['Sonido que', 'cabe en la mano.'],
       frase: 'Mini bocina Bluetooth en dos diseños: Gengar en morado y Vulpix en blanco.',
       datos: [
         { valor: '5 W', etiqueta: 'de potencia' },
@@ -34,7 +34,6 @@ export const INICIO = {
         { valor: 'BT 5.4', etiqueta: 'hasta 10 m' },
         { valor: '197 g', etiqueta: 'de peso' },
       ],
-      marcaAgua: 'Vulpix',
     },
   ],
   // Logos oficiales en SVG (public/marcas/): pegados por el dueño o trazados de sus imágenes en alta.

@@ -1,0 +1,57 @@
+{
+  "audifonos": {
+    "proporcion": 0.6778,
+    "piezas": [
+      {
+        "src": "hero/audifonos-1.webp",
+        "ancho": 568,
+        "alto": 632,
+        "x": 50.62,
+        "y": 0.0,
+        "w": 43.83,
+        "cerca": 0.606
+      },
+      {
+        "src": "hero/audifonos-2.webp",
+        "ancho": 552,
+        "alto": 576,
+        "x": 0.0,
+        "y": 10.04,
+        "w": 42.59,
+        "cerca": 0.568
+      },
+      {
+        "src": "hero/audifonos-3.webp",
+        "ancho": 1272,
+        "alto": 1176,
+        "x": 1.85,
+        "y": 38.49,
+        "w": 98.15,
+        "cerca": 0.532
+      }
+    ]
+  },
+  "bocinas": {
+    "proporcion": 0.6565,
+    "piezas": [
+      {
+        "src": "hero/bocinas-1.webp",
+        "ancho": 936,
+        "alto": 904,
+        "x": 0.0,
+        "y": 0.0,
+        "w": 77.48,
+        "cerca": 0.763
+      },
+      {
+        "src": "hero/bocinas-2.webp",
+        "ancho": 1056,
+        "alto": 984,
+        "x": 12.58,
+        "y": 46.52,
+        "w": 87.42,
+        "cerca": 0.787
+      }
+    ]
+  }
+}

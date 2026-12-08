@@ -12,7 +12,7 @@ import { useTituloPagina } from '../hooks/useTituloPagina.js';
 import { PAGINAS } from '../data/paginas.js';
 import s from '../components/aroma/Aroma.module.css';
 
-const hablar = `https://wa.me/${SITIO.whatsappAroma}?text=${encodeURIComponent('Hola Kirei, quiero saber de los perfumes de Aroma.')}`;
+const hablar = `https://wa.me/${SITIO.whatsapp}?text=${encodeURIComponent('Hola Kirei, quiero saber de los perfumes de Aroma.')}`;
 
 // Aroma: perfumería con el tema tema-aroma (papel, durazno, marino y cobre). Muestra los perfumes publicados en la categoría "aroma".
 export default function Aroma() {
@@ -26,7 +26,7 @@ export default function Aroma() {
 
   return (
     <div className={`tema-aroma ${s.pagina}`}>
-      <PortadaAroma destino="fragancias" telefono={SITIO.telefonoAroma} enlaceTelefono={hablar} />
+      <PortadaAroma destino="fragancias" telefono={SITIO.telefono} enlaceTelefono={hablar} />
 
       <section className={`contenedor ${s.bloque}`} aria-labelledby="familias-titulo">
         <Aparece alVer como="h2" id="familias-titulo" className={s.titulo}>Familias olfativas</Aparece>
@@ -86,7 +86,7 @@ export default function Aroma() {
         <Aparece alVer como="p" className={s.cierreFrase}>Cada fragancia cuenta una historia. <span>Encuentra la tuya.</span></Aparece>
         <Aparece alVer i={1} className={s.cierreAcciones}>
           <a href="#fragancias" className="btn btn-accion">Ver la colección</a>
-          <a href={hablar} target="_blank" rel="noopener noreferrer" className={`btn btn-fantasma ${s.fantasmaClaro}`}>Escribir al {SITIO.telefonoAroma}</a>
+          <a href={hablar} target="_blank" rel="noopener noreferrer" className={`btn btn-fantasma ${s.fantasmaClaro}`}>Escribir al {SITIO.telefono}</a>
         </Aparece>
       </section>
     </div>

@@ -79,7 +79,7 @@ export default function ConfiguracionAdmin() {
       <fieldset className={s.grupo}>
         <legend className={s.subtitulo}>Contacto</legend>
         <div className={s.rejilla}>
-          {campo('telefono', 'Teléfono (como se muestra)', 'Ej.: +507 6156 0839')}
+          {campo('telefono', 'Teléfono (como se muestra)', 'Ej.: +507 6156-0839')}
           {campo('whatsapp', 'WhatsApp (solo dígitos, con 507)', 'Aquí llegan los pedidos y las citas.', { inputMode: 'numeric' })}
           {campo('yappy', 'Usuario de Yappy', 'Ej.: @kireitechnology')}
           {campo('correo', 'Correo de la tienda', 'Se muestra en el pie de página y en las páginas legales.', { type: 'email' })}

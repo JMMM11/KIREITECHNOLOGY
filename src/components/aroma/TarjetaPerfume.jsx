@@ -8,11 +8,11 @@ import s from './Aroma.module.css';
 const iniciales = (nombre) => nombre.split(/\s+/).filter((x) => x.length > 2 || /\d/.test(x)).slice(0, 2).map((x) => x[0]).join('').toUpperCase();
 
 // Ficha de un perfume: foto sobre arena, etiqueta de familia, nombre, descripción y botón naranja.
-// Los perfumes se muestran sin precio: el pedido se hace por el WhatsApp de perfumes (SITIO.whatsappAroma).
+// Los perfumes se muestran sin precio: el pedido se hace por el WhatsApp de la tienda (SITIO.whatsapp).
 export default function TarjetaPerfume({ perfume: p, i = 0 }) {
   const familia = FAMILIAS.find((f) => f.id === p.familia);
   const pagina = `/producto/${p.slug ?? p.id}`;
-  const pedir = `https://wa.me/${SITIO.whatsappAroma}?text=${encodeURIComponent(`Hola Kirei, quiero pedir el perfume ${p.nombre}${p.marca ? ` de ${p.marca}` : ''}.`)}`;
+  const pedir = `https://wa.me/${SITIO.whatsapp}?text=${encodeURIComponent(`Hola Kirei, quiero pedir el perfume ${p.nombre}${p.marca ? ` de ${p.marca}` : ''}.`)}`;
   return (
     <article id={`p-${p.id}`} className={s.perfume}>
       <div className={s.perfumeMedia}>
