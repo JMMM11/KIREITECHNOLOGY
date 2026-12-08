@@ -11,7 +11,7 @@ Leer `README.md`, `docs/OPERACION.md`, `SECURITY.md`, `firestore.rules` y `.gith
 - Español simple, corto y en viñetas. Sin emojis ni guiones largos.
 - El dueño hace los commits y el push desde su terminal: al terminar, darle los comandos `git` listos para pegar en PowerShell.
 - No inventar datos comerciales, bancarios, fiscales ni legales: dejar `[pendiente]`.
-- Ubicación sin decidir (La Chorrera o Montelimar): preguntar antes de ponerla en cualquier lado.
+- Sin ubicación: es una tienda en línea (decisión del dueño, 8 dic 2026). No poner dirección, local ni ciudad (ni La Chorrera ni Montelimar); como mucho la región "Panamá Oeste", que ya usa la web.
 - No escribir en Firestore de producción sin que lo pida. Leer sí.
 - Nunca guardar secretos (llave de la cuenta de servicio, contraseñas, tokens) en el repo, commits ni mensajes.
 
@@ -86,25 +86,26 @@ Urgente:
 - Rotar la llave JSON de la cuenta de servicio (pasos en `docs/OPERACION.md > Publicar`).
 
 Para publicar bien:
-- GitHub > Settings > Variables: revisar las `VITE_FIREBASE_*` y agregar `VITE_CLOUDINARY_UPLOAD_PRESET` (nombre de un preset "Unsigned" de Cloudinary).
+- GitHub > Settings > Variables: revisar las `VITE_FIREBASE_*` y agregar `VITE_CLOUDINARY_CLOUD_NAME` y `VITE_CLOUDINARY_UPLOAD_PRESET` = `kirei_productos` (preset "Unsigned" ya creado en Cloudinary el 8 dic 2026, con "Disallow public ID"; ya está en `.env.local`).
 - Apagar GitHub Pages (Settings > Pages > Unpublish): el workflow se quitó, pero la copia vieja sigue en línea.
 - Ya publicado: en `/admin > Categorías` pulsar "Copiar las categorías actuales" y en `/admin > Configuración` revisar y guardar una vez.
 
 Antes de vender:
 - Datos legales (responsable, RUC, DV, correo) en `/admin > Configuración`. Sin ellos, las páginas legales salen como borrador.
-- Revisar textos legales con un asesor: plazo de devoluciones y años de conservación de cuentas (`src/data/textos.js`).
-- Trámites: Aviso de Operación (Panamá Emprende), RUC y facturación electrónica (DGI).
-- Poner precio a los 29 perfumes (sin precio no entran al feed de Merchant Center).
 - Precios oficiales (dic 2026, imágenes del dueño) ya puestos. Faltan: reloj XIMILI, cable USB-C Toocki y los perfumes. Productos nuevos sin fotos en Productos/: control con luces RGB ($45), broches de gato ($5 c/u) y funda para GM2 Pro ($5 c/u, verde y negro).
 - Revisar fotos contra la descripción: los Heart Buds dicen en la foto cancelación de ruido, IPX4 y 8 h (la descripción dice sin cancelación); el MEVADEN Y22 dice 7/14 días de batería (la descripción, 5 días); la bocina Gengar no tiene foto propia (solo Vulpix).
 - Licencias: gorra con la Trifuerza (Zelda), llavero Kirby, Chocolate Frog y Andén 9¾ (Harry Potter), Pokémon, One Piece y Batman son marcas ajenas. La foto de la bocina dice "Licencia oficial de Pokémon": confirmar o no usarla.
+
+Decidido por el dueño (8 dic 2026), no volver a preguntar:
+- Merchant Center queda como está: los productos de personajes se quedan (también en el hero), el GM2 Pro queda como está y los perfumes siguen sin precio.
+- El asesor legal, los trámites (Panamá Emprende, DGI) y la ubicación no se listan aquí: los lleva el dueño fuera de la web.
 
 Recurrente:
 - Cada semana: `npm run respaldo` y guardar la carpeta en un lugar privado.
 
 Puede esperar:
 - Datos bancarios (banco, titular, tipo, número) en `/admin > Configuración`. Mientras, se piden por WhatsApp.
-- Decisiones: ¿se acepta el tope de 3 productos? ¿El GM2 Pro es Lenovo? ¿Para qué modelo es la funda Batman? ¿De qué color son el control, el reloj retro y el LIGE de dama?
+- Decisiones: ¿se acepta el tope de 3 productos? ¿Para qué modelo es la funda Batman? ¿De qué color son el control, el reloj retro y el LIGE de dama?
 - Analítica opcional: token de Cloudflare Web Analytics como variable `VITE_CF_ANALYTICS_TOKEN`.
 
 ## Comandos

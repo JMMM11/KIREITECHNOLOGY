@@ -139,7 +139,7 @@ El dueño (UID fijo en `firestore.rules` y `src/data/sitio.js`) suma gente al eq
 
 - **Productos:** la tienda muestra tus fotos originales de `Productos/`. Para las PNG, `python scripts/fotos-web.py` crea en `Productos/optimizadas/` una versión WebP **sin pérdida** (los mismos píxeles, ~45% menos peso) que el navegador baja si puede. Corre el script cada vez que agregues fotos: si falta alguna, `npm test` falla y no se publica (para no dejar fotos rotas). No borres esa carpeta.
 - **Reparaciones y perfumes:** sus originales pesan ~2 MB, así que se publican copias JPG en su carpeta `web/` (el mismo script las crea).
-- **Desde el panel:** las fotos que subes en `/admin` van a Cloudinary (necesita `VITE_CLOUDINARY_CLOUD_NAME` y `VITE_CLOUDINARY_UPLOAD_PRESET`, un preset **sin firma**).
+- **Desde el panel:** las fotos que subes en `/admin` van a Cloudinary, cuenta del dueño, preset **sin firma** `kirei_productos` (carpeta `kirei`, con "Disallow public ID"). Necesita `VITE_CLOUDINARY_CLOUD_NAME` y `VITE_CLOUDINARY_UPLOAD_PRESET` en `.env.local` y en GitHub > Variables. El panel solo acepta JPG, PNG o WebP de hasta 10 MB (el preset no deja fijar ese límite). Cloudinary guarda la original y la web la muestra con `f_auto,q_auto:best` hasta 2400 px.
 
 ## Pruebas de carga
 

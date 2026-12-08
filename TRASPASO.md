@@ -15,6 +15,16 @@ Cambiar la portada de los "teléfonos 3D" (al dueño le parecía complicada) por
 
 ## 2. Cómo va todo
 
+**Después del hero (8 dic 2026):**
+
+- **WhatsApp único:** toda la web, incluida Aroma, usa +507 6156-0839. Se borraron `telefonoAroma` y `whatsappAroma` de `src/data/sitio.js`, y la tarjeta "WhatsApp de perfumes" de Contacto.
+- **Fotos desde el panel (Cloudinary):**
+  - El dueño creó el preset sin firma `kirei_productos` y ya está en `.env.local`.
+  - Se borró el preset viejo `kirei-productos`, que no tenía "Disallow public ID".
+  - El panel acepta solo JPG, PNG o WebP de hasta 10 MB.
+  - Las fotos se muestran hasta 2400 px con `q_auto:best`.
+- **Pendientes del dueño:** se reordenaron en `KIREI.md`. Merchant Center, el asesor legal, los trámites y la ubicación quedaron como decididos o fuera de la lista.
+
 **Cuarta vuelta (actual).** El dueño dijo del 2.5D con mapa de profundidad: "tan raros todo mal", "tiene q ser mejor". Pidió: "quítale el fondo a las imágenes, métele mejores cosas", con la referencia HEADPHONE.
 
 - **Fotos sin fondo:**
@@ -96,11 +106,15 @@ Borrados:
 ## 6. Siguiente paso
 
 1. El dueño corre los comandos git (commit y push a main). El deploy publica solo.
-2. Revisar en el celular real que se vea fluido. Si va lento en teléfonos viejos, quitar el `filter: blur` de la entrada de `.pieza` en el CSS.
-3. Para agregar otro producto al carrusel:
+2. **Tareas del dueño en GitHub** (dárselas siempre en la respuesta, no solo dejarlas aquí):
+   - En Settings > Secrets and variables > Actions > Variables, crear `VITE_CLOUDINARY_CLOUD_NAME` (el valor de `.env.local`) y `VITE_CLOUDINARY_UPLOAD_PRESET` = `kirei_productos`.
+   - En Settings > Pages, apagar GitHub Pages.
+   - En `/admin > Configuración`, revisar que el teléfono diga +507 6156-0839 y el WhatsApp `50761560839`. Lo guardado ahí manda sobre el código.
+3. Revisar en el celular real que se vea fluido. Si va lento en teléfonos viejos, quitar el `filter: blur` de la entrada de `.pieza` en el CSS.
+4. Para agregar otro producto al carrusel:
    - Foto sin fondo y su mapa de profundidad en `Productos/hero 4k/` (`Hero <nombre> sin fondo.webp` y `Hero <nombre> profundidad.png`).
    - Agregar el nombre en `scripts/hero-piezas.py` y correr `python scripts/hero-piezas.py`.
    - Una entrada nueva en `INICIO.hero` con `piezas`, `tono`, `palabra` y cifras ciertas.
-4. Pendientes generales del dueño: ver "Pendientes del dueño" en `KIREI.md`.
-   - Sigue abierta la pregunta de si se sacan del feed de Google Shopping los 5 productos con personajes con licencia.
-   - El carrusel también muestra productos Pokémon.
+5. Pendientes generales del dueño: ver "Pendientes del dueño" en `KIREI.md`.
+   - Decidido (8 dic 2026): los productos de personajes se quedan en el feed y en el hero; no volver a preguntar.
+   - Responsable, RUC, DV y correo: el dueño ya sabe que los tiene pendientes. Se llenan en `/admin > Configuración`.
