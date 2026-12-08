@@ -170,7 +170,7 @@ export default function EditorProducto({ producto, existentes, categorias, alTer
         )}
         <label className={`btn btn-fantasma ${s.subir}`}>
           {subiendo || 'Agregar fotos'}
-          <input type="file" accept="image/*" multiple onChange={subir} disabled={Boolean(subiendo)} className="sr-only" />
+          <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={subir} disabled={Boolean(subiendo)} className="sr-only" />
         </label>
         {err.fotos && <p className="error-campo" role="alert">{err.fotos}</p>}
       </fieldset>

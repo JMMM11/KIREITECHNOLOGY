@@ -41,14 +41,17 @@ export async function subirFoto(archivo) {
   const nube = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
   const preset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
   if (!nube || !preset) throw new Error('Falta configurar Cloudinary en .env.local.');
+  // El preset de Cloudinary no deja fijar formatos ni tamaño; el plan gratis rechaza imágenes de más de 10 MB.
+  if (!/^image\/(jpeg|png|webp)$/.test(archivo.type)) throw new Error('Solo fotos JPG, PNG o WebP.');
+  if (archivo.size > 10 * 1024 * 1024) throw new Error(`La foto pesa ${(archivo.size / 1048576).toFixed(1)} MB; el máximo es 10 MB.`);
   const datos = new FormData();
   datos.append('file', archivo);
   datos.append('upload_preset', preset);
   const r = await fetch(`https://api.cloudinary.com/v1_1/${nube}/image/upload`, { method: 'POST', body: datos });
   const j = await r.json();
   if (!r.ok) throw new Error(j.error?.message ?? 'No se pudo subir la foto.');
-  // f_auto,q_auto: formato y peso livianos según el navegador; c_limit,w_1600: nunca más ancha que 1600px.
-  return { src: j.secure_url.replace('/upload/', '/upload/f_auto,q_auto,c_limit,w_1600/'), ancho: j.width, alto: j.height };
+  // f_auto,q_auto:best: formato liviano según el navegador sin bajar la calidad; c_limit,w_2400: nunca más ancha que 2400px (se guarda la original).
+  return { src: j.secure_url.replace('/upload/', '/upload/f_auto,q_auto:best,c_limit,w_2400/'), ancho: j.width, alto: j.height };
 }
 
 export const pedidos = () => listarPedidos(db);
