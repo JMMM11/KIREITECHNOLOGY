@@ -15,7 +15,6 @@ export const INICIO = {
     {
       productoId: 'audifonos-pokemon-gengar-vulpix',
       piezas: 'audifonos', tono: '#8C52F2', palabra: 'GENGAR',
-      etiqueta: 'Audífonos · Edición Pokémon',
       frase: 'Audífonos inalámbricos con estuche de diseño Pokémon. Elige Gengar en morado o Vulpix en blanco.',
       datos: [
         { valor: 'Sin cables', etiqueta: 'inalámbricos' },
@@ -26,7 +25,6 @@ export const INICIO = {
     {
       productoId: 'bocina-gengar',
       piezas: 'bocinas', tono: '#9485FA', palabra: 'POKÉMON',
-      etiqueta: 'Bocina Bluetooth · Edición Pokémon',
       frase: 'Mini bocina Bluetooth en dos diseños: Gengar en morado y Vulpix en blanco.',
       datos: [
         { valor: '5 W', etiqueta: 'de potencia' },

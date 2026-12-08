@@ -4,8 +4,8 @@ import { useReducedMotion } from 'motion/react';
 import { INICIO } from '../../data/textos.js';
 import { PRODUCTOS } from '../../data/productos.js';
 import PIEZAS from '../../data/heroPiezas.json';
+import PODIO from '../../data/heroPodio.json';
 import { useDatos } from '../../context/DatosContext.jsx';
-import { formatoPrecio } from '../../lib/formatoPrecio.js';
 import s from './HeroKirei.module.css';
 
 const RUTA = import.meta.env.BASE_URL;
@@ -15,9 +15,9 @@ const dos = (n) => String(n).padStart(2, '0');
 // Chispas que suben detrás del producto: posición x (%), retraso y duración (s) fijos para que no cambien en cada render.
 const CHISPAS = [[8, 0, 9], [18, 3.2, 11], [27, 6.1, 8], [36, 1.4, 12], [44, 4.8, 10], [52, 7.5, 9], [60, 2.3, 11], [68, 5.6, 8], [76, 0.8, 12], [85, 3.9, 10], [92, 6.8, 9], [48, 9, 13]];
 
-// Portada: carrusel de productos sobre un podio que brilla, con una palabra gigante detrás.
+// Portada: carrusel de productos sobre un podio 3D (render de Blender), con una palabra gigante detrás.
 // Cada producto está recortado en piezas (scripts/hero-piezas.py) que flotan por separado y siguen al mouse
-// según qué tan cerca están (cerca). Precio y colores a la izquierda; nombre, contador y flechas a la derecha.
+// según qué tan cerca están (cerca). Frase, cifras y botón a la izquierda; nombre y contador a la derecha.
 // Todas las diapositivas quedan montadas una encima de otra y cambian con CSS. Pasa sola cada 7 s;
 // se detiene con el mouse encima o con el foco dentro.
 export default function HeroKirei() {
@@ -48,10 +48,10 @@ export default function HeroKirei() {
   }, [reducir]);
 
   useEffect(() => {
-    if (pausa || reducir) return undefined;
+    if (pausa) return undefined;   // sin flechas, pasa sola también con movimiento reducido (ahí solo hay fundidos)
     const t = setTimeout(() => ir(i + 1), ESPERA);
     return () => clearTimeout(t);
-  }, [i, pausa, reducir]);
+  }, [i, pausa]);
 
   return (
     <section
@@ -78,22 +78,23 @@ export default function HeroKirei() {
       ))}
 
       <div className={`contenedor ${s.marco}`}>
-        <h1 className={s.marca}>Kirei Technology <span>· Tecnología sin complicarte en Panamá</span></h1>
+        <h1 className="sr-only">Kirei Technology · Tecnología sin complicarte en Panamá</h1>
 
-        <div className={s.pila}>
-          <div className={s.podio} aria-hidden="true"><span /></div>
+        <div className={s.pila} style={{ '--podio-prop': PODIO.proporcion, '--tapa-y': PODIO.tapaY, '--tapa-ancho': PODIO.tapaAncho }}>
+          <div className={s.podio} aria-hidden="true">
+            <img src={`${RUTA}hero/podio.webp`} alt="" width="1840" height="680" decoding="async" />
+            <span />
+          </div>
 
           {DIAPOS.map((d, n) => {
             const producto = productos.find((p) => p.id === d.productoId) ?? PRODUCTOS.find((p) => p.id === d.productoId);
             const activa = n === i;
-            const colores = producto?.variantes?.filter((v) => v.muestra) ?? [];
             return (
               <div
                 key={d.productoId} className={s.diapo} data-activa={activa || undefined} inert={!activa}
                 role="group" aria-roledescription="diapositiva" aria-label={`${n + 1} de ${DIAPOS.length}`} aria-hidden={!activa || undefined}
               >
                 <div className={s.lado}>
-                  <p className={s.etiqueta}>{d.etiqueta}</p>
                   {producto && <p className={s.nombre}>{producto.nombre}</p>}
                 </div>
 
@@ -115,13 +116,6 @@ export default function HeroKirei() {
                 </div>
 
                 <div className={s.info}>
-                  {producto?.precioCentavos ? <p className={s.precio}>{formatoPrecio(producto.precioCentavos)}</p> : null}
-                  {colores.length > 1 && (
-                    <div className={s.colores}>
-                      <span className="sr-only">Colores: {colores.map((v) => v.nombre).join(', ')}</span>
-                      {colores.map((v) => <span key={v.id} className={s.color} style={{ background: v.muestra }} title={v.nombre} aria-hidden="true" />)}
-                    </div>
-                  )}
                   <p className={s.frase}>{d.frase}</p>
                   <dl className={s.datos}>
                     {d.datos.map((x) => (
@@ -141,20 +135,6 @@ export default function HeroKirei() {
               </span>
               <span className={s.total}>/ {dos(DIAPOS.length)}</span>
             </p>
-            <div className={s.botones}>
-              <button type="button" className={s.flecha} onClick={() => ir(i - 1)} aria-label="Producto anterior">‹</button>
-              <button type="button" className={s.flecha} onClick={() => ir(i + 1)} aria-label="Producto siguiente">›</button>
-            </div>
-            <div className={s.puntos}>
-              {DIAPOS.map((d, n) => (
-                <button
-                  key={d.palabra} type="button" className={s.punto} onClick={() => ir(n)}
-                  aria-label={`Ver producto ${n + 1} de ${DIAPOS.length}`} aria-current={n === i || undefined}
-                >
-                  <span key={n === i ? `${i}-${pausa}` : undefined} data-corre={n === i && !pausa && !reducir ? '' : undefined} />
-                </button>
-              ))}
-            </div>
           </div>
         </div>
       </div>

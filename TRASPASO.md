@@ -15,6 +15,23 @@ Cambiar la portada de los "teléfonos 3D" (al dueño le parecía complicada) por
 
 ## 2. Cómo va todo
 
+**Quinta vuelta (8 dic 2026):**
+
+- El dueño pidió quitar del hero, en los dos productos:
+  - la línea "Kirei Technology · Tecnología sin complicarte en Panamá" (sigue como h1 oculto, por SEO y lectores de pantalla);
+  - el precio y los puntos de color;
+  - la etiqueta ("Bocina Bluetooth · Edición Pokémon");
+  - las flechas y las barras.
+- Ahora pasa sola cada 7 s, también con movimiento reducido; si no, el segundo producto no se podría ver.
+- **Podio 3D:**
+  - Lo pidió el dueño porque "estaba muy plano".
+  - `scripts/modelo3d/podio.py` en Blender 5.3 sin ventana (`blender -b -P ...`): dos escalones oscuros con capa brillante, tapa de vidrio morado y aros de luz morada. Fondo transparente, 1840 x 680.
+  - Escribe `src/data/heroPodio.json` con la posición de la tapa; el producto se apoya ahí por CSS.
+  - El halo y el aro que late siguen en CSS con el tono.
+- **Blender MCP:** el complemento no conecta (Blender cerrado o sin el add-on). Se usó el Blender instalado por línea de comandos.
+- **Ojo:** en la web, el teléfono del encabezado cambia a "+507 6156 0839" (sin guion) después de cargar. Es el valor guardado en /admin > Configuración (Firestore), que manda sobre el código. Lo corrige el dueño (paso 7 de `PENDIENTES.md`).
+- **Pruebas:** 73/73 y 18/18 con `--workers=1`. En paralelo, algunas fallan al azar por tiempo de espera en esta compu; no es del hero.
+
 **Después del hero (8 dic 2026):**
 
 - **WhatsApp único:** toda la web, incluida Aroma, usa +507 6156-0839. Se borraron `telefonoAroma` y `whatsappAroma` de `src/data/sitio.js`, y la tarjeta "WhatsApp de perfumes" de Contacto.

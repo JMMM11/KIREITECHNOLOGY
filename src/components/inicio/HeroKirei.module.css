@@ -1,5 +1,5 @@
 /* Portada oscura tipo vitrina: el producto recortado flota sobre un podio que brilla, con una palabra gigante detrás.
-   Precio y colores a la izquierda, nombre y contador a la derecha. Corte a 900 px igual que el resto del sitio.
+   Frase, cifras y botón a la izquierda; nombre y contador a la derecha. Corte a 900 px igual que el resto del sitio.
    --tono es el color de cada diapositiva; está registrado para que el podio, el aura y las chispas cambien de color con transición. */
 @property --tono { syntax: '<color>'; inherits: true; initial-value: #8C52F2; }
 
@@ -59,14 +59,13 @@
 }
 @keyframes mecer { from { translate: -2.5% 0; } to { translate: 2.5% 0; } }
 
-.marco { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 24px; padding-block: 32px 48px; }
-.marca { font-size: var(--t-chico); font-weight: 600; letter-spacing: 0.02em; color: var(--accion); }
-.marca span { color: var(--niebla); font-weight: 500; }
+.marco { position: relative; display: grid; padding-block: 48px; }
 
 /* Tres columnas: info, escena y lado. Las diapositivas comparten las columnas (subgrid) y se apilan en la misma celda,
    así el podio queda fijo y solo cambia el producto. */
 .pila {
   --prod: clamp(300px, 52svh, 500px);
+  --podio-an: clamp(20rem, 34vw, 34rem);
   display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr) minmax(0, 0.85fr); column-gap: 32px;
 }
 .diapo {
@@ -75,7 +74,9 @@
 }
 .diapo[data-activa] { visibility: visible; transition: none; }
 .info { grid-column: 1; grid-row: 1; align-self: center; display: grid; justify-items: start; gap: 16px; position: relative; z-index: 1; }
-.escena { grid-column: 2; grid-row: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 80px; perspective: 1400px; }
+.escena { grid-column: 2; grid-row: 1; display: flex; align-items: flex-end; justify-content: center; perspective: 1400px;
+  /* el producto se apoya en el centro de la tapa */
+  padding-bottom: calc(var(--podio-an) / var(--podio-prop) * (100 - var(--tapa-y)) / 100); }
 .lado { grid-column: 3; grid-row: 1; align-self: start; display: grid; gap: 8px; padding-top: 32px; text-align: right; justify-items: end; }
 
 /* Texto: al salir se desvanece; ya invisible baja 16 px para volver a entrar desde abajo, escalonado. */
@@ -92,19 +93,9 @@
 .diapo[data-activa] .info > :nth-child(4) { transition-delay: 0.56s; }
 .diapo[data-activa] .info > :nth-child(5) { transition-delay: 0.63s; }
 
-.etiqueta { font-size: var(--t-chico); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--niebla); }
 .nombre {
   font-family: var(--fuente-display); font-weight: 600; font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem);
   line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; max-width: 16ch;
-}
-.precio {
-  font-family: var(--fuente-display); font-size: clamp(2.75rem, 1.8rem + 3vw, 4.5rem); font-weight: 700;
-  line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
-}
-.colores { display: flex; gap: 8px; }
-.color {
-  width: 24px; height: 24px; border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--hero-fondo), 0 0 0 3px rgb(255 255 255 / 0.35), 0 4px 16px -4px var(--tono);
 }
 .frase { font-size: var(--t-sub); line-height: 1.5; color: var(--niebla); max-width: 26rem; text-wrap: pretty; }
 .datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; width: 100%; max-width: 22rem; }
@@ -120,29 +111,24 @@
   transition: background-color var(--dur-corta, 160ms) ease-out, transform 160ms ease-out;
 }
 .boton:active { transform: scale(0.97); }
-.boton:focus-visible, .flecha:focus-visible, .punto:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+.boton:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) { .boton:hover { background: var(--accion-hover); } }
 
-/* Podio: tapa elíptica que brilla con el tono, cuerpo que se pierde en el fondo y un anillo que late. */
+/* Podio 3D (render de Blender, scripts/modelo3d/podio.py) con un halo del tono detrás y un aro que late sobre la tapa.
+   --tapa-y y --tapa-ancho salen de heroPodio.json: dónde queda la tapa dentro de la imagen. */
 .podio {
   grid-column: 2; grid-row: 1; align-self: end; justify-self: center;
-  position: relative; width: min(100%, 26rem); height: 112px; pointer-events: none;
+  position: relative; width: var(--podio-an); pointer-events: none;
 }
+.podio img { position: relative; display: block; width: 100%; height: auto; }
 .podio::before {
-  content: ''; position: absolute; inset: 28px 0 0;
-  border-radius: 0 0 50% 50% / 0 0 32px 32px;
-  background: linear-gradient(180deg, color-mix(in oklab, var(--tono) 34%, var(--hero-fondo)) 0%, var(--hero-fondo) 92%);
-}
-.podio::after {
-  content: ''; position: absolute; inset: 0 0 auto; height: 56px; border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 40%, color-mix(in oklab, var(--tono) 70%, #FFFFFF 12%) 0%, color-mix(in oklab, var(--tono) 30%, var(--hero-fondo)) 72%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    0 0 48px 4px color-mix(in oklab, var(--tono) 55%, transparent),
-    0 -24px 96px 8px color-mix(in oklab, var(--tono) 35%, transparent);
+  content: ''; position: absolute; left: 8%; right: 8%; top: 0; height: 60%; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--tono) 55%, transparent), transparent);
+  filter: blur(24px);
 }
 .podio span {
-  position: absolute; z-index: 1; inset: 0 0 auto; height: 56px; border-radius: 50%;
+  position: absolute; z-index: 1; left: 50%; top: calc(var(--tapa-y) * 1%); width: calc(var(--tapa-ancho) * 1%); aspect-ratio: 5 / 1;
+  translate: -50% -50%; border-radius: 50%;
   border: 1px solid color-mix(in oklab, var(--tono) 60%, #FFFFFF);
   opacity: 0;
 }
@@ -202,40 +188,24 @@
 }
 @keyframes respirar { from { transform: scaleX(0.82); opacity: 0.6; } to { transform: scaleX(1); opacity: 1; } }
 
-/* Contador grande, flechas y una barra por diapositiva que se llena mientras corre la espera. */
+/* Contador grande: el número rueda al cambiar de producto. */
 .controles { grid-column: 3; grid-row: 1; align-self: end; justify-self: end; z-index: 2; display: grid; justify-items: end; gap: 16px; padding-bottom: 32px; }
 .contador { display: flex; align-items: baseline; gap: 8px; font-family: var(--fuente-display); font-variant-numeric: tabular-nums; }
 .actual { display: inline-grid; justify-items: end; overflow: hidden; font-size: clamp(3rem, 2rem + 3vw, 4.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
 .actual span { grid-area: 1 / 1; transform: translateY(100%); transition: transform 0.6s cubic-bezier(0.7, 0, 0.84, 0); }
 .actual span[data-activa] { transform: none; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s; }
 .total { font-size: var(--t-sub); color: var(--niebla); }
-.botones { display: flex; gap: 8px; }
-.flecha {
-  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
-  border: 1px solid rgb(255 255 255 / 0.25); background: rgb(255 255 255 / 0.04); color: #FFFFFF;
-  font-size: 1.5rem; line-height: 1; cursor: pointer;
-  transition: background-color 160ms ease-out, border-color 160ms ease-out, transform 160ms ease-out;
-}
-.flecha:active { transform: scale(0.94); }
-@media (hover: hover) and (pointer: fine) { .flecha:hover { background: color-mix(in oklab, var(--tono) 35%, transparent); border-color: var(--tono); } }
-.puntos { display: flex; gap: 8px; }
-.punto { display: grid; align-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
-.punto span { display: block; height: 3px; border-radius: 3px; background: rgb(255 255 255 / 0.25); overflow: hidden; position: relative; }
-.punto span::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--tono, #FFFFFF), #FFFFFF); transform-origin: left; transform: scaleX(0); }
-.punto[aria-current] span::after { transform: scaleX(1); }
-.punto span[data-corre]::after { animation: llenar 7s linear forwards; }
-@keyframes llenar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* Teléfono y tableta: nombre arriba, producto en el podio, info debajo y controles al final. */
 @media (max-width: 899px) {
   .hero { min-height: 0; }
-  .marco { gap: 16px; padding-block: 24px 40px; }
-  .pila { --prod: clamp(220px, 40svh, 340px); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto; column-gap: 0; }
+  .marco { padding-block: 24px 40px; }
+  .pila { --prod: clamp(220px, 40svh, 340px); --podio-an: min(88vw, 22rem); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto; column-gap: 0; }
   .diapo { grid-column: 1; grid-row: 1 / 4; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; }
   .lado { grid-column: 1; grid-row: 1; padding-top: 0; text-align: left; justify-items: start; }
-  .escena { grid-column: 1; grid-row: 2; padding-bottom: 72px; padding-top: 24px; }
+  .escena { grid-column: 1; grid-row: 2; padding-top: 24px; }
   .info { grid-column: 1; grid-row: 3; padding-top: 16px; }
-  .podio { grid-column: 1; grid-row: 2; width: min(80%, 20rem); height: 96px; }
+  .podio { grid-column: 1; grid-row: 2; }
   .controles { grid-column: 1; grid-row: 4; justify-self: stretch; display: flex; align-items: center; justify-content: space-between; padding: 24px 0 0; }
   .actual { font-size: 2.5rem; }
   .palabra { top: 34%; font-size: 24vw; }

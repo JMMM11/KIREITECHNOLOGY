@@ -1,14 +1,3 @@
-# Pendientes manuales del dueño
-
-Lo que solo puede hacer el dueño (cuentas de Google, GitHub, Cloudinary y el panel). Cada paso dice dónde y qué tocar.
-Marca con `x` lo que vayas haciendo: `- [x]`. Última revisión: 8 dic 2026.
-
-## Ya hecho
-
-- [x] Preset de Cloudinary `kirei_productos` creado (Unsigned, con "Disallow public ID"). Se borró el viejo `kirei-productos`.
-- [x] Variables de Cloudinary en GitHub: `VITE_CLOUDINARY_CLOUD_NAME` y `VITE_CLOUDINARY_UPLOAD_PRESET`.
-- [x] La llave JSON ya no está en Variables de GitHub (falta rotarla, ver paso 4).
-
 ## 1. Urgente: la variable que falta en GitHub
 
 Sin ella, en la web publicada no se puede iniciar sesión (ni tú en /admin ni los clientes en su cuenta).
