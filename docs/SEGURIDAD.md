@@ -40,7 +40,7 @@ Definidos en `firebase.json` para todas las rutas:
 | `X-Content-Type-Options: nosniff` | Que el navegador interprete un archivo como otro tipo |
 | `Referrer-Policy` | Que la ruta completa se filtre a otros sitios |
 | `Permissions-Policy` | El uso de cámara, micrófono, ubicación y pagos del navegador |
-| `Cross-Origin-Opener-Policy` | Que otras ventanas controlen la tienda; permite las ventanas de inicio con Google y Apple |
+| `Cross-Origin-Opener-Policy` | Que otras ventanas controlen la tienda; permite la ventana de inicio con Google |
 
 Si agregas un servicio externo nuevo (por ejemplo, un mapa o analítica), tienes que agregar su dominio a la CSP. Si no, el navegador lo bloquea y lo dice en la consola.
 

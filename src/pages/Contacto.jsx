@@ -13,9 +13,7 @@ export default function Contacto() {
   const canales = [
     { icono: ICONOS.whatsapp, titulo: 'WhatsApp', enlace: SITIO.telefono, texto: 'Tecnología, perfumes, reparaciones, citas y dudas. Respondemos lo antes posible.', href: `https://wa.me/${SITIO.whatsapp}` },
     ...SITIO.instagram.map((cuenta) => ({ icono: ICONOS.instagram, titulo: 'Instagram', enlace: `@${cuenta}`, texto: 'Novedades y productos nuevos.', href: `https://instagram.com/${cuenta}` })),
-    SITIO.correo
-      ? { icono: ICONOS.correo, titulo: 'Correo', enlace: SITIO.correo, texto: 'Para lo que prefieras dejar por escrito.', href: `mailto:${SITIO.correo}` }
-      : { icono: ICONOS.correo, titulo: 'Correo', texto: 'Correo de la tienda [pendiente]. Por ahora usa WhatsApp.' },
+    ...(SITIO.correo ? [{ icono: ICONOS.correo, titulo: 'Correo', enlace: SITIO.correo, texto: 'Para lo que prefieras dejar por escrito.', href: `mailto:${SITIO.correo}` }] : []),   // sin correo no se muestra la tarjeta
     { icono: ICONOS.ubicacion, titulo: 'Ubicación', texto: `${SITIO.ubicacion}. Sin local abierto al público. ${SITIO.cobertura}` },
   ];
 

@@ -22,7 +22,7 @@ Cambiar la portada de los "teléfonos 3D" (al dueño le parecía complicada) por
   - el precio y los puntos de color;
   - la etiqueta ("Bocina Bluetooth · Edición Pokémon");
   - las flechas y las barras.
-- Ahora pasa sola cada 7 s, también con movimiento reducido; si no, el segundo producto no se podría ver.
+- Ahora pasa sola cada 4 s, también con movimiento reducido; si no, el segundo producto no se podría ver.
 - **Podio 3D:**
   - Lo pidió el dueño porque "estaba muy plano".
   - `scripts/modelo3d/podio.py` en Blender 5.3 sin ventana (`blender -b -P ...`): dos escalones oscuros con capa brillante, tapa de vidrio morado y aros de luz morada. Fondo transparente, 1840 x 680.
@@ -82,7 +82,7 @@ Cambiar la portada de los "teléfonos 3D" (al dueño le parecía complicada) por
 
 | Archivo | Qué es |
 |---|---|
-| `src/components/inicio/HeroKirei.jsx` | El carrusel: estado, pasa solo cada 7 s, pausa con mouse o foco, paralaje del mouse (`--mx`/`--my`), flechas, contador y barras. |
+| `src/components/inicio/HeroKirei.jsx` | El carrusel: estado, pasa solo cada 4 s, pausa con mouse o foco, paralaje del mouse (`--mx`/`--my`), flechas, contador y barras. |
 | `src/components/inicio/HeroKirei.module.css` | Todo el diseño y las animaciones. 3 columnas con subgrid; en celular (<900 px) va nombre, producto, info y controles en fila. |
 | `src/data/textos.js` | `INICIO.hero`: una entrada por diapositiva (`productoId`, `piezas`, `tono`, `palabra`, `etiqueta`, `frase`, `datos`). |
 | `src/data/heroPiezas.json` | Generado por el script: proporción del grupo y, por pieza, posición en % y cercanía. |
@@ -112,6 +112,20 @@ Borrados:
   - Pausa con el foco.
   - Con movimiento reducido no pasa solo ni se mueve nada.
 - El h1 de la portada es "Kirei Technology · Tecnología sin complicarte en Panamá".
+
+### Revisión visual por sección (390 y 1440 px, Playwright)
+
+- Hero: en celular se ocultan los datos técnicos para que el botón se vea sin bajar.
+- Anime (Qué hacemos): la foto se agranda 1.2 para no cortar el logo a la mitad.
+- Conceptos: columnas con `minmax(0, …)`; el enlace va alineado a la derecha en computadora.
+- Marcas: el título usa el azul de la marca.
+- Ícono de pago: `Cash` en vez de `CashCoin`.
+- Productos sin precio muestran "Consultar precio" (antes "Precio [pendiente]").
+- Contacto y Reparaciones: sin correo de la tienda no se muestra la tarjeta, la línea ni el botón "Enviar cita por correo". Aparecen solos cuando el dueño pone el correo en Configuración.
+- Video promocional: `VIDEO DE WEB/Kirei-Technology-web.mp4` (25 s, 1920x1080, capturas reales de la web). Se edita en `VIDEO DE WEB/proyecto` con HyperFrames (`render` vuelve a sacar el MP4). Sin música hasta iniciar sesión en HeyGen.
+- Video de lanzamiento vertical: `VIDEO DE WEB/brag-output/brag.mp4` (28 s, 1080x1920). La web real en móvil dentro de un teléfono, narración en español con Kokoro (voz femenina ef_dora, en local; "Technology" escrito "Teknóloyi" para que suene con K) y música propia a 120 BPM (`work/musica.py`, no se sube). Plan en `brag-plan.md`, texto para publicar en `share-copy.txt`, fuente editable en `composition/`.
+- Cuenta: se quitó el botón de Apple (pide Apple Developer de pago). Queda correo y Google. Google falla en la web publicada hasta que el dueño ponga `VITE_FIREBASE_AUTH_DOMAIN` (PENDIENTES 1 y 1.1).
+- Las páginas legales siguen diciendo [pendiente] a propósito hasta que el dueño ponga RUC, DV, responsable y correo.
 
 ## 5. Qué falló y por qué (DESCARTADO)
 

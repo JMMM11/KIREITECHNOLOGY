@@ -2,7 +2,7 @@
 import {
   Headphones, Smartwatch, BatteryCharging, Mouse, Heart, HeartFill, Tag, ExclamationCircle, SlashCircle, Inbox, CheckCircle,
   CheckCircleFill, Truck, InfoCircle, House, HouseFill, Grid, GridFill, Search, Bag, BagFill, ThreeDots,
-  ShieldCheck, Shop, CashCoin, Whatsapp, Envelope,
+  ShieldCheck, Shop, Cash, Whatsapp, Envelope,
   GeoAlt, Clock, ArrowRight, ArrowLeft, XLg, PlusLg, DashLg, Trash3, ChevronDown, Funnel, Lightning, Sliders,
   Tools, Cpu, QuestionCircle, CalendarEvent, Telephone, Laptop, Instagram, Check2,
   Controller, Speaker, Gift,
@@ -52,7 +52,7 @@ export const ICONOS = {
   garantia: { de: ShieldCheck, mov: 'giro' },
   retiro: { de: Shop, mov: 'gota' },
   envio: { de: Truck, mov: 'empujar' },
-  pago: { de: CashCoin, mov: 'latido' },
+  pago: { de: Cash, mov: 'latido' },
   whatsapp: { de: Whatsapp, mov: 'sacudir' },
   instagram: { de: Instagram, mov: 'latido' },
   correo: { de: Envelope, mov: 'gota' },

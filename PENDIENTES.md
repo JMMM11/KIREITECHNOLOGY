@@ -17,6 +17,19 @@ Al terminar deben quedar estas 6:
 - `VITE_FIREBASE_AUTH_DOMAIN`
 - `VITE_FIREBASE_PROJECT_ID`
 
+## 1.1 Login con Google (no funciona)
+
+Revisado el 8 dic 2026: la web publicada tiene `authDomain` vacío. Por eso Google muestra "Algo salió mal. Vuelve a intentarlo.". Se arregla con el paso 1 más estos:
+
+1. Haz el paso 1 (la variable `VITE_FIREBASE_AUTH_DOMAIN`).
+2. Vuelve a publicar la web: abre https://github.com/JMMM11/KIREITECHNOLOGY/actions, elige **Publicar** en la lista de la izquierda, toca **Run workflow** y otra vez **Run workflow**. Espera a que salga en verde (unos minutos).
+3. Activa Google en Firebase:
+   1. Entra a https://console.firebase.google.com y elige **kirie-technology**.
+   2. Menú izquierdo: **Authentication** > pestaña **Sign-in method**.
+   3. Si **Google** no dice "Habilitado": tócalo, activa el interruptor, elige tu correo en **Correo de asistencia** y toca **Guardar**.
+4. Revisa los dominios: en **Authentication** > pestaña **Settings** > **Dominios autorizados** deben estar `kirie-technology-93481.web.app` y `kirie-technology.firebaseapp.com`. Si falta uno, toca **Agregar dominio** y escríbelo.
+5. Prueba en el celular: abre la web en Safari o Chrome (no dentro de WhatsApp ni de Instagram), ve a **Más** > **Mi cuenta** y toca **Google**.
+
 ## 2. Urgente: confirmar el secret de publicación
 
 1. En la misma página, toca la pestaña **Secrets** (al lado de Variables).

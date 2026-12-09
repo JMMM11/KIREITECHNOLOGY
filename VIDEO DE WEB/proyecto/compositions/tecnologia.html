@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0B1F33; font-family: Poppins, sans-serif; }
+    #tecnologia-cam { position: absolute; inset: 0; transform-origin: 50% 40%; }
+    #tecnologia-cam .foto { position: absolute; left: 0; top: 0; width: 1920px; }
+    #tecnologia-velo { position: absolute; left: 0; right: 0; bottom: 0; height: 560px; background: linear-gradient(to top, rgba(11,31,51,.96) 0%, rgba(11,31,51,.85) 45%, rgba(11,31,51,0) 100%); }
+    #tecnologia-rotulo { position: absolute; left: 144px; bottom: 132px; color: #fff; }
+    #tecnologia-titulo { font-size: 96px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; display: flex; align-items: center; gap: 28px; }
+    #tecnologia-punto { width: 26px; height: 26px; border-radius: 50%; background: #F7931E; flex: none; }
+    #tecnologia-sub { margin-top: 18px; font-size: 40px; font-weight: 400; color: rgba(255,255,255,.82); }
+  </style>
+  <div id="root" data-composition-id="tecnologia" data-width="1920" data-height="1080">
+    <div id="tecnologia-cam" data-layout-allow-overflow>
+    <img id="tecnologia-f0" class="foto" src="assets/tecnologia.png" alt="" />
+    </div>
+    <div id="tecnologia-velo"></div>
+    <div id="tecnologia-rotulo" data-layout-allow-overlap>
+      <div id="tecnologia-titulo"><span id="tecnologia-punto"></span><span>Tecnología</span></div>
+      <div id="tecnologia-sub">Audífonos, relojes y accesorios</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#tecnologia-cam", { y: 0 }, { y: -620, duration: 3.8, ease: "power2.inOut" }, 0.1);
+    tl.fromTo("#tecnologia-titulo", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+    tl.fromTo("#tecnologia-punto", { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 0.3);
+    tl.fromTo("#tecnologia-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.38);
+    window.__timelines["tecnologia"] = tl;
+  </script>
+</template>

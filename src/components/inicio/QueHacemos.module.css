@@ -20,6 +20,7 @@
 /* Foto de fondo y velo marino abajo para leer el texto */
 .fotoFondo { position: absolute; inset: 0; z-index: -2; }
 .fotoFondo :global(img), .fotoFondo :global(picture) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-salida); }
+.anime .fotoFondo :global(img) { scale: 1.2; transform-origin: 50% 100%; }   /* la foto trae el logo de Kirei arriba a la derecha y la tarjeta lo cortaba a la mitad */
 .velo { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(11 31 51 / 0.92) 0%, rgb(11 31 51 / 0.55) 42%, rgb(11 31 51 / 0.05) 80%); }
 
 /* Las chicas tienen el texto más cerca de la foto: velo más alto y más denso. */

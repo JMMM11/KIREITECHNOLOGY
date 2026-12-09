@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0B1F33; font-family: Poppins, sans-serif; color: #fff; display: grid; place-content: center; text-align: center; }
+    #intro-titulo { font-size: 128px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.02; }
+    #intro-titulo span { display: inline-block; }
+    #intro-naranja { color: #F7931E; }
+    #intro-sub { margin-top: 28px; font-size: 40px; color: rgba(255,255,255,.75); }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div id="intro-titulo" data-layout-allow-overlap><span id="intro-p1">Tecnología</span> <span id="intro-p2">sin</span> <span id="intro-p3" ><span id="intro-naranja">complicarte.</span></span></div>
+    <div id="intro-sub">Kirei Technology · Panamá</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#intro-p1", { opacity: 1, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.15);
+    tl.fromTo("#intro-p2", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.27);
+    tl.fromTo("#intro-p3", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.36);
+    tl.fromTo("#intro-sub", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.7);
+    tl.to("#intro-titulo", { scale: 1.04, duration: 1.4, ease: "none" }, 0.9);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

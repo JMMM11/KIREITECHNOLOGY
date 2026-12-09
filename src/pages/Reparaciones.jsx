@@ -99,7 +99,7 @@ export default function Reparaciones() {
             <ul className={s.contacto}>
               <li><a href={`https://wa.me/${SITIO.whatsapp}`} target="_blank" rel="noopener noreferrer"><Icono de={ICONOS.whatsapp.de} mov={ICONOS.whatsapp.mov} tam={18} />{SITIO.telefono}</a></li>
               <li><Icono de={ICONOS.ubicacion.de} mov={ICONOS.ubicacion.mov} tam={18} />{SITIO.ubicacion}{SITIO.ubicacionPendiente && ' [pendiente de confirmar]'}</li>
-              <li><Icono de={ICONOS.correo.de} mov={ICONOS.correo.mov} tam={18} />{SITIO.correo || 'Correo de la tienda [pendiente]'}</li>
+              {SITIO.correo && <li><Icono de={ICONOS.correo.de} mov={ICONOS.correo.mov} tam={18} />{SITIO.correo}</li>}
             </ul>
           </div>
 
@@ -135,10 +135,11 @@ export default function Reparaciones() {
                 <button type="submit" className="btn btn-accion btn-bloque">
                   <Icono de={ICONOS.whatsapp.de} mov={ICONOS.whatsapp.mov} entrada={false} tam={18} />Enviar cita por WhatsApp
                 </button>
-                <button type="button" className="btn btn-fantasma btn-bloque" onClick={() => enviar('correo')} disabled={!SITIO.correo} aria-describedby={SITIO.correo ? undefined : 'correo-pendiente'}>
-                  <Icono de={ICONOS.correo.de} mov={ICONOS.correo.mov} entrada={false} tam={18} />Enviar cita por correo
-                </button>
-                {!SITIO.correo && <p id="correo-pendiente" className="ayuda">El correo de la tienda está [pendiente]. Por ahora usa WhatsApp.</p>}
+                {SITIO.correo && (   // sin correo de la tienda solo queda WhatsApp
+                  <button type="button" className="btn btn-fantasma btn-bloque" onClick={() => enviar('correo')}>
+                    <Icono de={ICONOS.correo.de} mov={ICONOS.correo.mov} entrada={false} tam={18} />Enviar cita por correo
+                  </button>
+                )}
               </div>
             </form>
           )}

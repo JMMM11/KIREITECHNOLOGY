@@ -14,7 +14,7 @@ flowchart LR
   end
 
   subgraph firebase["Firebase"]
-    auth["Authentication: correo, Google, Apple"]
+    auth["Authentication: correo y Google"]
     db[("Firestore")]
     reglas{{"firestore.rules"}}
   end
@@ -223,7 +223,7 @@ Manual de marca del dueño (noviembre 2026). Los tokens viven en `src/styles/tok
 
 La portada (`src/pages/Inicio.jsx`) presenta lo que Kirei hace y vende; los productos y los precios viven en cada sección (`/tecnologia`, `/aroma`, `/anime`).
 
-- `HeroKirei`: carrusel de productos (datos en `INICIO.hero`). Frase, cifras y botón a la izquierda; al centro el producto sobre un podio 3D (render de Blender: `scripts/modelo3d/podio.py` hace `public/hero/podio.webp` y `src/data/heroPodio.json`, que dice dónde queda la tapa), con un halo del tono y una palabra gigante detrás; a la derecha el nombre y el contador 01/02. Sin precio, colores, etiqueta ni flechas (pedido del dueño): pasa sola cada 7 s, también con movimiento reducido. El producto son piezas sin fondo (`heroPiezas.json`, de `scripts/hero-piezas.py`) que flotan cada una a su ritmo, siguen al mouse según su cercanía, llevan un reflejo que las barre y entran escalonadas con rebote. Solo CSS más un bucle corto de requestAnimationFrame para el paralaje; sin WebGL. Pasa cada 7 s y se detiene con el mouse encima o el foco dentro. Con movimiento reducido todo queda quieto.
+- `HeroKirei`: carrusel de productos (datos en `INICIO.hero`). Frase, cifras y botón a la izquierda; al centro el producto sobre un podio 3D (render de Blender: `scripts/modelo3d/podio.py` hace `public/hero/podio.webp` y `src/data/heroPodio.json`, que dice dónde queda la tapa), con un halo del tono y una palabra gigante detrás; a la derecha el nombre y el contador 01/02. Sin precio, colores, etiqueta ni flechas (pedido del dueño): pasa sola cada 4 s, también con movimiento reducido. El producto son piezas sin fondo (`heroPiezas.json`, de `scripts/hero-piezas.py`) que flotan cada una a su ritmo, siguen al mouse según su cercanía, llevan un reflejo que las barre y entran escalonadas con rebote. Solo CSS más un bucle corto de requestAnimationFrame para el paralaje; sin WebGL. Pasa cada 4 s y se detiene con el mouse encima o el foco dentro. Con movimiento reducido todo queda quieto.
 - `QueHacemos`: Tecnología, Reparaciones, Aroma y Anime.
 - `Conceptos`: Reparación, Mejoras y Tienda en tres filas tipográficas grandes. La laptop en 3D no está en la portada: vive solo en `/reparaciones`.
 - `Aparece` (`src/components/ui`): la entrada de marca (sube desde un desenfoque de 8 px, escalonada 0,15 s). La usan las cabeceras de todas las páginas.

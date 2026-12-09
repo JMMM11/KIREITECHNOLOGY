@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0B1F33; font-family: Poppins, sans-serif; }
+    #anime-cam { position: absolute; inset: 0; transform-origin: 50% 40%; }
+    #anime-cam .foto { position: absolute; left: 0; top: 0; width: 1920px; }
+    #anime-velo { position: absolute; left: 0; right: 0; bottom: 0; height: 560px; background: linear-gradient(to top, rgba(11,31,51,.96) 0%, rgba(11,31,51,.85) 45%, rgba(11,31,51,0) 100%); }
+    #anime-rotulo { position: absolute; left: 144px; bottom: 132px; color: #fff; }
+    #anime-titulo { font-size: 96px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; display: flex; align-items: center; gap: 28px; }
+    #anime-punto { width: 26px; height: 26px; border-radius: 50%; background: #F7931E; flex: none; }
+    #anime-sub { margin-top: 18px; font-size: 40px; font-weight: 400; color: rgba(255,255,255,.82); }
+  </style>
+  <div id="root" data-composition-id="anime" data-width="1920" data-height="1080">
+    <div id="anime-cam" data-layout-allow-overflow>
+    <img id="anime-f0" class="foto" src="assets/anime.png" alt="" />
+    </div>
+    <div id="anime-velo"></div>
+    <div id="anime-rotulo" data-layout-allow-overlap>
+      <div id="anime-titulo"><span id="anime-punto"></span><span>Anime</span></div>
+      <div id="anime-sub">Tus series favoritas</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#anime-cam", { scale: 1.1 }, { scale: 1.0, duration: 3.0, ease: "power3.out" }, 0);
+    tl.fromTo("#anime-titulo", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+    tl.fromTo("#anime-punto", { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 0.3);
+    tl.fromTo("#anime-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.38);
+    window.__timelines["anime"] = tl;
+  </script>
+</template>

@@ -1,7 +1,7 @@
 // Cuentas de clientes: sesión, perfil, favoritos, direcciones y pedidos. Se carga solo cuando hace falta.
 // Cada cliente solo puede leer y escribir lo suyo: lo exigen las reglas de firestore.rules, no esta pantalla.
 import {
-  EmailAuthProvider, GoogleAuthProvider, OAuthProvider, createUserWithEmailAndPassword, deleteUser,
+  EmailAuthProvider, GoogleAuthProvider, createUserWithEmailAndPassword, deleteUser,
   onAuthStateChanged, reauthenticateWithCredential, sendPasswordResetEmail,
   signInWithEmailAndPassword, signInWithPopup, signOut, updatePassword, updateProfile,
 } from 'firebase/auth';
@@ -26,7 +26,7 @@ async function perfilSiNuevo(user, acepto = false) {
   if (!snap.exists()) await setDoc(ref, { nombre: user.displayName ?? '', ...correoDe(user), telefono: '', direcciones: [], favoritos: [], creadoEn: serverTimestamp(), ...(acepto && { aceptoPrivacidad: SITIO.versionPrivacidad }) });
 }
 
-// Las reglas solo aceptan el correo de la propia sesión; sin correo (algunas cuentas de Apple), no se guarda.
+// Las reglas solo aceptan el correo de la propia sesión; sin correo, no se guarda.
 const correoDe = (user) => (user.email ? { correo: user.email } : {});
 
 // Perfiles creados antes de guardar el correo: se completa al entrar para que el admin sepa quién es.
@@ -42,13 +42,6 @@ export async function esAdmin(uid) {
 
 export async function entrarGoogle(acepto) {
   const { user } = await signInWithPopup(auth, new GoogleAuthProvider());
-  await perfilSiNuevo(user, acepto);
-}
-
-export async function entrarApple(acepto) {
-  const provider = new OAuthProvider('apple.com');
-  provider.addScope('name');
-  const { user } = await signInWithPopup(auth, provider);
   await perfilSiNuevo(user, acepto);
 }
 

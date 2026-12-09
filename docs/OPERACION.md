@@ -93,7 +93,7 @@ Cuando compres un dominio (por ejemplo `kireitechnology.com`):
 1. Cómpralo donde prefieras (Google Domains ya no existe; sirven Namecheap, Cloudflare o un registrador panameño para `.com.pa`).
 2. Firebase Console > Hosting > **Agregar dominio personalizado**. Firebase te da registros DNS (tipo A y TXT): cópialos en el panel del registrador. El certificado HTTPS se crea solo, en minutos u horas.
 3. Cambia `url` en `src/data/sitio.js` por `https://tudominio.com` (sin `/` al final). Con eso se actualizan la dirección canónica, Open Graph, los datos para Google, el sitemap y robots.txt.
-4. Firebase Console > Authentication > Configuración > **Dominios autorizados**: agrega el dominio (si no, el inicio de sesión con Google y Apple falla ahí).
+4. Firebase Console > Authentication > Configuración > **Dominios autorizados**: agrega el dominio (si no, el inicio de sesión con Google falla ahí).
 5. `npm run build` y `npx firebase-tools deploy --only hosting`.
 6. Search Console: agrega el dominio nuevo como propiedad (mejor de tipo **Dominio**, verificada con un registro TXT en el DNS) y envía otra vez el sitemap. En la propiedad vieja usa **Cambio de dirección**. En Merchant Center cambia la dirección del feed.
 7. Actualiza el enlace en Instagram, WhatsApp Business y Google Business Profile.
@@ -175,7 +175,7 @@ Para recuperar un dato puntual, búscalo en el JSON y vuelve a escribirlo desde 
 | Página en blanco al recargar una ruta como `/producto/x` | Rutas relativas en el build | Confirma la `base` absoluta en `vite.config.js` y vuelve a compilar |
 | GitHub Pages en blanco | Pages sirve el build de Firebase (`/assets/...`) en vez del suyo | Settings > Pages > Source: GitHub Actions, y revisa la pestaña Actions |
 | La consola dice `Refused to load ... Content Security Policy` | Un dominio nuevo no está en la CSP | Agrégalo a `Content-Security-Policy` en `firebase.json` y publica |
-| El inicio con Google o Apple falla en un dominio nuevo | Dominio no autorizado | Firebase Console > Authentication > Configuración > Dominios autorizados |
+| El inicio con Google falla en un dominio nuevo | Dominio no autorizado | Firebase Console > Authentication > Configuración > Dominios autorizados |
 | No se pueden subir fotos | Falta configuración de Cloudinary o el preset cambió | Revisa `VITE_CLOUDINARY_*` en `.env.local` y el preset en Cloudinary |
 | Clientes reportan pedidos que no llegaron | Falló el guardado o no enviaron el WhatsApp | Revisa `/admin > Pedidos`. El cliente ve el número del pedido en la pantalla de éxito |
 

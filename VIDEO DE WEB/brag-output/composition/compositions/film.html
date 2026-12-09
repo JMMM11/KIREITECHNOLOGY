@@ -1,0 +1,280 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0B1F33; font-family: Poppins, sans-serif; color: #fff; }
+    .mundo { position: absolute; inset: 0; opacity: 0; }
+    #mundo-naranja { background: radial-gradient(circle at 50% 42%, #F7A04A 0%, #D0641F 42%, #5A2108 100%); }
+    #mundo-taller { background: radial-gradient(circle at 50% 45%, #163A5E 0%, #0B1F33 45%, #040B14 100%); }
+    #mundo-crema { background: radial-gradient(circle at 50% 40%, #FFFFFF 0%, #F7F5F1 55%, #E9E4DB 100%); }
+    #mundo-azul { opacity: 1; background: radial-gradient(circle at 50% 45%, #17395C 0%, #0B1F33 50%, #06121F 100%); }
+
+    .palabra { position: absolute; left: 0; top: 860px; white-space: nowrap; font-size: 330px; font-weight: 300; letter-spacing: -0.02em; line-height: 1; color: rgba(255,255,255,.08); }
+    #palabra-carrito { color: rgba(11,31,51,.07); }
+
+    .rotulo { position: absolute; left: 150px; right: 150px; top: 300px; text-align: center; }
+    .ceja { font-size: 30px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #F7931E; }
+    .tit { margin-top: 10px; font-size: 84px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; }
+    .tit span { display: inline-block; }
+    .tit .n { color: #F7931E; }
+    .sub { margin-top: 18px; font-size: 36px; font-weight: 400; line-height: 1.3; color: rgba(255,255,255,.86); }
+    #h-compra .tit { color: #0B1F33; }
+    #h-compra .sub { color: #4A4A4A; }
+    #h-aroma .ceja { color: #FFE2B8; }
+    #h-aroma .tit .n { color: #FFE2B8; }
+
+    #telefono { position: absolute; left: 240px; top: 612px; width: 600px; height: 1302px; border-radius: 88px; background: linear-gradient(145deg, #2a2d33, #0b0c0e 40%, #1c1e22); padding: 20px; box-shadow: 0 60px 120px rgba(0,0,0,.45), 0 0 0 2px rgba(255,255,255,.08) inset; transform-origin: 50% 60%; }
+    #pantalla { position: relative; width: 560px; height: 1262px; border-radius: 68px; overflow: hidden; background: #000; }
+    #isla { position: absolute; left: 50%; top: 10px; width: 130px; height: 34px; margin-left: -65px; border-radius: 30px; background: #000; z-index: 20; }
+    #barra { position: absolute; left: 0; top: 0; width: 560px; height: 50px; background: #FFFFFF; z-index: 19; }
+    .panel { position: absolute; left: 0; top: 50px; width: 560px; height: 1212px; }
+    .panel img, .panel video { position: absolute; left: 0; top: 0; width: 560px; height: 1212px; object-fit: cover; }
+
+    #dedo { position: absolute; left: 0; top: 50px; width: 96px; height: 96px; margin: -48px 0 0 -48px; z-index: 15; opacity: 0; }
+    #dedo-punto { position: absolute; inset: 0; border-radius: 50%; background: rgba(255,255,255,.88); box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 0 0 3px rgba(0,0,0,.18); }
+    #dedo-onda { position: absolute; inset: 0; border-radius: 50%; border: 4px solid #fff; opacity: 0; }
+
+    .objeto { position: absolute; width: 400px; filter: drop-shadow(0 40px 50px rgba(0,0,0,.45)); }
+    #obj-audif { left: 0; top: 1060px; }
+    #obj-bocina { left: 700px; top: 1180px; width: 360px; }
+    #obj-rosa { left: -10px; top: 1050px; width: 300px; }
+    #obj-kirei { left: 790px; top: 980px; width: 320px; }
+
+    #pagos { position: absolute; left: 0; right: 0; top: 1420px; display: flex; justify-content: center; gap: 18px; }
+    .chip { display: inline-flex; align-items: center; gap: 12px; height: 92px; padding: 0 34px; border-radius: 999px; background: #fff; color: #0B1F33; font-size: 36px; font-weight: 600; box-shadow: 0 18px 40px rgba(0,0,0,.16); }
+    .chip img { height: 46px; }
+    #chip-yappy { padding: 0 30px; }
+
+    #cierre { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; }
+    #cierre-logo { width: 820px; }
+    #cierre-llamada { margin-top: 90px; font-size: 48px; color: rgba(255,255,255,.88); }
+    #cierre-boton { margin-top: 30px; padding: 30px 64px; border-radius: 999px; background: #F7931E; color: #111; font-size: 64px; font-weight: 600; box-shadow: 0 24px 50px rgba(0,0,0,.35); }
+    #cierre-web { margin-top: 40px; font-size: 34px; color: rgba(255,255,255,.62); }
+  </style>
+  <div id="root" data-composition-id="film" data-width="1080" data-height="1920">
+    <div id="mundo-azul" class="mundo"></div>
+    <div id="mundo-naranja" class="mundo"></div>
+    <div id="mundo-taller" class="mundo"></div>
+    <div id="mundo-crema" class="mundo"></div>
+
+    <div id="palabras" data-layout-allow-overflow data-layout-ignore>
+      <div id="palabra-kirei" class="palabra clip" data-start="0" data-duration="6">KIREI TECHNOLOGY</div>
+      <div id="palabra-tec" class="palabra clip" data-start="6" data-duration="3.5">TECNOLOGÍA</div>
+      <div id="palabra-aroma" class="palabra clip" data-start="9.5" data-duration="4.5">PERFUMES</div>
+      <div id="palabra-anime" class="palabra clip" data-start="14" data-duration="2">ANIME</div>
+      <div id="palabra-taller" class="palabra clip" data-start="16" data-duration="4.5">TALLER KIREI</div>
+      <div id="palabra-carrito" class="palabra clip" data-start="20.5" data-duration="4">CARRITO</div>
+      <div id="palabra-fin" class="palabra clip" data-start="24.5" data-duration="3.5">KIREI</div>
+    </div>
+
+    <div id="h-gancho" class="rotulo clip" data-start="0" data-duration="2.5" data-layout-allow-overlap>
+      <div class="tit"><span id="g1">Tecnología</span><br /><span id="g2">sin</span> <span id="g3" class="n">complicarte.</span></div>
+    </div>
+    <div id="h-inicio" class="rotulo clip" data-start="2.5" data-duration="3.5">
+      <div class="ceja" id="i0">Tienda en línea · Panamá</div>
+      <div class="tit"><span id="i1">Kirei</span> <span id="i2" class="n">Technology</span></div>
+    </div>
+    <div id="h-tec" class="rotulo clip" data-start="6" data-duration="3.5">
+      <div class="ceja" id="t0">Tecnología</div>
+      <div class="tit"><span id="t1">Audífonos,</span> <span id="t2">relojes</span><br /><span id="t3">y</span> <span id="t4" class="n">accesorios.</span></div>
+    </div>
+    <div id="h-aroma" class="rotulo clip" data-start="9.5" data-duration="4.5">
+      <div class="ceja" id="a0">Aroma</div>
+      <div class="tit"><span id="a1">Descubre</span><br /><span id="a2" class="n">tu esencia.</span></div>
+      <div class="sub" id="a3">Lattafa, Ariana Grande, Armaf y más.</div>
+    </div>
+    <div id="h-anime" class="rotulo clip" data-start="14" data-duration="2">
+      <div class="ceja" id="z0">Para los fans</div>
+      <div class="tit"><span id="z1">Zona</span> <span id="z2" class="n">Anime.</span></div>
+    </div>
+    <div id="h-taller" class="rotulo clip" data-start="16" data-duration="4.5">
+      <div class="ceja" id="r0">Reparaciones</div>
+      <div class="tit"><span id="r1">Reparamos</span><br /><span id="r2">tu</span> <span id="r3" class="n">computadora.</span></div>
+      <div class="sub" id="r4">Pantalla, batería, teclado y sistema.</div>
+    </div>
+    <div id="h-compra" class="rotulo clip" data-start="20.5" data-duration="4">
+      <div class="ceja" id="c0">Compra fácil</div>
+      <div class="tit"><span id="c1">Agrégalo</span><br /><span id="c2">y</span> <span id="c3" class="n">paga.</span></div>
+    </div>
+
+    <div id="telefono">
+      <div id="pantalla">
+        <div id="barra"></div>
+        <div id="isla"></div>
+        <div id="pan-inicio" class="panel">
+          <img id="s-inicio1" class="clip" src="assets/inicio-1.jpg" data-start="0" data-duration="6.6" alt="" />
+          <img id="s-inicio2" class="clip" src="assets/inicio-2.jpg" data-start="3.9" data-duration="2.7" alt="" />
+        </div>
+        <div id="pan-tec" class="panel">
+          <img id="s-tec-ini" class="clip" src="assets/tec-ini.jpg" data-start="5.6" data-duration="0.75" alt="" />
+          <video id="s-tec" class="clip" src="assets/tec.mp4" data-start="6.35" data-duration="2.5" muted playsinline></video>
+          <img id="s-tec-fin" class="clip" src="assets/tec-fin.jpg" data-start="8.85" data-duration="1.25" alt="" />
+        </div>
+        <div id="pan-aroma" class="panel">
+          <img id="s-aroma" class="clip" src="assets/aroma.jpg" data-start="9.1" data-duration="1.9" alt="" />
+          <video id="s-musgo" class="clip" src="assets/musgo.mp4" data-start="11" data-duration="1.5" muted playsinline></video>
+          <img id="s-musgo-fin" class="clip" src="assets/musgo-fin.jpg" data-start="12.5" data-duration="2.1" alt="" />
+        </div>
+        <div id="pan-anime" class="panel">
+          <img id="s-anime-ini" class="clip" src="assets/anime-ini.jpg" data-start="13.6" data-duration="0.7" alt="" />
+          <video id="s-anime" class="clip" src="assets/anime.mp4" data-start="14.3" data-duration="1.5" muted playsinline></video>
+          <img id="s-anime-fin" class="clip" src="assets/anime-fin.jpg" data-start="15.8" data-duration="0.8" alt="" />
+        </div>
+        <div id="pan-taller" class="panel">
+          <img id="s-repar" class="clip" src="assets/reparaciones.jpg" data-start="15.6" data-duration="2.4" alt="" />
+        </div>
+        <div id="pan-taller2" class="panel">
+          <img id="s-taller-ini" class="clip" src="assets/taller-ini.jpg" data-start="17.2" data-duration="0.4" alt="" />
+          <video id="s-taller" class="clip" src="assets/taller.mp4" data-start="17.6" data-duration="2" muted playsinline></video>
+          <img id="s-taller-fin" class="clip" src="assets/taller-fin.jpg" data-start="19.6" data-duration="1.1" alt="" />
+        </div>
+        <div id="pan-compra" class="panel">
+          <img id="s-producto" class="clip" src="assets/producto.jpg" data-start="20.1" data-duration="0.95" alt="" />
+          <img id="s-agregado" class="clip" src="assets/producto-agregado.jpg" data-start="21" data-duration="1.55" alt="" />
+          <img id="s-carrito" class="clip" src="assets/carrito.jpg" data-start="22.5" data-duration="2.5" alt="" />
+        </div>
+        <div id="dedo"><div id="dedo-onda"></div><div id="dedo-punto"></div></div>
+      </div>
+    </div>
+
+    <img id="obj-audif" class="objeto clip" src="assets/audifonos-1.webp" data-start="2.5" data-duration="3.6" alt="" />
+    <img id="obj-bocina" class="objeto clip" src="assets/bocinas-1.webp" data-start="2.5" data-duration="3.6" alt="" />
+    <img id="obj-rosa" class="objeto clip" src="assets/frasco-rosa.webp" data-start="9.5" data-duration="4.6" alt="" />
+    <img id="obj-kirei" class="objeto clip" src="assets/frasco-kirei.webp" data-start="9.5" data-duration="4.6" alt="" />
+
+    <div id="pagos" class="clip" data-start="22.6" data-duration="2">
+      <div class="chip" id="chip-yappy"><img src="assets/yappy.png" alt="Yappy" /></div>
+      <div class="chip" id="chip-trans">Transferencia</div>
+      <div class="chip" id="chip-efec">Efectivo</div>
+    </div>
+
+    <div id="cierre" class="clip" data-start="24.4" data-duration="3.6">
+      <img id="cierre-logo" src="assets/kirei-logo-fondo-oscuro.svg" alt="Kirei Technology" />
+      <div id="cierre-llamada">Pide por WhatsApp</div>
+      <div id="cierre-boton">+507 6156-0839</div>
+      <div id="cierre-web">kirie-technology-93481.web.app</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const E = "power3.out";
+
+    // ---- mundos (fondos) ----
+    tl.set(["#mundo-naranja", "#mundo-taller", "#mundo-crema"], { opacity: 0 }, 0);
+    const mundo = (id, a, b, t, d = 0.5) => tl.to(id, { opacity: b, duration: d, ease: "power2.inOut" }, t);
+    mundo("#mundo-naranja", 0, 1, 9.25);
+    mundo("#mundo-naranja", 1, 0, 13.75);
+    mundo("#mundo-taller", 0, 1, 15.75);
+    mundo("#mundo-taller", 1, 0, 20.25);
+    mundo("#mundo-crema", 0, 1, 20.25);
+    mundo("#mundo-crema", 1, 0, 24.25, 0.4);
+
+    // ---- palabras de fondo: entran por un lado y derivan ----
+    [["#palabra-kirei", 0, 6, 1], ["#palabra-tec", 6, 3.5, -1], ["#palabra-aroma", 9.5, 4.5, 1], ["#palabra-anime", 14, 2, -1], ["#palabra-taller", 16, 4.5, 1], ["#palabra-carrito", 20.5, 4, -1], ["#palabra-fin", 24.5, 3.5, 1]].forEach(([id, t, d, s]) => {
+      tl.fromTo(id, { x: s > 0 ? 120 : -1400, opacity: 0 }, { x: s > 0 ? -420 : -860, opacity: 1, duration: d, ease: "power1.out" }, t);
+    });
+
+    // ---- teléfono: cae girando y aterriza en el beat de 1.0 s ----
+    tl.fromTo("#telefono", { y: 1500, rotation: -16, scale: 0.86 }, { y: 0, rotation: 0, scale: 1, duration: 0.95, ease: "power4.out" }, 0.05);
+    // pulso en cada corte: el teléfono "respira" con el bombo
+    [2.5, 6, 9.5, 14, 16, 20.5].forEach((t) => {
+      tl.fromTo("#telefono", { scale: 1 }, { scale: 1.035, duration: 0.12, ease: "power2.out" }, t);
+      tl.to("#telefono", { scale: 1, duration: 0.4, ease: "power2.inOut" }, t + 0.12);
+    });
+    // cierre: se va hacia abajo
+    tl.to("#telefono", { y: 1300, rotation: 10, scale: 0.7, duration: 0.5, ease: "power3.in" }, 24.0);
+
+    // ---- pantallas: navegación tipo app, la nueva entra por la derecha ----
+    const paneles = ["#pan-tec", "#pan-aroma", "#pan-anime", "#pan-taller", "#pan-compra"];
+    tl.set(paneles, { xPercent: 100 }, 0);
+    tl.set("#pan-taller2", { yPercent: 100 }, 0);
+    const empujar = (sale, entra, t) => {
+      tl.fromTo(sale, { xPercent: 0 }, { xPercent: -35, duration: 0.5, ease: "power3.inOut" }, t - 0.25);
+      tl.fromTo(entra, { xPercent: 100 }, { xPercent: 0, duration: 0.5, ease: "power3.inOut" }, t - 0.25);
+    };
+    empujar("#pan-inicio", "#pan-tec", 6);
+    empujar("#pan-tec", "#pan-aroma", 9.5);
+    empujar("#pan-aroma", "#pan-anime", 14);
+    empujar("#pan-anime", "#pan-taller", 16);
+    // dentro de reparaciones se baja hasta el taller 3D
+    tl.fromTo("#pan-taller", { yPercent: 0 }, { yPercent: -60, duration: 0.55, ease: "power3.inOut" }, 17.15);
+    tl.fromTo("#pan-taller2", { yPercent: 100 }, { yPercent: 0, duration: 0.55, ease: "power3.inOut" }, 17.15);
+    tl.fromTo("#pan-taller2", { xPercent: 0 }, { xPercent: -35, duration: 0.5, ease: "power3.inOut" }, 20.25);
+    tl.fromTo("#pan-compra", { xPercent: 100 }, { xPercent: 0, duration: 0.5, ease: "power3.inOut" }, 20.25);
+    tl.set("#barra", { backgroundColor: "#FFFFFF" }, 0);
+    tl.to("#barra", { backgroundColor: "#0B1F33", duration: 0.4 }, 17.2);
+    tl.to("#barra", { backgroundColor: "#FFFFFF", duration: 0.4 }, 20.25);
+    // carrusel real de la portada
+    tl.fromTo("#s-inicio2", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 4.0);
+
+    // ---- el dedo ----
+    const dedo = "#dedo";
+    // catálogo: el dedo arrastra hacia arriba y la página baja
+    tl.fromTo(dedo, { x: 300, y: 980, opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.15, ease: E }, 6.2);
+    tl.fromTo(dedo, { y: 980 }, { y: 420, duration: 2.5, ease: "power3.inOut" }, 6.35);
+    tl.to(dedo, { opacity: 0, duration: 0.2 }, 8.85);
+    // aroma: el dedo cruza el tronco y aparece el musgo (mismo recorrido que la captura)
+    tl.fromTo(dedo, { x: -30, y: 687, opacity: 0, scale: 1 }, { opacity: 1, duration: 0.12 }, 10.9);
+    tl.fromTo(dedo, { x: -30 }, { x: 590, duration: 1.13, ease: "none" }, 11.0);
+    tl.fromTo(dedo, { y: 687 }, { y: 655, duration: 0.565, ease: "sine.out" }, 11.0);
+    tl.to(dedo, { y: 687, duration: 0.565, ease: "sine.in" }, 11.565);
+    tl.to(dedo, { opacity: 0, duration: 0.15 }, 12.13);
+    // compra: toque en "Agregar al carrito" y luego en "Ir a pagar"
+    tl.fromTo(dedo, { x: 360, y: 1180, opacity: 0, scale: 1 }, { x: 280, y: 1044, opacity: 1, duration: 0.3, ease: E }, 20.58);
+    tl.fromTo("#dedo-punto", { scale: 1 }, { scale: 0.82, duration: 0.08, ease: "power2.in" }, 20.88);
+    tl.to("#dedo-punto", { scale: 1, duration: 0.2, ease: E }, 20.96);
+    tl.fromTo("#dedo-onda", { scale: 1, opacity: 0.9 }, { scale: 2.4, opacity: 0, duration: 0.5, ease: E }, 20.9);
+    tl.to(dedo, { y: 1055, duration: 0.3, ease: "power2.inOut" }, 21.8);
+    tl.fromTo("#dedo-punto", { scale: 1 }, { scale: 0.82, duration: 0.08, ease: "power2.in" }, 22.38);
+    tl.to("#dedo-punto", { scale: 1, duration: 0.2, ease: E }, 22.46);
+    tl.fromTo("#dedo-onda", { scale: 1, opacity: 0.9 }, { scale: 2.4, opacity: 0, duration: 0.5, ease: E }, 22.4);
+    tl.to(dedo, { opacity: 0, y: 1120, duration: 0.25 }, 22.7);
+
+    // ---- objetos que salen del teléfono ----
+    tl.fromTo("#obj-audif", { x: 330, y: 0, scale: 0.3, rotation: 20, opacity: 0 }, { x: 0, y: 0, scale: 1, rotation: -8, opacity: 1, duration: 0.7, ease: "back.out(1.4)" }, 2.55);
+    tl.fromTo("#obj-bocina", { x: -340, y: -60, scale: 0.3, rotation: -20, opacity: 0 }, { x: 0, y: 0, scale: 1, rotation: 6, opacity: 1, duration: 0.7, ease: "back.out(1.4)" }, 2.68);
+    tl.fromTo("#obj-audif", { y: 0 }, { y: -26, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 3.25);
+    tl.fromTo("#obj-bocina", { y: 0 }, { y: 22, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 3.38);
+    tl.to("#obj-audif", { x: -700, rotation: -30, duration: 0.45, ease: "power3.in" }, 5.65);
+    tl.to("#obj-bocina", { x: 700, rotation: 30, duration: 0.45, ease: "power3.in" }, 5.65);
+    tl.fromTo("#obj-rosa", { y: 700, rotation: -25, opacity: 0 }, { y: 0, rotation: -7, opacity: 1, duration: 0.8, ease: "power4.out" }, 9.6);
+    tl.fromTo("#obj-kirei", { y: 800, rotation: 25, opacity: 0 }, { y: 0, rotation: 8, opacity: 1, duration: 0.8, ease: "power4.out" }, 9.72);
+    tl.fromTo("#obj-rosa", { y: 0 }, { y: -20, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 10.4);
+    tl.fromTo("#obj-kirei", { y: 0 }, { y: 18, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 10.52);
+    tl.to("#obj-rosa", { y: 900, rotation: -30, duration: 0.45, ease: "power3.in" }, 13.6);
+    tl.to("#obj-kirei", { y: 900, rotation: 30, duration: 0.45, ease: "power3.in" }, 13.6);
+
+    // ---- insignias de pago ----
+    [["#chip-yappy", 22.65], ["#chip-trans", 22.75], ["#chip-efec", 22.83]].forEach(([id, t]) => {
+      tl.fromTo(id, { y: 60, scale: 0.6, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2)" }, t);
+    });
+    tl.to("#pagos", { opacity: 0, y: 40, duration: 0.3, ease: "power2.in" }, 24.1);
+
+    // ---- rótulos: entra el principal, lo sigue el resto; salen juntos antes del corte ----
+    const entra = (ids, t, pasos) => ids.forEach((id, k) => tl.fromTo(id, { y: k === 0 ? 0 : 70, opacity: 0 }, { y: 0, opacity: 1, duration: k === 0 ? 0.35 : 0.55, ease: E }, t + pasos[k]));
+    const sale = (sel, t) => tl.to(sel, { y: -40, opacity: 0, duration: 0.22, ease: "power2.in" }, t);
+    tl.fromTo("#g1", { scale: 1.18, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.9, ease: "power4.out" }, 0);
+    tl.fromTo("#g2", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, 0.95);
+    tl.fromTo("#g3", { y: 80, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.6)" }, 1.05);
+    sale("#h-gancho .tit", 2.28);
+    entra(["#i0", "#i1", "#i2"], 2.5, [0, 0.08, 0.2]);
+    sale("#h-inicio > *", 5.78);
+    entra(["#t0", "#t1", "#t2", "#t3", "#t4"], 6, [0, 0.1, 0.22, 0.3, 0.36]);
+    sale("#h-tec > *", 9.28);
+    entra(["#a0", "#a1", "#a2", "#a3"], 9.5, [0, 0.12, 0.3, 0.55]);
+    sale("#h-aroma > *", 13.78);
+    entra(["#z0", "#z1", "#z2"], 14, [0, 0.06, 0.16]);
+    sale("#h-anime > *", 15.78);
+    entra(["#r0", "#r1", "#r2", "#r3", "#r4"], 16, [0, 0.1, 0.24, 0.3, 0.6]);
+    sale("#h-taller > *", 20.28);
+    entra(["#c0", "#c1", "#c2", "#c3"], 20.5, [0, 0.1, 0.24, 0.3]);
+    sale("#h-compra > *", 24.2);
+
+    // ---- cierre: el logo cae con el golpe de 24.5 s ----
+    tl.fromTo("#cierre-logo", { scale: 1.5, opacity: 0, y: -40 }, { scale: 1, opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.5)" }, 24.45);
+    tl.fromTo("#cierre-llamada", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, 25.0);
+    tl.fromTo("#cierre-boton", { y: 50, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.7)" }, 25.12);
+    tl.fromTo("#cierre-web", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 25.45);
+    tl.fromTo("#cierre-boton", { scale: 1 }, { scale: 1.05, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, 26.5);
+
+    window.__timelines["film"] = tl;
+  </script>
+</template>

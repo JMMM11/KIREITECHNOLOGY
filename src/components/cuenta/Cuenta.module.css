@@ -24,7 +24,7 @@
 .listo { display: flex; align-items: center; gap: 8px; font-size: var(--t-chico); font-weight: 600; color: var(--efectivo-fg); }
 .socialSep { display: flex; align-items: center; gap: 16px; color: var(--texto-suave); font-size: var(--t-chico); }
 .socialSep::before, .socialSep::after { content: ''; flex: 1; height: 1px; background: var(--borde); }
-.socialBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.socialBtns { display: grid; grid-template-columns: 1fr; gap: 8px; }
 .socialBtn { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; }
 
 /* Comprobante estilo ticket de caja */

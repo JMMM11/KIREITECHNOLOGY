@@ -14,3 +14,11 @@ _sentry/
 dist/
 respaldos/
 .firebase/
+
+# Video de la web: solo se sube el MP4 y las fuentes del proyecto
+VIDEO DE WEB/proyecto/.hyperframes/
+VIDEO DE WEB/proyecto/renders/
+VIDEO DE WEB/proyecto/node_modules/
+VIDEO DE WEB/brag-output/work/
+VIDEO DE WEB/brag-output/composition/.hyperframes/
+VIDEO DE WEB/brag-output/composition/renders/

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0B1F33; }
+      #root { width: 100%; height: 100%; position: relative; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.0" data-width="1920" data-height="1080">
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="0" data-duration="2.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="inicio" data-composition-id="inicio" data-composition-src="compositions/inicio.html" data-start="2.4" data-duration="4.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="tecnologia" data-composition-id="tecnologia" data-composition-src="compositions/tecnologia.html" data-start="6.4" data-duration="4.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="aroma" data-composition-id="aroma" data-composition-src="compositions/aroma.html" data-start="10.4" data-duration="4.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="anime" data-composition-id="anime" data-composition-src="compositions/anime.html" data-start="14.8" data-duration="3.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="taller" data-composition-id="taller" data-composition-src="compositions/taller.html" data-start="17.8" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="cierre" data-composition-id="cierre" data-composition-src="compositions/cierre.html" data-start="21.4" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="sfx-corte-1" class="clip" src="assets/sfx/whoosh.mp3" data-start="2.28" data-duration="0.57" data-track-index="2" data-volume="0.55"></audio>
+      <audio id="sfx-corte-2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="6.28" data-duration="0.57" data-track-index="2" data-volume="0.55"></audio>
+      <audio id="sfx-corte-3" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="10.28" data-duration="1.2" data-track-index="2" data-volume="0.55"></audio>
+      <audio id="sfx-corte-4" class="clip" src="assets/sfx/whoosh.mp3" data-start="14.68" data-duration="0.57" data-track-index="2" data-volume="0.55"></audio>
+      <audio id="sfx-corte-5" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="17.68" data-duration="0.57" data-track-index="2" data-volume="0.55"></audio>
+      <audio id="sfx-riser" class="clip" src="assets/sfx/riser.mp3" data-media-start="8.4" data-start="19.8" data-duration="1.6" data-track-index="3" data-volume="0.5" data-fade-in="0.4"></audio>
+      <audio id="sfx-golpe" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="21.53" data-duration="2" data-track-index="2" data-volume="0.8"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

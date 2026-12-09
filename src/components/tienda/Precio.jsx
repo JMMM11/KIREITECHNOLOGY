@@ -8,7 +8,7 @@ export default function Precio({ producto, grande = false, desde = false }) {
   if (precio == null && producto.categoriaId === 'aroma') return null;   // los perfumes se muestran de exhibición, sin precio
   return (
     <p className={`${s.precio} ${grande ? s.grande : ''}`}>
-      <span className={precio == null ? s.pendiente : ''}>{precio == null ? 'Precio [pendiente]' : `${desde ? 'Desde ' : ''}${formatoPrecio(precio)}`}</span>
+      <span className={precio == null ? s.pendiente : ''}>{precio == null ? 'Consultar precio' : `${desde ? 'Desde ' : ''}${formatoPrecio(precio)}`}</span>
       {descuento > 0 && (
         <>
           <del className={s.antes}><span className="sr-only">Antes </span>{formatoPrecio(antes)}</del>

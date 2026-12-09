@@ -10,7 +10,7 @@ import s from './HeroKirei.module.css';
 
 const RUTA = import.meta.env.BASE_URL;
 const DIAPOS = INICIO.hero.map((d) => ({ ...d, ...PIEZAS[d.piezas] }));
-const ESPERA = 7000;   // ms entre diapositivas (igual que la barra de progreso del CSS)
+const ESPERA = 4000;   // ms entre diapositivas: la entrada dura ~1 s y quedan ~3 s para verla
 const dos = (n) => String(n).padStart(2, '0');
 // Chispas que suben detrás del producto: posición x (%), retraso y duración (s) fijos para que no cambien en cada render.
 const CHISPAS = [[8, 0, 9], [18, 3.2, 11], [27, 6.1, 8], [36, 1.4, 12], [44, 4.8, 10], [52, 7.5, 9], [60, 2.3, 11], [68, 5.6, 8], [76, 0.8, 12], [85, 3.9, 10], [92, 6.8, 9], [48, 9, 13]];
