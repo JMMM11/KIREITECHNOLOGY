@@ -1,6 +1,6 @@
 # Guion del video de lanzamiento: Kirei Technology
 
-- **Archivo:** `brag.mp4`, en esta misma carpeta
+- **Archivo:** `VIDEO DE WEB/brag-output/brag.mp4`
 - **Formato:** vertical 1080x1920 (para celular), 30 fps, 28 segundos
 - **Voz:** femenina en español (Kokoro, voz `ef_dora`)
 - **Música:** propia, a 120 BPM. Cada corte de escena cae en un beat.
@@ -47,12 +47,12 @@ Kokoro lee en español, así que algunas palabras se escribieron como suenan. **
 
 > Tecnología, perfumes, zona anime y reparación de computadoras, todo en una sola tienda en línea de Panamá. Pide desde tu celular y paga con Yappy, transferencia o efectivo. Escríbenos por WhatsApp: +507 6156-0839.
 
-## Archivos de esta carpeta
+## Archivos del video (en `VIDEO DE WEB/brag-output/`)
 
 | Archivo | Qué es |
 |---|---|
 | `brag.mp4` | El video final |
 | `brag.jpg` | La portada (escena "Kirei Technology" con los productos flotando) |
 | `share-copy.txt` | El texto para publicar |
-| `brag-plan.md` | El plan creativo |
+| `docs/video/PLAN.md` | El plan creativo |
 | `composition/` | El proyecto editable del video (HyperFrames) |

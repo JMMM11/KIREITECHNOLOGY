@@ -44,7 +44,7 @@ Leer `README.md`, `docs/OPERACION.md`, `SECURITY.md`, `firestore.rules` y `.gith
 - `public/`: archivos servidos tal cual: `marca/` (logos), `fuentes/` (Poppins), `og-kirei.jpg` (imagen al compartir).
 - `scripts/`: `compilar.mjs` (build + sitemap + feed), `fotos-web.py`, `og/` (plantilla y generador de la imagen OG), `respaldo.mjs`, `modelo3d/`.
 - `tests/`: `*.test.js` (lógica, `npm test`), `reglas/` (firestore.rules en emulador), `e2e/` (Playwright), `carga/`.
-- `docs/`: `OPERACION.md` (publicar, llaves, día a día), `ARQUITECTURA.md`, `SEGURIDAD.md`, `ESTADOS.md`, `AUDITORIA.md`, `capturas/` (las del README).
+- `docs/`: todos los documentos (`KIREI.md`, `PENDIENTES.md`, `TRASPASO.md`, `video/`), `OPERACION.md` (publicar, llaves, día a día), `ARQUITECTURA.md`, `SEGURIDAD.md`, `ESTADOS.md`, `AUDITORIA.md`, `capturas/` (las del README).
 - `firestore.rules`: toda la seguridad. `firebase.json`: hosting y cabeceras.
 
 ## Catálogo y fotos (cómo se cambia)
@@ -81,7 +81,7 @@ Leer `README.md`, `docs/OPERACION.md`, `SECURITY.md`, `firestore.rules` y `.gith
 
 ## Pendientes del dueño
 
-Paso a paso de todo lo manual (dónde entrar y qué tocar): `PENDIENTES.md`. Mantenerlo al día y darle al dueño en el chat cualquier tarea nueva.
+Paso a paso de todo lo manual (dónde entrar y qué tocar): `docs/PENDIENTES.md`. Mantenerlo al día y darle al dueño en el chat cualquier tarea nueva.
 
 Urgente:
 - Cambiar la contraseña del admin (quedó escrita en un chat). Firebase > Authentication.

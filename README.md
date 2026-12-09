@@ -33,4 +33,4 @@ Sitio: https://kirie-technology-93481.web.app
 | Logos | [`public/marca/`](public/marca/) (fondo claro, fondo oscuro, ícono) |
 | Presentación de marca | [`Kirei-Technology-Branding.pptx`](Kirei-Technology-Branding.pptx) |
 
-Guía técnica, comandos y pendientes: [`KIREI.md`](KIREI.md) y [`docs/`](docs/).
+Guía técnica, comandos y pendientes: [`docs/KIREI.md`](docs/KIREI.md) y la carpeta [`docs/`](docs/), donde están todos los documentos.

@@ -1,6 +1,6 @@
 # Traspaso de sesión (7 dic 2026)
 
-Para la próxima sesión de Claude: leer este archivo y `KIREI.md` (contexto completo del proyecto), mirar los archivos de la sección 3 y seguir desde la sección 6.
+Para la próxima sesión de Claude: leer este archivo y `docs/KIREI.md` (contexto completo del proyecto), mirar los archivos de la sección 3 y seguir desde la sección 6.
 
 ## 1. Objetivo
 
@@ -123,7 +123,7 @@ Borrados:
 - Productos sin precio muestran "Consultar precio" (antes "Precio [pendiente]").
 - Contacto y Reparaciones: sin correo de la tienda no se muestra la tarjeta, la línea ni el botón "Enviar cita por correo". Aparecen solos cuando el dueño pone el correo en Configuración.
 - Video promocional: `VIDEO DE WEB/Kirei-Technology-web.mp4` (25 s, 1920x1080, capturas reales de la web). Se edita en `VIDEO DE WEB/proyecto` con HyperFrames (`render` vuelve a sacar el MP4). Sin música hasta iniciar sesión en HeyGen.
-- Video de lanzamiento vertical: `VIDEO DE WEB/brag-output/brag.mp4` (28 s, 1080x1920). La web real en móvil dentro de un teléfono, narración en español con Kokoro (voz femenina ef_dora, en local; "Technology" escrito "Teknóloyi" para que suene con K) y música propia a 120 BPM (`work/musica.py`, no se sube). Plan en `brag-plan.md`, texto para publicar en `share-copy.txt`, fuente editable en `composition/`.
+- Video de lanzamiento vertical: `VIDEO DE WEB/brag-output/brag.mp4` (28 s, 1080x1920). La web real en móvil dentro de un teléfono, narración en español con Kokoro (voz femenina ef_dora, en local; "Technology" escrito "Teknóloyi" para que suene con K) y música propia a 120 BPM (`work/musica.py`, no se sube). Plan y guion en `docs/video/` (`PLAN.md`, `GUION.md`), texto para publicar en `VIDEO DE WEB/brag-output/share-copy.txt`, fuente editable en `composition/`.
 - Cuenta: se quitó el botón de Apple (pide Apple Developer de pago). Queda correo y Google. Google falla en la web publicada hasta que el dueño ponga `VITE_FIREBASE_AUTH_DOMAIN` (PENDIENTES 1 y 1.1).
 - Las páginas legales siguen diciendo [pendiente] a propósito hasta que el dueño ponga RUC, DV, responsable y correo.
 
