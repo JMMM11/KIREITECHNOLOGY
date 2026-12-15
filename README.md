@@ -11,9 +11,17 @@ Sitio: https://kirie-technology-93481.web.app
 | --- | --- | --- |
 | ![Catálogo](docs/capturas/catalogo.jpg) | ![Producto](docs/capturas/producto.jpg) | ![Vista en celular](docs/capturas/movil.jpg) |
 
-| Anime | Aroma | Reparaciones |
-| --- | --- | --- |
-| ![Anime](docs/capturas/anime.jpg) | ![Aroma](docs/capturas/aroma.jpg) | ![Reparaciones](docs/capturas/reparaciones.jpg) |
+| Anime | Aroma |
+| --- | --- |
+| ![Anime](docs/capturas/anime.jpg) | ![Aroma](docs/capturas/aroma.jpg) |
+
+## Reparaciones
+
+Servicios profesionales de reparación de computadoras en Panamá.
+
+| Reparación de Computadoras | Actualización de Sistema |
+| --- | --- |
+| ![Reparación](reparaciones/web/reparación.jpeg) | ![Sistema Operativo](reparaciones/web/sistema%20operativo.jpeg) |
 
 ## Branding
 
