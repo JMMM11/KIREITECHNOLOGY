@@ -46,7 +46,7 @@ Cambiar la portada de los "teléfonos 3D" (al dueño le parecía complicada) por
   - Frascos: el de Kirei (ámbar) y uno redondo rosado, los dos con etiqueta Kirei (el dueño: "no tiene sentido q uno si tenga y otro no").
   - Sin pasar el mouse no hay musgo; tampoco pasada automática al cargar (lo pidió el dueño).
   - Se quitaron de la portada "Una primera impresión inesperada.", "Perfumería Kirei" y el enlace "Pedidos: ..." (el dueño: "eso está de más").
-  - El dueño dejó en la raíz otro tronco plano (con y sin luz naranja); se movió a `Productos/hero aroma/tronco-plano*.webp`, sin usar.
+  - El dueño dejó en la raíz otro tronco plano (con y sin luz naranja); se movió a `Productos/hero aroma/` sin usar y se borró el 14 dic 2026.
   - `PLanta.zip` se borró.
   - En pantallas anchas la escena se limita por el alto de la pantalla (si no, los frascos se cortaban arriba). En iPhone los frascos salían borrosos: Safari no mezcla el `blur` de la entrada con el `drop-shadow`; las entradas ya no usan blur.
 - **Pendientes del dueño:** se reordenaron en `KIREI.md`. Merchant Center, el asesor legal, los trámites y la ubicación quedaron como decididos o fuera de la lista.
@@ -158,3 +158,10 @@ Borrados:
 5. Pendientes generales del dueño: ver "Pendientes del dueño" en `KIREI.md`.
    - Decidido (8 dic 2026): los productos de personajes se quedan en el feed y en el hero; no volver a preguntar.
    - Responsable, RUC, DV y correo: el dueño ya sabe que los tiene pendientes. Se llenan en `/admin > Configuración`.
+
+## 14 dic 2026
+
+- Publicación caída desde el 13 dic: Firebase Hosting sin espacio (plan Spark, 10 GB). Cada publicación pesa ~368 MB (originales PNG de Productos/) y se publica a diario; Firebase guardaba todas las versiones. Arreglo del dueño: Hosting > Configuración de almacenamiento de actualizaciones > 3 versiones. No se quitaron las PNG del build: el feed de Google y og:image apuntan a ellas.
+- Reparaciones: los flyers del dueño son la foto de cada pestaña (`reparaciones/flyer-reparacion.jpg`, `flyer-sistema.jpg`), enteros sobre marino (`entera: true` en `servicios.js`). Al de reparación se le quitó la franja de abajo (otro teléfono y dirección en Montelimar).
+- README: portada nueva (`docs/capturas/portada.jpg`, fuente en `docs/capturas/fuente/portada.html`) y capturas actuales.
+- Pagos investigados (no implementado): Stripe no opera en Panamá; PayPal Business sí (~5.4% + fijo); Yappy tiene botón de pago para comercios vía Banco General (comisión no publicada).

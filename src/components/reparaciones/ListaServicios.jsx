@@ -58,10 +58,10 @@ export default function ListaServicios({ onElegir }) {
         </p>
 
         <div className={s.cuerpo}>
-        <div className={s.fotoServicio} aria-hidden="true">
+        <div className={`${s.fotoServicio} ${foto.entera ? s.fotoEntera : ''}`} aria-hidden={foto.alt ? undefined : true}>
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div key={foto.src} className={s.fotoCapa} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-              <Foto foto={foto} sizes="(min-width: 900px) 40vw, 90vw" />
+              <Foto foto={foto} alt={foto.alt} sizes="(min-width: 900px) 40vw, 90vw" />
             </motion.div>
           </AnimatePresence>
         </div>
