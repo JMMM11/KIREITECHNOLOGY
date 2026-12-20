@@ -156,6 +156,15 @@ Para editar un producto:
    - Tiene datos de clientes: nunca la subas a GitHub ni la compartas.
 7. Borra de Drive los respaldos de más de 3 meses.
 
+## 9.1 Pago con tarjeta (cuando llame Banco General)
+El código ya está, apagado. Los pasos completos están en [PAGOS-TARJETA.md](PAGOS-TARJETA.md):
+- [ ] Crear cuenta gratis en Cloudflare y hacer `npx wrangler login` dentro de `pagos`.
+- [ ] Pedir a Banco General el Botón de Pago con Secure Acceptance Hosted Checkout, acceso de pruebas, 3-D Secure y USD. Preguntar la comisión.
+- [ ] Crear el perfil en el Business Center y cargar las claves con `npx wrangler secret put` (nunca en el chat).
+- [ ] Poner el Profile ID en `pagos/wrangler.toml` y `npx wrangler deploy`.
+- [ ] Crear en GitHub la variable `VITE_PAGOS_URL` y volver a publicar.
+- [ ] Probar con tarjetas de prueba; luego pasar a producción.
+
 ## 10. Puede esperar
 
 ### 10.1 Datos bancarios (para pagos por transferencia)

@@ -22,3 +22,8 @@ VIDEO DE WEB/proyecto/node_modules/
 VIDEO DE WEB/brag-output/work/
 VIDEO DE WEB/brag-output/composition/.hyperframes/
 VIDEO DE WEB/brag-output/composition/renders/
+
+# Servidor de pagos: estado local de wrangler y la llave de la cuenta de servicio
+pagos/.wrangler/
+pagos/llave.json
+pagos/.dev.vars

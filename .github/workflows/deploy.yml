@@ -6,7 +6,7 @@
 #   Secret   FIREBASE_SERVICE_ACCOUNT  JSON de la cuenta de servicio de Firebase (firebase-adminsdk-fbsvc) (nunca en el repo).
 #   Variables VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID, VITE_FIREBASE_APP_ID,
 #             VITE_CLOUDINARY_CLOUD_NAME, VITE_CLOUDINARY_UPLOAD_PRESET y, opcionales, VITE_SENTRY_DSN y
-#             VITE_CF_ANALYTICS_TOKEN. Son datos públicos de la web: la seguridad está en firestore.rules.
+#             VITE_CF_ANALYTICS_TOKEN y VITE_PAGOS_URL (servidor de pagos con tarjeta, docs/PAGOS-TARJETA.md). Son datos públicos de la web: la seguridad está en firestore.rules.
 name: Publicar
 
 on:
@@ -82,6 +82,7 @@ jobs:
           VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}
           VITE_SENTRY_ENTORNO: production
           VITE_CF_ANALYTICS_TOKEN: ${{ vars.VITE_CF_ANALYTICS_TOKEN }}
+          VITE_PAGOS_URL: ${{ vars.VITE_PAGOS_URL }}
 
       # La llave vive solo en el disco temporal de esta máquina, que GitHub borra al terminar.
       - name: Publicar web y reglas en Firebase

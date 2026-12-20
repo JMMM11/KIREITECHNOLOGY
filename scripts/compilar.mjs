@@ -105,6 +105,7 @@ Allow: /
 Disallow: /admin
 Disallow: /cuenta
 Disallow: /checkout
+Disallow: /pago
 Disallow: /carrito
 Disallow: /buscar
 

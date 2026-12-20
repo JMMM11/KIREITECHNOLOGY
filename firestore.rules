@@ -186,7 +186,7 @@ service cloud.firestore {
         && d.creadoEn == request.time
         && clienteValido(d.cliente)
         && d.entrega in ['retiro', 'punto_encuentro', 'domicilio']
-        && d.pago in ['linea', 'transferencia', 'contra_entrega']
+        && d.pago in ['linea', 'transferencia', 'contra_entrega', 'tarjeta']
         && (d.entrega == 'domicilio' ? d.cliente.direccion.size() >= 1 : d.cliente.direccion == '')
         && texto(d.nota, 0, 500)
         && facturaValida(d.factura)

@@ -1,6 +1,9 @@
 // Textos de cada sección. Los componentes no escriben copy a mano.
 import { formatoPrecio } from '../lib/formatoPrecio.js';
 import { SITIO, TARIFAS } from './sitio.js';
+import { conTarjeta } from '../services/pagos.js';
+
+const TARJETA = 'Tarjeta de crédito o débito: pagas en la página segura de Banco General al terminar el pedido. Tu tarjeta no pasa por nuestra web y el pedido queda pagado en cuanto el banco lo aprueba.';
 
 export const INICIO = {
   // Carrusel de la portada: un producto por diapositiva, recortado en piezas que flotan sobre un podio,
@@ -73,9 +76,11 @@ export const AYUDA = [
     ],
   },
   {
-    id: 'pagos', titulo: 'Pagos', resumen: `${SITIO.pagoEnLinea} o efectivo`,
+    id: 'pagos', titulo: 'Pagos', resumen: conTarjeta ? `${SITIO.pagoEnLinea}, tarjeta, transferencia o efectivo` : `${SITIO.pagoEnLinea}, transferencia o efectivo`,
     parrafos: [
       `Pago con ${SITIO.pagoEnLinea}: búscanos como ${SITIO.yappy} y envíanos el comprobante por WhatsApp.`,
+      ...(conTarjeta ? [TARJETA] : []),
+      'Transferencia bancaria: los datos de la cuenta aparecen al elegirla en el checkout. Envía el comprobante por WhatsApp.',
       `Contra entrega: en pedidos desde ${formatoPrecio(TARIFAS.contraEntregaMinimo)}, con un cargo de ${formatoPrecio(TARIFAS.contraEntregaCargo)}.`,
       'No guardamos datos de pago.',
     ],
@@ -186,6 +191,7 @@ export const LEGAL = [
       'Aceptamos los siguientes métodos de pago:',
       [
         `Yappy (pago móvil): al usuario ${SITIO.yappy}. Envía el comprobante por WhatsApp.`,
+        ...(conTarjeta ? [`${TARJETA}`] : []),
         'Transferencia bancaria: los datos de la cuenta se muestran al elegir este pago en el checkout. Envía el comprobante por WhatsApp; el pedido queda pendiente de pago hasta que lo verifiquemos.',
         `Contra entrega: disponible en pedidos desde ${formatoPrecio(TARIFAS.contraEntregaMinimo)}, con un cargo adicional de ${formatoPrecio(TARIFAS.contraEntregaCargo)}. Solo para entregas dentro de Panamá.`,
         'Productos por pedido (los que no tenemos en existencia): se reservan con un abono del 50% y llegan en 15 días, sin contar fines de semana. El saldo se paga al entregar el producto. Si el producto no llega en ese plazo, se devuelve el abono completo.',

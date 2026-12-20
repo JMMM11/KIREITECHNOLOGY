@@ -12,6 +12,7 @@ import { calcularTotales } from '../lib/totales.js';
 import { formatoPrecio } from '../lib/formatoPrecio.js';
 import { errores, validarCorreo, validarNombre, validarRequerido, validarTelefono } from '../lib/validacion.js';
 import { crearPedido } from '../services/tienda.js';
+import { conTarjeta, irAPagar } from '../services/pagos.js';
 import { useCarrito } from '../context/CarritoContext.jsx';
 import { useCuenta } from '../context/CuentaContext.jsx';
 import { useDatos } from '../context/DatosContext.jsx';
@@ -99,7 +100,9 @@ export default function Checkout() {
   }, [usuario, perfil]);
 
   const totales = useMemo(() => calcularTotales(lineas, f.entrega, f.pago, TARIFAS), [lineas, f.entrega, f.pago]);
-  const pago = !totales.contraEntregaPermitida && f.pago === 'contra_entrega' ? 'linea' : f.pago;
+  // Con tarjeta el total tiene que estar cerrado: si el envío se confirma después, no se puede cobrar por adelantado.
+  const tarjetaPosible = conTarjeta && conFirebase && !totales.envioPorConfirmar;
+  const pago = (!totales.contraEntregaPermitida && f.pago === 'contra_entrega') || (!tarjetaPosible && f.pago === 'tarjeta') ? 'linea' : f.pago;
   const t = pago === f.pago ? totales : calcularTotales(lineas, f.entrega, pago, TARIFAS);
 
   const cambiar = (campo) => (e) => {
@@ -140,6 +143,14 @@ export default function Checkout() {
         items: lineas.map((l) => ({ productoId: l.productoId, variante: l.variante, vi: l.vi, varianteNombre: l.varianteNombre, nombre: l.nombre, precioCentavos: l.precio, cantidad: l.cantidad, foto: l.foto ?? null })),
       });
       const enlace = `https://wa.me/${SITIO.whatsapp}?text=${encodeURIComponent(mensajeWhatsApp(pedido, f))}`;
+      if (pedido.pago === 'tarjeta') {
+        // El pedido ya está guardado: se va a la página del banco. Si no abre, queda pendiente y se paga por WhatsApp.
+        vaciar();
+        try { await irAPagar(pedido.id); return; } catch {
+          setEnvio({ estado: 'exito', pedido: { ...pedido, totales: totalesDe(pedido) }, enlace, error: 'No se pudo abrir el pago con tarjeta.' });
+          return;
+        }
+      }
       window.open(enlace, '_blank', 'noopener');
       setEnvio({ estado: 'exito', pedido: { ...pedido, totales: totalesDe(pedido) }, enlace, error: '' });
       vaciar();
@@ -163,7 +174,7 @@ export default function Checkout() {
         </motion.span>
         <h1 className="display">Pedido {p.id} recibido.</h1>
         <Badge estado={p.estado} />
-        <p className="sub">Abrimos WhatsApp con tu pedido. Envía el mensaje y te confirmamos el total de {formatoPrecio(p.totales.total)} y el pago.</p>
+        {p.pago !== 'tarjeta' && <p className="sub">Abrimos WhatsApp con tu pedido. Envía el mensaje y te confirmamos el total de {formatoPrecio(p.totales.total)} y el pago.</p>}
         {p.pago === 'transferencia' && (
           <div className={s.instrucciones}>
             <p><strong>Pago por transferencia:</strong> transfiere {formatoPrecio(p.totales.total)} y envíanos el comprobante por WhatsApp con el número {p.id}. Tu pedido queda pendiente de pago hasta que lo verifiquemos.</p>
@@ -171,6 +182,12 @@ export default function Checkout() {
           </div>
         )}
         {p.pago === 'linea' && <p className="suave">Paga con Yappy a {SITIO.yappy} y envíanos el comprobante por WhatsApp con el número {p.id}.</p>}
+        {p.pago === 'tarjeta' && (
+          <div className={s.instrucciones} role="alert">
+            <p><strong>{envio.error}</strong> Tu pedido {p.id} quedó guardado y pendiente de pago.</p>
+            <button type="button" className="btn btn-accion" onClick={() => irAPagar(p.id).catch(() => {})}>Intentar pagar otra vez</button>
+          </div>
+        )}
         <div className={s.exitoAcciones}>
           <a className="btn btn-accion" href={envio.enlace} target="_blank" rel="noopener noreferrer">Abrir WhatsApp otra vez</a>
           {usuario
@@ -188,7 +205,7 @@ export default function Checkout() {
     return (<><CabeceraPagina titulo="Checkout." /><div className="contenedor"><CarritoVacio /></div></>);
   }
 
-  const etiquetaFinal = `Enviar pedido de ${formatoPrecio(t.total)} por WhatsApp`;
+  const etiquetaFinal = pago === 'tarjeta' ? `Pagar ${formatoPrecio(t.total)} con tarjeta` : `Enviar pedido de ${formatoPrecio(t.total)} por WhatsApp`;
   // Las reglas revisan cada línea contra su producto y no pasan de MAX_ITEMS (src/lib/pedidos.js).
   const demasiados = lineas.length > MAX_ITEMS;
 
@@ -270,6 +287,17 @@ export default function Checkout() {
                       </span>
                       {pago === 'transferencia' && <DatosBanco />}
                     </label>
+                    {conTarjeta && conFirebase && (
+                      <label className={s.opcion}>
+                        <input type="radio" name="pago" value="tarjeta" checked={pago === 'tarjeta'} onChange={cambiar('pago')} disabled={!tarjetaPosible} />
+                        <span className={s.opcionNombre}>Tarjeta de crédito o débito</span>
+                        <span className={s.opcionDetalle}>
+                          {tarjetaPosible
+                            ? 'Pagas en la página segura de Banco General. Tu tarjeta no pasa por nuestra web.'
+                            : 'Elige retiro o envío a domicilio: con punto de encuentro el costo se confirma después.'}
+                        </span>
+                      </label>
+                    )}
                     <label className={s.opcion}>
                       <input type="radio" name="pago" value="contra_entrega" checked={pago === 'contra_entrega'} onChange={cambiar('pago')} disabled={!totales.contraEntregaPermitida} />
                       <span className={s.opcionNombre}>Contra entrega</span>
@@ -309,7 +337,7 @@ export default function Checkout() {
                     </label>
                     {err.acepto && <p id="acepto-error" className="error-campo">{err.acepto}</p>}
                   </div>
-                  <p className="ayuda">No guardamos datos de pago.</p>
+                  <p className="ayuda">No guardamos datos de pago ni de tarjetas.</p>
                 </>
               )}
             </motion.fieldset>

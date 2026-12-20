@@ -6,11 +6,13 @@ import { SECCIONES } from '../../data/catalogos.js';
 import { AYUDA, LEGAL, rutaLegal } from '../../data/textos.js';
 import { SITIO } from '../../data/sitio.js';
 import { useDatos } from '../../context/DatosContext.jsx';
+import { conTarjeta } from '../../services/pagos.js';
 import s from './Footer.module.css';
 
 // Métodos de pago. Los que tienen logo lo muestran (public/pagos); el resto va como texto.
 const PAGOS = [
   { nombre: SITIO.pagoEnLinea, logo: `${import.meta.env.BASE_URL}pagos/yappy.png` },
+  ...(conTarjeta ? [{ nombre: 'Tarjeta', clase: 'efectivo', icono: ICONOS.tarjeta }] : []),
   { nombre: 'Transferencia', clase: 'efectivo', icono: ICONOS.pago },
   { nombre: 'Efectivo', clase: 'efectivo', icono: ICONOS.pago },
 ];

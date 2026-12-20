@@ -5,9 +5,10 @@ import { SITIO } from '../data/sitio.js';
 // Orden del flujo; "cancelado" se puede elegir en cualquier momento desde el panel.
 export const ESTADOS_PEDIDO = ['recibido', 'confirmado', 'enviado', 'entregado', 'cancelado'];
 export const ENTREGAS_PEDIDO = ['retiro', 'punto_encuentro', 'domicilio'];
-// 'linea' es Yappy (el id se mantiene para los pedidos ya guardados).
-export const PAGOS_PEDIDO = ['linea', 'transferencia', 'contra_entrega'];
-export const NOMBRE_PAGO = { linea: 'Yappy', transferencia: 'Transferencia bancaria', contra_entrega: 'Contra entrega' };
+// 'linea' es Yappy (el id se mantiene para los pedidos ya guardados). 'tarjeta': Botón de Pago de Banco General
+// (solo el servidor de pagos, carpeta pagos/, lo marca como pagado).
+export const PAGOS_PEDIDO = ['linea', 'transferencia', 'contra_entrega', 'tarjeta'];
+export const NOMBRE_PAGO = { linea: 'Yappy', transferencia: 'Transferencia bancaria', contra_entrega: 'Contra entrega', tarjeta: 'Tarjeta de crédito o débito' };
 // Estado del pago, aparte del estado del pedido. Nace "pendiente": ninguna transferencia se da por pagada sola.
 export const ESTADOS_PAGO = ['pendiente', 'pagado', 'rechazado'];
 // Las reglas revisan cada línea contra su producto (precio, color y stock) y no pueden pasar de 1000 expresiones:

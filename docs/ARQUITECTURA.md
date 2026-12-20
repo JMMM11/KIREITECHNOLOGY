@@ -159,6 +159,10 @@ sequenceDiagram
 
 Después, el dueño cambia el estado en `/admin > Pedidos` (recibido, confirmado, enviado, entregado o cancelado) y el cliente con cuenta lo ve en Mis pedidos.
 
+### Pago con tarjeta
+
+Opcional, solo si existe `VITE_PAGOS_URL`. El pedido nace `pendiente` con `pago: 'tarjeta'`; el servidor de `pagos/` (Cloudflare Worker) firma el total leído de Firestore, el cliente paga en la página de Cybersource y el aviso firmado del banco cambia `pagoEstado` a `pagado` o `rechazado`. Detalle y pasos en [PAGOS-TARJETA.md](PAGOS-TARJETA.md).
+
 ## Flujo de un comentario
 
 ```mermaid

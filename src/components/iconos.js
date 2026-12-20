@@ -5,7 +5,7 @@ import {
   ShieldCheck, Shop, Cash, Whatsapp, Envelope,
   GeoAlt, Clock, ArrowRight, ArrowLeft, XLg, PlusLg, DashLg, Trash3, ChevronDown, Funnel, Lightning, Sliders,
   Tools, Cpu, QuestionCircle, CalendarEvent, Telephone, Laptop, Instagram, Check2,
-  Controller, Speaker, Gift,
+  Controller, Speaker, Gift, CreditCard,
   Person, PersonCircle, BoxSeam, ShieldLock, BoxArrowRight, ChevronRight, XCircle, Eye, EyeSlash,
 } from 'react-bootstrap-icons';
 import { IconoAroma, IconoAromaLleno } from './ui/IconoAroma.jsx';
@@ -53,6 +53,7 @@ export const ICONOS = {
   retiro: { de: Shop, mov: 'gota' },
   envio: { de: Truck, mov: 'empujar' },
   pago: { de: Cash, mov: 'latido' },
+  tarjeta: { de: CreditCard, mov: 'latido' },
   whatsapp: { de: Whatsapp, mov: 'sacudir' },
   instagram: { de: Instagram, mov: 'latido' },
   correo: { de: Envelope, mov: 'gota' },

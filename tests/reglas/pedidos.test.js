@@ -157,6 +157,14 @@ test('el pedido nace con pago pendiente, términos aceptados y la hora de acepta
   await rechaza(guardarPedido(cliente, datos({ factura: { nombre: 'A', documento: '1' } }), 1));
 });
 
+test('un pedido con tarjeta nace pendiente y el cliente no puede marcarlo pagado', async () => {
+  await guardarPedido(cliente, datos({ pago: 'tarjeta' }));
+  const g = (await getDoc(doc(admin, 'pedidos', 'KT-1001'))).data();
+  assert.deepEqual([g.pago, g.pagoEstado], ['tarjeta', 'pendiente']);
+  await rechaza(updateDoc(doc(cliente, 'pedidos', 'KT-1001'), { pagoEstado: 'pagado' }));
+  await rechaza(guardarPedido(cliente, datos({ pago: 'tarjeta', pagoEstado: 'pagado' }), 1));
+});
+
 test('precios y stock: el navegador no puede cambiarlos', async () => {
   const malos = [
     conLineas([linea({ precioCentavos: 100 })]),

@@ -1,0 +1,21 @@
+# Servidor de pagos con tarjeta (Botón de Pago de Banco General / Cybersource). Pasos en docs/PAGOS-TARJETA.md.
+# Publicar: cd pagos && npx wrangler deploy
+name = "kireitechnology"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+SITIO_URL = "https://kirie-technology-93481.web.app"
+PROYECTO = "kirie-technology"
+# "pruebas" mientras Banco General da el acceso de prueba; "produccion" cuando lo aprueben.
+ENTORNO = "pruebas"
+LOCALE = "es"
+# profile_id del perfil de Secure Acceptance (no es secreto). Lo da el Business Center.
+PERFIL_ID = ""
+# Para probar desde la PC: "http://localhost:5199"
+ORIGENES_EXTRA = ""
+
+# Secretos (nunca aquí ni en el repo), se cargan con: npx wrangler secret put <NOMBRE>
+#   CLAVE_ACCESO     access_key del perfil
+#   CLAVE_SECRETA    secret_key del perfil
+#   CUENTA_SERVICIO  JSON de la cuenta de servicio de Firebase
