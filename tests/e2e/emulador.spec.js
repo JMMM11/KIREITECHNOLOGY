@@ -222,3 +222,33 @@ test('transferencia de punta a punta: el admin configura la cuenta, el cliente l
   const costoPublico = await cliente.request.get(`${FIRESTORE}/costos/bocina-prueba`);
   expect(costoPublico.status()).toBe(403);
 });
+
+test('un admin cambia la franja de Inicio y la privacidad sin tocar código', async ({ browser }) => {
+  const admin = await (await browser.newContext()).newPage();
+  await crearCuenta(admin, 'Dora', 'dora@prueba.test');
+  const uid = await admin.evaluate(async () => {
+    const db = await new Promise((listo) => { const r = indexedDB.open('firebaseLocalStorageDb'); r.onsuccess = () => listo(r.result); });
+    const todo = await new Promise((listo) => { const q = db.transaction('firebaseLocalStorage').objectStore('firebaseLocalStorage').getAll(); q.onsuccess = () => listo(q.result); });
+    return todo.find((x) => x.value?.stsTokenManager)?.value.uid;
+  });
+  await admin.request.patch(`${FIRESTORE}/admins/${uid}`, { headers: DUENO_EMULADOR, data: { fields: { nombre: { stringValue: 'Dora' } } } });
+
+  await admin.goto('/admin');
+  await admin.getByRole('button', { name: 'Configuración', exact: true }).click();
+  await admin.getByLabel('Aviso de Operación N.º').fill('0-000-0000-2023-000000000');
+  await admin.getByLabel('Garantía: número').fill('30');
+  await admin.getByLabel('Garantía: unidad').fill('días');
+  await admin.getByLabel('Garantía: texto').fill('de garantía por defectos de fábrica');
+  await admin.getByLabel('Política de privacidad').fill('## Quiénes somos\nTexto de prueba del panel, escrito por {responsable}.');
+  if (process.env.CAPTURAS) await admin.screenshot({ path: 'test-results/panel-configuracion.png', fullPage: true });
+  await admin.getByRole('button', { name: 'Guardar configuración' }).first().click();
+  await expect(admin.getByText('Guardado. La tienda ya usa estos datos.')).toBeVisible();
+
+  await admin.goto('/');
+  await expect(admin.getByText('de garantía por defectos de fábrica')).toBeVisible();
+  await admin.goto('/legal/privacidad');
+  await expect(admin.getByRole('heading', { name: 'Quiénes somos' })).toBeVisible();
+  await expect(admin.getByText('Texto de prueba del panel')).toBeVisible();
+  await admin.goto('/legal/terminos');
+  await expect(admin.getByText(/Aviso de Operación N\.º 0-000-0000-2023-000000000/)).toBeVisible();
+});

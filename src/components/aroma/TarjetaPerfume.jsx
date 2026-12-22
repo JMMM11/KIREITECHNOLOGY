@@ -3,6 +3,7 @@ import Foto from '../ui/Foto.jsx';
 import Frasco from './Frasco.jsx';
 import { FAMILIAS } from '../../data/aroma.js';
 import { SITIO } from '../../data/sitio.js';
+import { marcarFoto } from '../../lib/transicion.js';
 import s from './Aroma.module.css';
 
 const iniciales = (nombre) => nombre.split(/\s+/).filter((x) => x.length > 2 || /\d/.test(x)).slice(0, 2).map((x) => x[0]).join('').toUpperCase();
@@ -15,13 +16,13 @@ export default function TarjetaPerfume({ perfume: p, i = 0 }) {
   const pedir = `https://wa.me/${SITIO.whatsapp}?text=${encodeURIComponent(`Hola Kirei, quiero pedir el perfume ${p.nombre}${p.marca ? ` de ${p.marca}` : ''}.`)}`;
   return (
     <article id={`p-${p.id}`} className={s.perfume}>
-      <div className={s.perfumeMedia}>
+      <div className={s.perfumeMedia} data-foto-tarjeta>
         {p.fotos?.[0] ? <Foto foto={p.fotos[0]} alt="" sizes="(min-width: 1200px) 22vw, (min-width: 900px) 30vw, 45vw" /> : <Frasco forma={i} iniciales={iniciales(p.nombre)} className={s.frasco} />}
       </div>
       <div className={s.perfumeCuerpo}>
         {familia && <span className={s.etiqueta}>{familia.nombre}</span>}
         {p.marca && <p className={s.marca}>{p.marca}</p>}
-        <h3 className={s.perfumeNombre}><Link href={pagina} className={s.nombreEnlace}>{p.nombre}</Link></h3>
+        <h3 className={s.perfumeNombre}><Link href={pagina} className={s.nombreEnlace} transition onClick={(e) => marcarFoto(e.currentTarget.closest('article')?.querySelector('[data-foto-tarjeta]'))}>{p.nombre}</Link></h3>
         <p className={s.perfumeTexto}>{p.descripcion}</p>
         {p.ml && <p className={s.ml}>{p.ml} ml</p>}
         <div className={s.perfumePie}>

@@ -39,6 +39,17 @@ test('el administrador guarda la configuración y cualquiera la lee', async () =
   assert.equal(leida.tarifas.envioDomicilio, 500);
 });
 
+test('el administrador cambia la franja de Inicio y los textos legales', async () => {
+  const c = configInicial();
+  await guardarConfiguracion(admin, { ...c, franja: { ...c.franja, garantiaValor: 30, garantiaUnidad: 'días' }, legal: { ...c.legal, privacidad: '## Hola\nTexto nuevo', versionPrivacidad: '2026-12-22' } });
+  const leida = await leerConfiguracion(visitante);
+  assert.equal(leida.franja.garantiaValor, 30);
+  assert.equal(leida.legal.privacidad, '## Hola\nTexto nuevo');
+  await rechaza(setDoc(doc(admin, 'configuracion', 'tienda'), { ...c, franja: { ...c.franja, garantiaValor: -1 }, actualizadoEn: serverTimestamp() }));
+  await rechaza(setDoc(doc(admin, 'configuracion', 'tienda'), { ...c, legal: { ...c.legal, privacidad: 'x'.repeat(40001) }, actualizadoEn: serverTimestamp() }));
+  await rechaza(setDoc(doc(admin, 'configuracion', 'tienda'), { ...c, legal: { ...c.legal, extra: 'x' }, actualizadoEn: serverTimestamp() }));
+});
+
 test('nadie más que el administrador cambia la configuración, ni con campos de más', async () => {
   await rechaza(guardarConfiguracion(cliente, configInicial()));
   await rechaza(guardarConfiguracion(visitante, configInicial()));

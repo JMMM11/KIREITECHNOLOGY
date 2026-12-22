@@ -13,13 +13,14 @@ import { CuentaProvider } from './context/CuentaContext.jsx';
 import App from './App.jsx';
 import { iniciarMonitoreo } from './lib/monitoreo.js';
 import { iniciarAnalitica } from './lib/analitica.js';
+import { conTransicion } from './lib/transicion.js';
 
 iniciarMonitoreo();
 iniciarAnalitica();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <Router base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+    <Router base={import.meta.env.BASE_URL.replace(/\/$/, '')} aroundNav={conTransicion}>
       <MotionConfig reducedMotion="user">
         <DatosProvider>
           <CuentaProvider>

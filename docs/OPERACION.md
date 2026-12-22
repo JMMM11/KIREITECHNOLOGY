@@ -117,7 +117,7 @@ Google Analytics o Meta Pixel usan cookies que identifican a la persona: necesit
 
 ## Configuración, categorías y costos
 
-- **Configuración** (`/admin > Configuración`): WhatsApp, Yappy, correo, dirección, lema, responsable, RUC, DV, cuenta para transferencias y tarifas. La tienda los lee de Firestore (`configuracion/tienda`). Vacío = la tienda no lo muestra; los textos legales dicen `[pendiente]` y salen como borrador.
+- **Configuración** (`/admin > Configuración`): WhatsApp, Yappy, correo, dirección, lema, responsable, RUC, DV, Aviso de Operación, cuenta para transferencias, tarifas, la franja de Inicio y los cuatro textos legales (Privacidad, Términos, Envíos, Devoluciones). Los legales se escriben con `## ` para subtítulos, `- ` para listas y una línea en blanco entre párrafos; vacío = el texto de `src/data/textos.js`. Al cambiar Privacidad o Términos, la versión pasa a la fecha del día y queda en los pedidos y cuentas nuevos. La tienda los lee de Firestore (`configuracion/tienda`). Vacío = la tienda no lo muestra; los textos legales dicen `[pendiente]` y salen como borrador.
 - **Categorías** (`/admin > Categorías`): crear, editar, ocultar y borrar. Mientras no copies las del proyecto, la tienda usa las de `src/data/catalogos.js`.
 - **Costos** (`/admin > Costos`): costo por producto y ganancia de lo vendido. Solo los administradores los leen (reglas).
 

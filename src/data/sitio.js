@@ -1,5 +1,5 @@
 // Datos fijos de la tienda y valores INICIALES de los comerciales. Teléfono, WhatsApp, Yappy, correo, dirección,
-// lema, responsable, RUC, DV, banco y TARIFAS se editan en /admin > Configuración (Firestore configuracion/tienda)
+// lema, responsable, RUC, DV, aviso de operación, banco, franja, legal, versiones de privacidad y términos y TARIFAS se editan en /admin > Configuración (Firestore configuracion/tienda)
 // y src/lib/configuracion.js los aplica sobre estos objetos al cargar la tienda.
 export const SITIO = {
   nombre: 'Kirei Technology',
@@ -16,6 +16,7 @@ export const SITIO = {
   responsable: '',
   ruc: '',
   dv: '',
+  aviso: '', // número del Aviso de Operación (MICI)
   banco: { banco: '', titular: '', tipo: '', numero: '' },
   ubicacion: 'Tienda en línea desde Panamá Oeste',
   ubicacionPendiente: false, // sin local abierto al público: se vende solo en línea
@@ -39,6 +40,13 @@ export const SITIO = {
   versionTerminos: '2026-11',
   // UID del dueño: el único que da acceso al panel a otras personas. Debe coincidir con firestore.rules.
   duenoUid: 'SiAnST1DF5RATL2pq75ehocMwD73',
+  // Franja de Inicio (garantía, retiro, envío, contra entrega). Los montos de envío y contra entrega salen de TARIFAS.
+  franja: {
+    garantiaValor: 1, garantiaUnidad: 'semana', garantiaTexto: 'de garantía en electrónica',
+    retiroTexto: 'por retiro, lo coordinamos por WhatsApp', envioTexto: 'envío a domicilio en Panamá', pagoTexto: 'mínimo para pagar contra entrega',
+  },
+  // Documentos legales escritos en /admin. Vacío = el texto de src/data/textos.js (LEGAL).
+  legal: { privacidad: '', terminos: '', envios: '', devoluciones: '' },
   porPedido: 'Producto por pedido: se reserva abonando el 50% por Yappy (@kireitechnology) y llega en 15 días, sin contar fines de semana. El saldo se paga al entregarlo.',
 };
 

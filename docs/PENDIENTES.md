@@ -113,9 +113,8 @@ Para editar un producto:
 - [ ] Entra al panel y toca **Configuración**.
 - [ ] En el bloque **Contacto**, llena **Correo de la tienda**. Sale en el pie de página y en las páginas legales.
 - [ ] En el bloque **Datos legales**, llena:
-  - **Nombre del responsable**: tu nombre completo, o el de la empresa si la registras.
-  - **RUC**: el que te da la DGI.
-  - **DV**: el dígito verificador que viene junto al RUC.
+  - **Nombre del responsable**, **RUC**, **DV** y **Aviso de Operación N.º**: copia los cuatro del Aviso de Operación del MICI (los datos exactos están en el chat del 22 dic 2026; no se guardan en el código).
+- [ ] En **Textos legales**, cambia lo que todavía dice `[Pendiente...]`: años para borrar cuentas sin uso (Privacidad), si se activa Sentry (Privacidad), si cada producto es original o compatible (Términos) y la revisión del asesor legal (Privacidad y Términos).
 - [ ] Toca **Guardar configuración**, al final de la página.
 - [ ] Comprueba en la web que Términos y Privacidad ya no digan "borrador". Los enlaces están en el pie de página.
 

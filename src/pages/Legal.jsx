@@ -1,6 +1,6 @@
 import { Link } from 'wouter';
 import Aparece from '../components/ui/Aparece.jsx';
-import { LEGAL, rutaLegal } from '../data/textos.js';
+import { LEGAL, parrafosLegal, rutaLegal } from '../data/textos.js';
 import { useTituloPagina } from '../hooks/useTituloPagina.js';
 import { useDatos } from '../context/DatosContext.jsx';
 import { SITIO } from '../data/sitio.js';
@@ -13,11 +13,12 @@ export function rellenarLegal(texto) {
   return texto
     .replaceAll('{responsable}', SITIO.responsable || '[pendiente: nombre del responsable]')
     .replaceAll('{ruc}', ruc)
+    .replaceAll('{aviso}', SITIO.aviso || '[pendiente]')
     .replaceAll('{correo}', SITIO.correo || '[pendiente]')
     .replaceAll('{telefono}', SITIO.telefono)
     .replaceAll('{zona}', SITIO.direccion || 'Panamá');
 }
-const esBorrador = (doc) => doc.parrafos.flat().some((p) => /\[pendiente/i.test(rellenarLegal(p)));
+const esBorrador = (doc) => parrafosLegal(doc).flat().some((p) => /\[pendiente/i.test(rellenarLegal(p)));
 
 // Privacidad, términos, envíos y devoluciones como pestañas de una sola página. Sin documento elegido, abre Privacidad.
 export default function Legal({ params = {} }) {
@@ -48,7 +49,7 @@ export default function Legal({ params = {} }) {
             Borrador en revisión: este documento todavía tiene datos por completar y puede cambiar. Si tienes dudas, escríbenos por WhatsApp.
           </p>
         )}
-        {doc.parrafos.map((item, i) =>
+        {parrafosLegal(doc).map((item, i) =>
           Array.isArray(item)
             ? <ul key={i} className={s.legalLista}>{item.map((li, j) => <li key={j}>{rellenarLegal(li)}</li>)}</ul>
             : item.startsWith('## ')

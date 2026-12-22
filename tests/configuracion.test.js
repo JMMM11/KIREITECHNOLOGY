@@ -22,7 +22,7 @@ test('configuración: se limpia a la forma de las reglas', () => {
   assert.equal(c.tarifas.envioDomicilio, 500);   // inválida: queda la de la tienda, nunca vacía
   assert.equal(c.tarifas.envioPuntoEncuentro, 250);
   assert.equal(c.tarifas.contraEntregaMinimo, 3000);
-  assert.deepEqual(Object.keys(c).sort(), ['banco', 'correo', 'direccion', 'dv', 'lema', 'responsable', 'ruc', 'tarifas', 'telefono', 'whatsapp', 'yappy']);
+  assert.deepEqual(Object.keys(c).sort(), ['aviso', 'banco', 'correo', 'direccion', 'dv', 'franja', 'legal', 'lema', 'responsable', 'ruc', 'tarifas', 'telefono', 'whatsapp', 'yappy']);
 });
 
 test('configuración: se aplica a SITIO y TARIFAS', () => {
@@ -51,4 +51,19 @@ test('ganancia por pedido y total, sin inventar costos que faltan', () => {
   assert.equal(utilidadPedido(p, { a: 400 }).completa, false);
   const t = utilidadTotal([p, { ...p, estado: 'recibido' }, { ...p, estado: 'cancelado' }], { a: 400 });
   assert.deepEqual([t.pedidos, t.ingreso, t.costo, t.incompletos], [1, 2500, 800, 1]);
+});
+
+test('configuración: franja de Inicio y textos legales', async () => {
+  const { LEGAL } = await import('../src/data/textos.js');
+  const { aTextoLegal, deTextoLegal } = await import('../src/lib/textoLegal.js');
+  // Cada documento legal pasa a texto y vuelve igual: el panel los muestra como texto sin perder nada.
+  for (const d of LEGAL) assert.deepEqual(deTextoLegal(aTextoLegal(d.parrafos)), d.parrafos, d.id);
+  assert.deepEqual(deTextoLegal('## Uno\nlínea a\nlínea b\n- x\n- y\n\nfin'), ['## Uno', 'línea a línea b', ['x', 'y'], 'fin']);
+
+  const c = normalizarConfiguracion({ franja: { garantiaValor: 30, garantiaUnidad: ' días ', garantiaTexto: '', otra: 1 }, legal: { privacidad: '  Hola  ', versionPrivacidad: '' } });
+  assert.deepEqual(c.franja, { ...configInicial().franja, garantiaValor: 30, garantiaUnidad: 'días' });   // vacío = texto de siempre
+  assert.equal(c.legal.privacidad, 'Hola');
+  assert.equal(c.legal.terminos, '');
+  assert.equal(c.legal.versionPrivacidad, SITIO.versionPrivacidad);
+  assert.equal(normalizarConfiguracion({ franja: { garantiaValor: 1.5 } }).franja.garantiaValor, 1);
 });

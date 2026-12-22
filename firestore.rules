@@ -45,11 +45,11 @@ service cloud.firestore {
       return v == null || (v is int && v >= 0 && v <= 100000);
     }
     function configValida(c) {
-      return c.keys().hasOnly(['telefono', 'whatsapp', 'yappy', 'correo', 'direccion', 'lema', 'responsable', 'ruc', 'dv', 'banco', 'tarifas', 'actualizadoEn'])
-        && c.keys().hasAll(['telefono', 'whatsapp', 'yappy', 'correo', 'direccion', 'lema', 'responsable', 'ruc', 'dv', 'banco', 'tarifas', 'actualizadoEn'])
+      return c.keys().hasOnly(['telefono', 'whatsapp', 'yappy', 'correo', 'direccion', 'lema', 'responsable', 'ruc', 'dv', 'aviso', 'banco', 'tarifas', 'franja', 'legal', 'actualizadoEn'])
+        && c.keys().hasAll(['telefono', 'whatsapp', 'yappy', 'correo', 'direccion', 'lema', 'responsable', 'ruc', 'dv', 'aviso', 'banco', 'tarifas', 'franja', 'legal', 'actualizadoEn'])
         && texto(c.telefono, 0, 20) && c.whatsapp is string && c.whatsapp.matches('[0-9]{0,15}')
         && texto(c.yappy, 0, 40) && texto(c.correo, 0, 120) && texto(c.direccion, 0, 200) && texto(c.lema, 0, 60)
-        && texto(c.responsable, 0, 120) && texto(c.ruc, 0, 30) && texto(c.dv, 0, 4)
+        && texto(c.responsable, 0, 120) && texto(c.ruc, 0, 30) && texto(c.dv, 0, 4) && texto(c.aviso, 0, 60)
         && c.banco is map && c.banco.keys().hasOnly(['banco', 'titular', 'tipo', 'numero'])
         && texto(c.banco.banco, 0, 60) && texto(c.banco.titular, 0, 120) && texto(c.banco.tipo, 0, 30) && texto(c.banco.numero, 0, 40)
         && c.tarifas is map && c.tarifas.keys().hasOnly(['envioDomicilio', 'envioPuntoEncuentro', 'contraEntregaMinimo', 'contraEntregaCargo'])
@@ -57,6 +57,13 @@ service cloud.firestore {
         && tarifaValida(c.tarifas.envioPuntoEncuentro)
         && c.tarifas.contraEntregaMinimo is int && tarifaValida(c.tarifas.contraEntregaMinimo)
         && c.tarifas.contraEntregaCargo is int && tarifaValida(c.tarifas.contraEntregaCargo)
+        && c.franja is map && c.franja.keys().hasOnly(['garantiaValor', 'garantiaUnidad', 'garantiaTexto', 'retiroTexto', 'envioTexto', 'pagoTexto'])
+        && c.franja.garantiaValor is int && c.franja.garantiaValor >= 0 && c.franja.garantiaValor <= 999
+        && texto(c.franja.garantiaUnidad, 1, 20) && texto(c.franja.garantiaTexto, 1, 80) && texto(c.franja.retiroTexto, 1, 80)
+        && texto(c.franja.envioTexto, 1, 80) && texto(c.franja.pagoTexto, 1, 80)
+        && c.legal is map && c.legal.keys().hasOnly(['privacidad', 'terminos', 'envios', 'devoluciones', 'versionPrivacidad', 'versionTerminos'])
+        && texto(c.legal.privacidad, 0, 40000) && texto(c.legal.terminos, 0, 40000) && texto(c.legal.envios, 0, 40000) && texto(c.legal.devoluciones, 0, 40000)
+        && texto(c.legal.versionPrivacidad, 1, 20) && texto(c.legal.versionTerminos, 1, 20)
         && c.actualizadoEn == request.time;
     }
     match /configuracion/{id} {

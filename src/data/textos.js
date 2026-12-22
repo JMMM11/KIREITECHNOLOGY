@@ -1,5 +1,6 @@
 // Textos de cada sección. Los componentes no escriben copy a mano.
 import { formatoPrecio } from '../lib/formatoPrecio.js';
+import { deTextoLegal } from '../lib/textoLegal.js';
 import { SITIO, TARIFAS } from './sitio.js';
 import { conTarjeta } from '../services/pagos.js';
 
@@ -52,13 +53,18 @@ export const INICIO = {
       { nombre: 'Nintendo', logo: 'marcas/nintendo.svg', ancho: 120, alto: 40 },
     ],
   },
-  garantias: [
-    { id: 'garantia', valor: 1, sufijo: ' semana', texto: 'de garantía en electrónica' },
-    { id: 'retiro', valor: 0, prefijo: '$', texto: 'por retiro, lo coordinamos por WhatsApp' },
-    { id: 'envio', valor: TARIFAS.envioDomicilio / 100, prefijo: '$', texto: 'envío a domicilio en Panamá' },
-    { id: 'pago', valor: TARIFAS.contraEntregaMinimo / 100, prefijo: '$', texto: 'mínimo para pagar contra entrega' },
-  ],
 };
+
+// Franja de Inicio: textos de /admin > Configuración (SITIO.franja) y montos de TARIFAS, leídos al dibujar.
+export const garantiasInicio = (f = SITIO.franja) => [
+  { id: 'garantia', valor: f.garantiaValor, sufijo: f.garantiaUnidad ? ` ${f.garantiaUnidad}` : '', texto: f.garantiaTexto },
+  { id: 'retiro', valor: 0, prefijo: '$', texto: f.retiroTexto },
+  { id: 'envio', valor: TARIFAS.envioDomicilio / 100, prefijo: '$', texto: f.envioTexto },
+  { id: 'pago', valor: TARIFAS.contraEntregaMinimo / 100, prefijo: '$', texto: f.pagoTexto },
+];
+
+// Párrafos de un documento legal: los escritos en /admin si hay, si no los de LEGAL.
+export const parrafosLegal = (d) => (SITIO.legal?.[d.id] ? deTextoLegal(SITIO.legal[d.id]) : d.parrafos);
 
 // Ayuda: cada tema es una fila que se abre. "resumen" se lee con la fila cerrada.
 export const AYUDA = [
@@ -172,7 +178,7 @@ export const LEGAL = [
       'Estos términos y condiciones regulan el uso de la tienda en línea de Kirei Technology y la relación comercial entre el comprador y el vendedor, tomando como referencia el Código de Comercio de la República de Panamá y la Ley 45 de 2007 sobre Protección al Consumidor y Defensa de la Competencia.',
 
       '## 1. Identificación del vendedor',
-      'Kirei Technology es una tienda en línea operada por {responsable}, con RUC {ruc}, desde {zona}. No tiene local abierto al público. Teléfono y WhatsApp: {telefono}. Correo: {correo}. Solo vendemos a mayores de 18 años.',
+      'Kirei Technology es una tienda en línea operada por {responsable}, con RUC {ruc} y Aviso de Operación N.º {aviso} del Ministerio de Comercio e Industrias, desde {zona}. No tiene local abierto al público. Teléfono y WhatsApp: {telefono}. Correo: {correo}. Solo vendemos a mayores de 18 años.',
 
       '## 2. Aceptación',
       'Al realizar un pedido en esta tienda, el comprador declara haber leído y aceptado estos términos y condiciones en su totalidad. Si no estás de acuerdo con alguno de los términos, no realices la compra.',

@@ -4,21 +4,26 @@
 import { SITIO, TARIFAS } from '../data/sitio.js';
 
 export const LIMITES_CONFIG = {
-  telefono: 20, whatsapp: 15, yappy: 40, correo: 120, direccion: 200, lema: 60, responsable: 120, ruc: 30, dv: 4,
+  telefono: 20, whatsapp: 15, yappy: 40, correo: 120, direccion: 200, lema: 60, responsable: 120, ruc: 30, dv: 4, aviso: 60,
   banco: 60, titular: 120, tipo: 30, numero: 40,
+  franja: 80, unidad: 20, legal: 40000, version: 20,
 };
-export const CAMPOS_TEXTO = ['telefono', 'whatsapp', 'yappy', 'correo', 'direccion', 'lema', 'responsable', 'ruc', 'dv'];
+export const CAMPOS_TEXTO = ['telefono', 'whatsapp', 'yappy', 'correo', 'direccion', 'lema', 'responsable', 'ruc', 'dv', 'aviso'];
 export const CAMPOS_BANCO = ['banco', 'titular', 'tipo', 'numero'];
 export const CAMPOS_TARIFA = ['envioDomicilio', 'envioPuntoEncuentro', 'contraEntregaMinimo', 'contraEntregaCargo'];
+export const CAMPOS_FRANJA = ['garantiaUnidad', 'garantiaTexto', 'retiroTexto', 'envioTexto', 'pagoTexto'];
+export const DOCS_LEGAL = ['privacidad', 'terminos', 'envios', 'devoluciones'];
 const CLAVE = 'kirei-config';
 
 // Lo que hoy tiene la tienda, en la forma del documento de Firestore.
 export function configInicial() {
   return {
     telefono: SITIO.telefono, whatsapp: SITIO.whatsapp, yappy: SITIO.yappy, correo: SITIO.correo,
-    direccion: SITIO.direccion, lema: SITIO.lema, responsable: SITIO.responsable, ruc: SITIO.ruc, dv: SITIO.dv,
+    direccion: SITIO.direccion, lema: SITIO.lema, responsable: SITIO.responsable, ruc: SITIO.ruc, dv: SITIO.dv, aviso: SITIO.aviso,
     banco: { ...SITIO.banco },
     tarifas: { ...TARIFAS },
+    franja: { ...SITIO.franja },
+    legal: { ...SITIO.legal, versionPrivacidad: SITIO.versionPrivacidad, versionTerminos: SITIO.versionTerminos },
   };
 }
 
@@ -39,6 +44,15 @@ export function normalizarConfiguracion(datos = {}) {
   c.tarifas.contraEntregaMinimo ??= base.tarifas.contraEntregaMinimo;
   c.tarifas.contraEntregaCargo ??= base.tarifas.contraEntregaCargo;
   c.tarifas.envioDomicilio ??= base.tarifas.envioDomicilio;
+  // Franja de Inicio: un texto vacío vuelve al de la tienda (los cuatro cuadros siempre tienen algo que decir).
+  const f = datos.franja ?? {};
+  c.franja = { garantiaValor: Number.isInteger(f.garantiaValor) && f.garantiaValor >= 0 && f.garantiaValor <= 999 ? f.garantiaValor : base.franja.garantiaValor };
+  for (const k of CAMPOS_FRANJA) c.franja[k] = textoLimpio(f[k], LIMITES_CONFIG[k === 'garantiaUnidad' ? 'unidad' : 'franja']) || base.franja[k];
+  // Legales: vacío = el texto original de la tienda.
+  const l = datos.legal ?? {};
+  c.legal = {};
+  for (const k of DOCS_LEGAL) c.legal[k] = k in l ? textoLimpio(l[k], LIMITES_CONFIG.legal) : base.legal[k];
+  for (const k of ['versionPrivacidad', 'versionTerminos']) c.legal[k] = textoLimpio(l[k], LIMITES_CONFIG.version) || base.legal[k];
   return c;
 }
 
@@ -47,8 +61,9 @@ export function aplicarConfiguracion(datos) {
   const c = normalizarConfiguracion(datos);
   Object.assign(SITIO, {
     telefono: c.telefono, whatsapp: c.whatsapp, yappy: c.yappy, correo: c.correo, direccion: c.direccion,
-    lema: c.lema, responsable: c.responsable, ruc: c.ruc, dv: c.dv, banco: c.banco,
+    lema: c.lema, responsable: c.responsable, ruc: c.ruc, dv: c.dv, aviso: c.aviso, banco: c.banco,
     ubicacion: `Tienda en línea desde ${c.direccion || 'Panamá'}`,
+    franja: c.franja, legal: c.legal, versionPrivacidad: c.legal.versionPrivacidad, versionTerminos: c.legal.versionTerminos,
   });
   Object.assign(TARIFAS, c.tarifas);
   return c;

@@ -99,3 +99,7 @@ textarea.entrada { min-height: 112px; resize: vertical; }
 .ver-clave { position: absolute; top: 50%; right: 4px; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--radio-detalle); background: none; color: var(--texto-suave); cursor: pointer; }
 .ver-clave:hover { color: var(--texto); }
 .ver-clave:focus-visible { outline: 3px solid var(--foco); outline-offset: -2px; }
+
+/* Al abrir un producto, la foto de la tarjeta crece hasta la foto grande (lib/transicion.js). */
+::view-transition-group(foto-producto) { animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }

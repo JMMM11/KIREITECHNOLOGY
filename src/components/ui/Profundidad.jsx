@@ -3,7 +3,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 
 // Inclinación 3D que sigue al mouse. Los hijos con <Capa z> flotan a distinta profundidad.
 // Solo con mouse y sin "reducir movimiento"; en táctil queda quieto.
-export default function Profundidad({ children, className, intensidad = 10 }) {
+export default function Profundidad({ children, className, intensidad = 10, ...resto }) {
   const ref = useRef(null);
   const reducir = useReducedMotion();
   const px = useMotionValue(0);
@@ -21,7 +21,7 @@ export default function Profundidad({ children, className, intensidad = 10 }) {
   const salir = () => { px.set(0); py.set(0); };
 
   return (
-    <div ref={ref} className={className} style={{ perspective: 1100 }} onPointerMove={reducir ? undefined : mover} onPointerLeave={salir}>
+    <div ref={ref} className={className} style={{ perspective: 1100 }} {...resto} onPointerMove={reducir ? undefined : mover} onPointerLeave={salir}>
       <motion.div style={{ rotateX, rotateY, transformStyle: 'preserve-3d', width: '100%', height: '100%', position: 'relative' }}>
         {children}
       </motion.div>
