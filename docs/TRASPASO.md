@@ -166,3 +166,13 @@ Borrados:
 - README: portada nueva (`docs/capturas/portada.jpg`, fuente en `docs/capturas/fuente/portada.html`) y capturas actuales.
 - Pago con tarjeta implementado y apagado: Cloudflare Worker en `pagos/` firma con HMAC-SHA256 (Cybersource Secure Acceptance Hosted Checkout), toma el total de Firestore y marca `pagoEstado` pagado/rechazado al validar la firma de `/respuesta` o `/aviso` (historial `por: 'banco'`). Web: opción "Tarjeta" en checkout, `/pago`, ayuda y pie, solo con `VITE_PAGOS_URL`. Reglas aceptan `pago: 'tarjeta'` pendiente. CSP: connect-src `*.workers.dev`, form-action a Cybersource. Sin desplegar: falta cuenta Cloudflare y credenciales del banco (pasos en `docs/PAGOS-TARJETA.md`). `LOCALE "es"` sin verificar.
 - Pagos investigados: Stripe no opera en Panamá; PayPal Business sí (~5.4% + fijo); Yappy tiene botón de pago para comercios vía Banco General (comisión no publicada).
+
+## 22 dic 2026
+- Portada de Aroma: los frascos ya se apoyan en el tronco. El rosa bajó dentro del hueco (`--y` 44% → 48.6%) y el Kirei un poco (34% → 35.2%).
+  - Capas en `PortadaAroma.jsx`: tronco y musgo, frascos, `.frente` (una copia del tronco recortada con `clip-path` por el borde de la madera, para que tape la base) y encima `.sombras` (multiply) y `.luz` (screen), las dos recortadas a la silueta del tronco con `mask-image`.
+  - El musgo se copia también al lienzo de `.frente` (`pintarMusgo(lienzo, copia, foto)`), así no queda un parche sin musgo delante del frasco.
+  - El polígono de `.frente` está medido sobre `tronco.webp`: si se cambia el tronco o la posición de un frasco, hay que volver a medirlo.
+- Carrito: debajo de los productos dice cuánto cuesta la entrega (retiro gratis o domicilio con `TARIFAS.envioDomicilio`) y que no hace falta cuenta.
+- Aroma, segunda vuelta: el título "PERFUMES" va delante de los frascos (las tapas quedan detrás). Las sombras son más largas, y el lado de cada frasco contrario a la luz se ve más oscuro.
+- En el celular (`(hover: none)`) el tronco ya sale con musgo (`<picture>` con `tronco-musgo.webp`), y el pincel de musgo no se carga.
+- Giroscopio: `src/lib/inclinacion.js` (`seguirInclinacion`) escribe `--mx/--my` con el mouse o con la inclinación del teléfono. Lo usan la portada de Inicio (audífonos y demás piezas) y la de Aroma solo en el celular (la escena se mueve y el título un poco al revés; en la computadora no sigue al mouse, a pedido del dueño). En Aroma el Kirei va delante del título y el rosa detrás: `.escenaFrente` es una copia de la mitad de arriba del Kirei por encima de "PERFUMES". En iPhone el permiso se pide al primer toque en la portada. Prueba: `tests/inclinacion.test.js`.

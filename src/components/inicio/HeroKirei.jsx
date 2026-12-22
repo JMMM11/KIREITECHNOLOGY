@@ -6,6 +6,7 @@ import { PRODUCTOS } from '../../data/productos.js';
 import PIEZAS from '../../data/heroPiezas.json';
 import PODIO from '../../data/heroPodio.json';
 import { useDatos } from '../../context/DatosContext.jsx';
+import { seguirInclinacion } from '../../lib/inclinacion.js';
 import s from './HeroKirei.module.css';
 
 const RUTA = import.meta.env.BASE_URL;
@@ -28,24 +29,8 @@ export default function HeroKirei() {
   const seccion = useRef(null);
   const ir = (n) => setI((n + DIAPOS.length) % DIAPOS.length);
 
-  // Paralaje: el mouse en toda la ventana mueve --mx/--my (-1 a 1) con un seguimiento suave; cada pieza lo multiplica por su cercanía.
-  useEffect(() => {
-    if (reducir || !matchMedia('(hover: hover) and (pointer: fine)').matches) return undefined;
-    const el = seccion.current;
-    const meta = { x: 0, y: 0 }, act = { x: 0, y: 0 };
-    let cuadro = 0;
-    const paso = () => {
-      act.x += (meta.x - act.x) * 0.07; act.y += (meta.y - act.y) * 0.07;
-      el.style.setProperty('--mx', act.x.toFixed(4)); el.style.setProperty('--my', act.y.toFixed(4));
-      cuadro = Math.abs(meta.x - act.x) + Math.abs(meta.y - act.y) > 0.001 ? requestAnimationFrame(paso) : 0;
-    };
-    const mover = (e) => {
-      meta.x = (e.clientX / innerWidth - 0.5) * 2; meta.y = (e.clientY / innerHeight - 0.5) * 2;
-      if (!cuadro) cuadro = requestAnimationFrame(paso);
-    };
-    addEventListener('pointermove', mover, { passive: true });
-    return () => { removeEventListener('pointermove', mover); cancelAnimationFrame(cuadro); };
-  }, [reducir]);
+  // Paralaje: el mouse (o la inclinación del celular) mueve --mx/--my (-1 a 1); cada pieza lo multiplica por su cercanía.
+  useEffect(() => (reducir ? undefined : seguirInclinacion(seccion.current)), [reducir]);
 
   useEffect(() => {
     if (pausa) return undefined;   // sin flechas, pasa sola también con movimiento reducido (ahí solo hay fundidos)

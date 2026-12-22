@@ -84,6 +84,7 @@ jobs:
           VITE_CF_ANALYTICS_TOKEN: ${{ vars.VITE_CF_ANALYTICS_TOKEN }}
           VITE_PAGOS_URL: ${{ vars.VITE_PAGOS_URL }}
 
+          
       # La llave vive solo en el disco temporal de esta máquina, que GitHub borra al terminar.
       - name: Publicar web y reglas en Firebase
         env:
