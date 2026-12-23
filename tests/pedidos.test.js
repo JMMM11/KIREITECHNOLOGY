@@ -117,3 +117,8 @@ test('estados de pago y tope de productos por pedido coinciden con las reglas', 
   assert.ok(reglas.includes(`items.size() <= ${MAX_ITEMS}`), 'el tope de líneas de las reglas y el de la tienda deben coincidir');
   assert.ok(reglas.includes("['pendiente', 'pagado', 'rechazado']"));
 });
+
+test('armarPedido acepta PayPal y rechaza pagos desconocidos', () => {
+  assert.equal(armarPedido({ ...ENTRADA, pago: 'paypal' }).pago, 'paypal');
+  assert.throws(() => armarPedido({ ...ENTRADA, pago: 'bitcoin' }), /Pago desconocido/);
+});

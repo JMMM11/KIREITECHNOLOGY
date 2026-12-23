@@ -21,6 +21,7 @@ import { useTituloPagina } from '../hooks/useTituloPagina.js';
 import { MAX_ITEMS, NOMBRE_PAGO } from '../lib/pedidos.js';
 import { bancoCompleto } from '../lib/configuracion.js';
 import { SITIO, TARIFAS } from '../data/sitio.js';
+import { PAYPAL } from '../data/textos.js';
 import s from './Checkout.module.css';
 
 const PASOS = ['Tus datos', 'Entrega', 'Pago'];
@@ -182,6 +183,7 @@ export default function Checkout() {
           </div>
         )}
         {p.pago === 'linea' && <p className="suave">Paga con Yappy a {SITIO.yappy} y envíanos el comprobante por WhatsApp con el número {p.id}.</p>}
+        {p.pago === 'paypal' && <p className="suave">{PAYPAL} Pedido {p.id}.</p>}
         {p.pago === 'tarjeta' && (
           <div className={s.instrucciones} role="alert">
             <p><strong>{envio.error}</strong> Tu pedido {p.id} quedó guardado y pendiente de pago.</p>
@@ -286,6 +288,11 @@ export default function Checkout() {
                         Transfiere el total y envíanos el comprobante por WhatsApp con el número de pedido. El pedido queda pendiente de pago hasta que lo verifiquemos.
                       </span>
                       {pago === 'transferencia' && <DatosBanco />}
+                    </label>
+                    <label className={s.opcion}>
+                      <input type="radio" name="pago" value="paypal" checked={pago === 'paypal'} onChange={cambiar('pago')} />
+                      <span className={s.opcionNombre}>PayPal</span>
+                      <span className={s.opcionDetalle}>{PAYPAL}</span>
                     </label>
                     {conTarjeta && conFirebase && (
                       <label className={s.opcion}>

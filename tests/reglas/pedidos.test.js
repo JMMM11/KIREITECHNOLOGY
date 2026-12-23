@@ -67,6 +67,12 @@ test('el cliente crea pedidos con número consecutivo que empieza en KT-1001', a
   assert.equal((await getDoc(doc(cliente, 'contadores', 'pedidos'))).data().ultimo, 1002);
 });
 
+test('se puede pedir con PayPal; un pago inventado se rechaza', async () => {
+  const p = await guardarPedido(cliente, datos({ pago: 'paypal' }));
+  assert.equal((await getDoc(doc(admin, 'pedidos', p.id))).data().pago, 'paypal');
+  await assert.rejects(guardarPedido(cliente, datos({ pago: 'bitcoin' })));
+});
+
 test('dos compras a la vez no repiten número', async () => {
   const otro = base(null);
   await guardarPedido(cliente, datos());

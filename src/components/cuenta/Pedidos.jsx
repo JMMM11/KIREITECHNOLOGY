@@ -74,7 +74,7 @@ function Recibo({ pedido: p }) {
 }
 
 const ENTREGA = { retiro: 'Retiro', punto_encuentro: 'Punto de encuentro', domicilio: 'Envío a domicilio' };
-const PAGO = { linea: `En línea con ${SITIO.pagoEnLinea}`, transferencia: 'Transferencia bancaria', contra_entrega: 'Contra entrega' };
+const PAGO = { linea: `En línea con ${SITIO.pagoEnLinea}`, transferencia: 'Transferencia bancaria', contra_entrega: 'Contra entrega', paypal: 'PayPal' };
 
 function EsqueletoPedidos() {
   return (

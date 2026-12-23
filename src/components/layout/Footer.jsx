@@ -13,6 +13,7 @@ import s from './Footer.module.css';
 const PAGOS = [
   { nombre: SITIO.pagoEnLinea, logo: `${import.meta.env.BASE_URL}pagos/yappy.png` },
   ...(conTarjeta ? [{ nombre: 'Tarjeta', clase: 'efectivo', icono: ICONOS.tarjeta }] : []),
+  { nombre: 'PayPal', logo: `${import.meta.env.BASE_URL}pagos/paypal.svg` },
   { nombre: 'Transferencia', clase: 'efectivo', icono: ICONOS.pago },
   { nombre: 'Efectivo', clase: 'efectivo', icono: ICONOS.pago },
 ];

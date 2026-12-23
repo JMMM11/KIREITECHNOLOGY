@@ -26,8 +26,8 @@ test('la portada carga con sus secciones y el carrusel de marcas', async ({ page
   const cinta = page.getByRole('list', { name: 'Marcas' });
   // La cinta nunca está quieta (es infinita): se llega a ella por su título.
   await page.locator('#marcas-titulo').scrollIntoViewIfNeeded();
-  // Los 9 logos con nombre (la copia repetida para el bucle está oculta a lectores de pantalla).
-  await expect(cinta.getByRole('img')).toHaveCount(9);
+  // Los 8 logos con nombre (la copia repetida para el bucle está oculta a lectores de pantalla).
+  await expect(cinta.getByRole('img')).toHaveCount(8);
   await expect(cinta.getByRole('img', { name: 'Lenovo' })).toHaveCount(1);
   // La cinta se mueve sola y sigue aunque el mouse pase por encima (sin botón de pausa).
   const posicion = () => cinta.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
@@ -67,6 +67,25 @@ test('los productos de entrega inmediata no dicen que son por pedido', async ({ 
   await page.goto('/producto/heart-buds');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Audífonos inalámbricos Heart Buds');
   await expect(page.getByText(/Producto por pedido/)).toHaveCount(0);
+});
+
+test('checkout: se puede pedir con PayPal y el mensaje lo dice', async ({ page, context }) => {
+  await page.goto('/producto/heart-buds');
+  await page.getByRole('button', { name: 'Agregar al carrito' }).click();
+  await page.goto('/checkout');
+  await page.getByRole('textbox', { name: 'Nombre', exact: true }).fill('Ana Pérez');
+  await page.locator('input[type="tel"]').fill('6123 4567');
+  await page.getByRole('button', { name: /Continuar a entrega/ }).click();
+  await page.getByRole('button', { name: /Continuar a pago/ }).click();
+  await page.getByRole('radio', { name: /PayPal/ }).check();
+  await expect(page.getByText(/solicitud de pago de PayPal por WhatsApp/)).toBeVisible();
+  await page.getByRole('checkbox', { name: /acepto que Kirei Technology/i }).check();
+  await page.getByRole('checkbox', { name: /Acepto los términos y condiciones/i }).check();
+  await context.route(/wa.me|whatsapp.com/, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: 'ok' }));
+  const whatsapp = context.waitForEvent('page');
+  await page.getByRole('button', { name: /Enviar pedido de .* por WhatsApp/ }).click();
+  expect(decodeURIComponent((await whatsapp).url())).toContain('Pago: PayPal');
+  await expect(page.getByRole('heading', { name: /Pedido .* recibido/ })).toBeVisible();
 });
 
 test('checkout: valida los datos, bloquea contra entrega bajo el mínimo y confirma el pedido', async ({ page, context }) => {

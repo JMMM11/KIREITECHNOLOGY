@@ -111,6 +111,7 @@ Para editar un producto:
 
 ### 8.1 Datos legales
 - [ ] Entra al panel y toca **Configuración**.
+- [ ] En el bloque **Contacto**, llena **Usuario de Yappy** con `@kireitechnology`: la configuración publicada lo tiene vacío (revisado el 22 dic 2026) y el checkout dice "Búscanos como y envíanos...".
 - [ ] En el bloque **Contacto**, llena **Correo de la tienda**. Sale en el pie de página y en las páginas legales.
 - [ ] En el bloque **Datos legales**, llena:
   - **Nombre del responsable**, **RUC**, **DV** y **Aviso de Operación N.º**: copia los cuatro del Aviso de Operación del MICI (los datos exactos están en el chat del 22 dic 2026; no se guardan en el código).
