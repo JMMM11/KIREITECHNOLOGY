@@ -15,13 +15,13 @@
     "test:e2e:emulador": "npx -y firebase-tools@15.40.0 emulators:exec --only firestore,auth --project demo-kirei \"npx playwright test\""
   },
   "dependencies": {
-    "@sentry/react": "11.8.0",
-    "firebase": "^13.1.0",
-    "motion": "^14.5.0",
+    "@sentry/react": "11.29.0",
+    "firebase": "^13.5.1",
+    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-bootstrap-icons": "^1.11.6",
     "react-dom": "^19.3.1",
-    "three": "0.187.0",
+    "three": "0.188.0",
     "wouter": "^3.13.0"
   },
   "overrides": {
@@ -29,9 +29,9 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@fontsource/poppins": "^5.3.0",
-    "@playwright/test": "1.64.1",
-    "@vitejs/plugin-react": "^6.1.2",
+    "@fontsource/poppins": "^5.3.1",
+    "@playwright/test": "1.66.1",
+    "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.1",
