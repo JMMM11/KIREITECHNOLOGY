@@ -37,7 +37,8 @@ export default function Producto({ params }) {
       </PantallaEstado>
     );
   }
-  const relacionados = productos.filter((x) => x.categoriaId === p.categoriaId && x.id !== p.id).slice(0, 4);
+  // Solo parecidos que sí se pueden comprar: si este se agotó, el enlace compartido sigue llevando a algo.
+  const relacionados = productos.filter((x) => x.categoriaId === p.categoriaId && x.id !== p.id && x.estadoVenta !== 'agotado').slice(0, 4);
 
   return (
     <div className="contenedor">
@@ -46,7 +47,7 @@ export default function Producto({ params }) {
       <Comentarios productoId={p.id} />
       {relacionados.length > 0 && (
         <section className={s.relacionados} aria-labelledby="relacionados-titulo">
-          <h2 id="relacionados-titulo" className="titulo">También te puede gustar</h2>
+          <h2 id="relacionados-titulo" className="titulo">{p.estadoVenta === 'agotado' ? 'Parecidos que sí tenemos' : 'También te puede gustar'}</h2>
           <ul className={s.rejilla}>
             {relacionados.map((r) => <li key={r.id} className={s.celda}><TarjetaProducto producto={r} /></li>)}
           </ul>

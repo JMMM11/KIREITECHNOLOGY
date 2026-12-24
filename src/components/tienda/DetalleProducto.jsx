@@ -20,15 +20,23 @@ export default function DetalleProducto({ producto: p }) {
   const { agregar, abrir } = useCarrito();
   const { categoriaPorId } = useDatos();
   const vs = variantesDe(p);
-  const [varianteId, setVarianteId] = useState(vs[0].id);
-  const [fotoIndice, setFotoIndice] = useState(vs[0].foto ?? 0);
+  const hay = (x) => stockDe(p, x) !== 0;
+  // Abre en la primera opción que sí se puede comprar.
+  const inicial = vs.find(hay) ?? vs[0];
+  const [varianteId, setVarianteId] = useState(inicial.id);
+  const [fotoIndice, setFotoIndice] = useState(inicial.foto ?? 0);
   const [cantidad, setCantidad] = useState(1);
   const idOpciones = useId();
   const v = vs.find((x) => x.id === varianteId);
   const stock = stockDe(p, v);
   const tope = topeCantidad(stock);
   const precio = precioDe(p, v);
-  const agotado = p.estadoVenta === 'agotado' || stock === 0;
+  const agotadoTodo = p.estadoVenta === 'agotado' || !vs.some(hay);
+  const agotado = agotadoTodo || stock === 0;
+  // Si solo se agotó la opción elegida, ofrecemos otra que sí hay.
+  const otra = agotado && !agotadoTodo ? vs.find((x) => x.id !== v.id && hay(x)) : null;
+  const precioOtra = otra && precioDe(p, otra);
+  const avisar = `https://wa.me/${SITIO.whatsapp}?text=${encodeURIComponent(`Hola Kirei, avísame por aquí cuando vuelva ${p.nombre}${!agotadoTodo && v.nombre ? ` en ${v.nombre}` : ''}.`)}`;
   const categoria = categoriaPorId(p.categoriaId);
   const perfume = p.categoriaId === 'aroma';   // los perfumes los atiende otro número
   const consulta = perfume
@@ -85,13 +93,14 @@ export default function DetalleProducto({ producto: p }) {
 
         {vs.length > 1 && (
           <fieldset className={s.opciones}>
-            <legend id={idOpciones} className="leyenda">{p.opcion ?? 'Opción'}: <span className={s.opcionElegida}>{v.nombre}</span></legend>
+            <legend id={idOpciones} className="leyenda">{p.opcion ?? 'Opción'}: <span className={s.opcionElegida}>{v.nombre}{stock === 0 && ' (agotado)'}</span></legend>
             <div className={s.muestras}>
               {vs.map((x) => (
-                <label key={x.id} className={x.muestra ? s.muestra : s.opcionTexto} title={x.nombre}>
-                  <input type="radio" name={idOpciones} value={x.id} checked={x.id === varianteId} onChange={() => elegirVariante(x)} disabled={x.stock === 0} />
+                <label key={x.id} className={`${x.muestra ? s.muestra : s.opcionTexto} ${hay(x) ? '' : s.sinStock}`} title={hay(x) ? x.nombre : `${x.nombre}: agotado`}>
+                  {/* Se puede elegir aunque esté agotada: así se ve por qué no se puede comprar y qué otra hay. */}
+                  <input type="radio" name={idOpciones} value={x.id} checked={x.id === varianteId} onChange={() => elegirVariante(x)} />
                   {x.muestra ? <span className={s.color} style={{ background: x.muestra }} /> : <span aria-hidden="true">{x.nombre}</span>}
-                  <span className="sr-only">{x.nombre}</span>
+                  <span className="sr-only">{x.nombre}{!hay(x) && ' (agotado)'}</span>
                 </label>
               ))}
             </div>
@@ -119,13 +128,25 @@ export default function DetalleProducto({ producto: p }) {
             <Icono de={ICONOS.whatsapp.de} mov={ICONOS.whatsapp.mov} entrada={false} tam={18} /> {perfume ? `Pedir por WhatsApp al ${SITIO.telefono}` : 'Consultar precio por WhatsApp'}
           </a>
         ) : agotado ? (
-          <button type="button" className="btn btn-accion btn-bloque" disabled>Agotado por ahora</button>
+          <button type="button" className="btn btn-accion btn-bloque" disabled>{agotadoTodo || !v.nombre ? 'Agotado por ahora' : `Sin stock en ${v.nombre}`}</button>
         ) : (
           <button type="button" className="btn btn-accion btn-bloque" onClick={() => { agregar(p.id, v.id, cantidad); abrir(); }}>
             Agregar al carrito
           </button>
         )}
         </div>
+        {precio != null && agotado && (
+          <div className={s.salida} role="status">
+            {otra && (
+              <button type="button" className="btn btn-marca btn-bloque" onClick={() => elegirVariante(otra)}>
+                En {otra.nombre} sí tenemos{precioOtra === precio ? ', mismo precio' : ` a ${formatoPrecio(precioOtra)}`}
+              </button>
+            )}
+            <a className="btn btn-fantasma btn-bloque" href={avisar} target="_blank" rel="noopener noreferrer">
+              <Icono de={ICONOS.whatsapp.de} mov={ICONOS.whatsapp.mov} entrada={false} tam={18} /> Avísame por WhatsApp cuando vuelva
+            </a>
+          </div>
+        )}
 
         <ul className={s.datos}>
           <li><Icono de={ICONOS.garantia.de} mov={ICONOS.garantia.mov} tam={20} /><span>{SITIO.garantia}</span></li>
