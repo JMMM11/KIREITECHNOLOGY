@@ -67,6 +67,8 @@ El texto completo para clientes está en `src/data/textos.js` (sección `LEGAL`)
 
 El código aplica controles técnicos que esas normas piden: control de acceso con mínimo privilegio, validación de entradas, cifrado en tránsito, separación de secretos, pruebas de las reglas, dependencias auditadas (`npm audit`) y derechos de los titulares de datos. **No da una certificación:** para eso hacen falta políticas escritas, registros, gestión de riesgos y una auditoría externa.
 
+Reglas de programación, controles del CI y última revisión (control 8.28 e ISO/IEC 5055): [DESARROLLO-SEGURO.md](DESARROLLO-SEGURO.md).
+
 ## Controles pendientes
 
 | Control | Por qué | Cómo |

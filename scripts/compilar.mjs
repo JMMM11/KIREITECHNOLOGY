@@ -4,7 +4,7 @@ import { cpSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSyn
 import { build, loadEnv } from 'vite';
 import { CATEGORIAS } from '../src/data/catalogos.js';
 import { PRODUCTOS } from '../src/data/productos.js';
-import { datosLista, datosReparaciones, desdeFirestore, feedGoogle, htmlPagina, htmlProducto, sitemapXml, urlFoto, urlProducto } from '../src/lib/seo.js';
+import { datosLista, datosReparaciones, desdeFirestore, feedGoogle, fotoLocal, htmlPagina, htmlProducto, sitemapXml, slugSeguro, urlFoto, urlProducto } from '../src/lib/seo.js';
 import { rutaOptimizada } from '../src/lib/fotos.js';
 import { enCategoria } from '../src/lib/catalogo.js';
 import { SITIO } from '../src/data/sitio.js';
@@ -43,7 +43,7 @@ if (proyecto) {
     console.warn(`::warning::No se pudo leer Firestore (${e.message}); el sitemap usa los productos de src/data.`);
   }
 }
-productos = productos.map((p) => ({ ...p, slug: p.slug ?? p.id }));
+productos = productos.map((p) => ({ ...p, slug: p.slug ?? p.id })).filter((p) => slugSeguro(p.slug) || console.warn(`::warning::Dirección no válida: ${p.id}`));
 const tecno = categorias.filter((c) => c.visible && c.seccion === 'tecnologia').sort((a, b) => a.orden - b.orden);
 
 // Copias livianas (web/) de reparaciones y perfumes, y los originales de Productos/ que usa algún producto
@@ -51,7 +51,7 @@ const tecno = categorias.filter((c) => c.visible && c.seccion === 'tecnologia').
 for (const carpeta of ['reparaciones', 'perfumes']) cpSync(`${carpeta}/web`, `${salida}/${carpeta}/web`, { recursive: true });
 mkdirSync(`${salida}/Productos`, { recursive: true });
 mkdirSync(`${salida}/Productos/optimizadas`, { recursive: true });
-for (const src of new Set([...PRODUCTOS, ...productos].flatMap((p) => p.fotos ?? []).map((f) => f.src).filter((s) => s.startsWith('Productos/')))) {
+for (const src of new Set([...PRODUCTOS, ...productos].flatMap((p) => p.fotos ?? []).map((f) => f.src).filter(fotoLocal))) {
   if (!existsSync(src)) { console.warn(`::warning::Falta la foto ${src}`); continue; }
   copyFileSync(src, `${salida}/${src}`);
   const webp = rutaOptimizada(src);

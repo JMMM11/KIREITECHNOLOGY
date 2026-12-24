@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
-import { cadenaFirmada, camposPago, fechaFirma, firmaValida, firmar, resultadoPago } from '../pagos/src/firma.js';
+import { cadenaFirmada, camposPago, fechaFirma, firmaValida, firmar, leerRespuesta, resultadoPago } from '../pagos/src/firma.js';
 
 const base = {
   pedidoId: 'KT-1001', totalCentavos: 2550, perfil: 'PERFIL', claveAcceso: 'ACCESO', locale: 'es',
@@ -55,4 +55,16 @@ test('solo un ACCEPT por el monto exacto marca el pedido como pagado', () => {
   assert.equal(resultadoPago({ decision: 'DECLINE' }, { ...pedido, pagoEstado: 'pagado' }), null);   // no se baja
   assert.equal(resultadoPago(ok, { ...pedido, pago: 'linea' }), null);
   assert.equal(resultadoPago(ok, null), null);
+});
+
+test('no se aceptan datos agregados fuera de la firma (pago falsificado)', async () => {
+  // /firmar entrega datos con firma válida: nadie puede añadirles la decisión del banco y pasarlos por respuesta.
+  const c = camposPago(base);
+  c.signature = await firmar(c, 'secreta');
+  const falso = { ...c, decision: 'ACCEPT', req_reference_number: 'KT-1001', req_amount: '25.50', req_currency: 'USD' };
+  const r = await leerRespuesta(falso, 'secreta');
+  assert.equal(r.decision, undefined);
+  assert.equal(r.req_reference_number, undefined);
+  assert.equal(resultadoPago(r, { pago: 'tarjeta', pagoEstado: 'pendiente', totalCentavos: 2550 }), null);
+  assert.equal(await leerRespuesta({ ...falso, amount: '0.01' }, 'secreta'), null);
 });

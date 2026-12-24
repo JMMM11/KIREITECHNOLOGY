@@ -3,7 +3,7 @@
 //   POST /respuesta  el banco devuelve al cliente aquí; se verifica, se guarda y se le manda a la web.
 //   POST /aviso      el banco avisa al servidor (aunque el cliente cierre la pestaña). Mismo trabajo que /respuesta.
 // La tarjeta se escribe solo en la página del banco: nunca pasa por aquí ni por la web.
-import { camposPago, fechaFirma, firmaValida, firmar, resultadoPago } from './firma.js';
+import { camposPago, fechaFirma, firmar, leerRespuesta, resultadoPago } from './firma.js';
 import { base } from './firestore.js';
 
 const PAGINA = { pruebas: 'https://testsecureacceptance.cybersource.com/pay', produccion: 'https://secureacceptance.cybersource.com/pay' };
@@ -37,8 +37,8 @@ async function firmarPedido(req, env) {
 
 // Verifica la firma y, si corresponde, guarda el pago. Devuelve lo que pasó, para la página de resultado.
 async function procesar(req, env) {
-  const campos = Object.fromEntries(await req.formData());
-  if (!(await firmaValida(campos, env.CLAVE_SECRETA))) return { pedidoId: '', resultado: 'error' };
+  const campos = await leerRespuesta(Object.fromEntries(await req.formData()), env.CLAVE_SECRETA);
+  if (!campos) return { pedidoId: '', resultado: 'error' };
   const db = base(env);
   const pedido = await db.pedido(String(campos.req_reference_number ?? ''));
   const nuevo = resultadoPago(campos, pedido);

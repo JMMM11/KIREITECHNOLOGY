@@ -66,6 +66,13 @@ test('nadie se hace admin editando su propia cuenta', async () => {
   await rechaza(getDocs(collection(ana, 'pedidos')));
 });
 
+test('el perfil rechaza teléfonos largos y listas con otro tipo', async () => {
+  await rechaza(setDoc(doc(ana, 'usuarios', 'ana'), perfil({ telefono: '6'.repeat(21) })));
+  await rechaza(setDoc(doc(ana, 'usuarios', 'ana'), perfil({ telefono: 60000000 })));
+  await rechaza(setDoc(doc(ana, 'usuarios', 'ana'), perfil({ favoritos: 'texto' })));
+  await rechaza(setDoc(doc(ana, 'usuarios', 'ana'), perfil({ direcciones: 'texto' })));
+});
+
 test('el correo del perfil solo puede ser el de la propia sesión', async () => {
   await rechaza(setDoc(doc(ana, 'usuarios', 'ana'), perfil({ correo: 'dueno@ejemplo.com' })));
   await setDoc(doc(ana, 'usuarios', 'ana'), perfil({ correo: 'ana@ejemplo.com' }));

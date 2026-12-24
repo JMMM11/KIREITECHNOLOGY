@@ -74,7 +74,7 @@ function Recibo({ pedido: p }) {
 }
 
 const ENTREGA = { retiro: 'Retiro', punto_encuentro: 'Punto de encuentro', domicilio: 'Envío a domicilio' };
-const PAGO = { linea: `En línea con ${SITIO.pagoEnLinea}`, transferencia: 'Transferencia bancaria', contra_entrega: 'Contra entrega', paypal: 'PayPal' };
+const PAGO = { linea: `En línea con ${SITIO.pagoEnLinea}`, transferencia: 'Transferencia bancaria', contra_entrega: 'Contra entrega', paypal: 'PayPal', tarjeta: 'Tarjeta' };
 
 function EsqueletoPedidos() {
   return (
@@ -96,7 +96,7 @@ export default function Pedidos({ id }) {
       .then((pedidos) => setEstado({ cargando: false, error: '', pedidos }))
       .catch(() => setEstado({ cargando: false, error: 'No pudimos cargar tus pedidos. Revisa tu conexión.', pedidos: [] }));
   };
-  useEffect(cargar, [usuario.uid]);
+  useEffect(cargar, [usuario.uid, cuenta]);
 
   if (estado.cargando) return <EsqueletoPedidos />;
   if (estado.error) {

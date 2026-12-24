@@ -145,7 +145,7 @@ El dueño (UID fijo en `firestore.rules` y `src/data/sitio.js`) suma gente al eq
 
 Nunca contra producción.
 
-- Pedidos simultáneos contra el emulador: `npx -y firebase-tools@15 emulators:exec --only firestore --project demo-kirei "node tests/carga/pedidos-concurrentes.mjs"`.
+- Pedidos simultáneos contra el emulador: `npx -y firebase-tools@15.40.0 emulators:exec --only firestore --project demo-kirei "node tests/carga/pedidos-concurrentes.mjs"`.
 - Página y archivos contra un servidor local: `node tests/carga/estaticos.mjs http://localhost:5190 50 20` (con `npx vite preview` corriendo).
 
 ## Respaldos

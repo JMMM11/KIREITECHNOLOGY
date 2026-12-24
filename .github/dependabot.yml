@@ -1,0 +1,11 @@
+# Propone actualizaciones una vez al mes en un solo PR por grupo; el CI las prueba antes de unirlas.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    groups: { npm: { patterns: ['*'] } }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups: { acciones: { patterns: ['*'] } }

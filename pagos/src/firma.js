@@ -29,6 +29,14 @@ export async function firmaValida(campos, claveSecreta) {
   return iguales(await firmar(campos, claveSecreta), campos.signature);
 }
 
+// Respuesta del banco lista para usar: null si la firma no vale y, si vale, SOLO los campos que la firma cubre.
+// /firmar entrega datos firmados a cualquiera; sin este filtro se les podría añadir "decision=ACCEPT" (CWE-345).
+export async function leerRespuesta(campos, claveSecreta) {
+  if (!(await firmaValida(campos, claveSecreta))) return null;
+  const firmados = new Set(campos.signed_field_names.split(','));
+  return Object.fromEntries(Object.entries(campos).filter(([n]) => firmados.has(n)));
+}
+
 // signed_date_time: ISO 8601 en UTC sin milisegundos, p. ej. 2026-12-20T15:04:05Z.
 export const fechaFirma = (d = new Date()) => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
 

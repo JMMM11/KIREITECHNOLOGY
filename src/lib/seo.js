@@ -6,6 +6,10 @@ import { descripcionPlana, precioDe } from './catalogo.js';
 const dinero = (centavos) => (centavos / 100).toFixed(2);
 // Dirección completa de una foto: las de Cloudinary ya la traen; las locales, en su copia de 1280 px.
 export const urlFoto = (src) => (/^https?:/.test(src) ? src : `${SITIO.url}/${encodeURI(rutaFoto(src, 1280))}`);
+// Rutas que vienen de Firestore y tocan el disco al compilar: sin "..", para no salir de su carpeta (CWE-22).
+export const fotoLocal = (src) => typeof src === 'string' && src.startsWith('Productos/') && !src.split(/[\\/]/).includes('..');
+export const slugSeguro = (slug) => /^[\w-]+$/.test(slug);
+
 export const urlProducto = (p) => `${SITIO.url}/producto/${p.slug ?? p.id}`;
 const preciosDe = (p) => (p.variantes?.length ? p.variantes.map((v) => precioDe(p, v)) : [p.precioCentavos]).filter((x) => x != null);
 

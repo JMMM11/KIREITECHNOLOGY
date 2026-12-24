@@ -1,6 +1,116 @@
-# Traspaso de sesión (7 dic 2026)
+# Traspaso del proyecto Kirei Technology
 
-Para la próxima sesión de Claude: leer este archivo y `docs/KIREI.md` (contexto completo del proyecto), mirar los archivos de la sección 3 y seguir desde la sección 6.
+Actualizado: 24 dic 2026. Es el punto de partida para cualquier persona o sesión de Claude. Si algo no coincide con el código, manda el código y se corrige este archivo.
+
+Este repositorio es **público**: aquí no van claves, contraseñas ni datos personales.
+
+## A. Qué es
+
+- Tienda en línea en Panamá: tecnología, perfumes (Aroma), zona Anime y reparación de computadoras.
+- Web: https://kirie-technology-93481.web.app
+- El cliente pide con o sin cuenta; el pedido se guarda en Firestore y se confirma por WhatsApp (+507 6156-0839).
+
+## B. Qué tiene
+
+| Parte | Qué hace |
+| --- | --- |
+| Inicio | Carrusel de productos recortados sobre un podio, marcas, franja de garantía y entrega |
+| Tecnología y Anime | Catálogo, categorías, filtros y página de producto |
+| Aroma | Portada con frascos sobre un tronco con musgo, recomendador y perfumes |
+| Reparaciones | Flyers del dueño, laptop 3D y citas |
+| Producto | Colores, stock, "Sin stock en X", otra opción, aviso por WhatsApp, comentarios y parecidos |
+| Carrito y checkout | Datos, entrega y pago en tres pasos; hasta 3 productos distintos por pedido |
+| Pagos | Yappy, transferencia, PayPal (solicitud por WhatsApp) y contra entrega. Tarjeta: hecha, apagada |
+| Cuenta | Correo o Google, pedidos, favoritos, direcciones, descargar y borrar datos |
+| `/admin` | Productos, inventario, pedidos, citas, clientes, comentarios, categorías, costos y configuración (contacto, tarifas, franja, datos y textos legales) |
+| Google | Sitemap, datos estructurados y feed de Merchant Center, rehechos cada día |
+| `pagos/` | Servidor de tarjeta en Cloudflare Workers (`kireitechnology`), sin claves del banco |
+| `VIDEO DE WEB/` | Video horizontal y video vertical de lanzamiento |
+
+**Tecnología:** React 19, Vite, wouter, motion y three; Firebase (Auth, Firestore, Hosting, plan gratis); Cloudinary para las fotos del panel; GitHub Actions para probar y publicar.
+
+**Documentos:** `KIREI.md` (guía técnica y comandos), `ARQUITECTURA.md`, `OPERACION.md` (día a día), `SEGURIDAD.md`, `DESARROLLO-SEGURO.md`, `PAGOS-TARJETA.md`, `PENDIENTES.md`, `ESTADOS.md`, `AUDITORIA.md`, `video/`.
+
+## C. Reglas
+
+**Trabajo con el dueño**
+- Español simple, corto y en viñetas.
+- El dueño hace el commit y el push. Cada pedido termina con `git add`, `commit` y `push` listos para pegar.
+- Lo que el dueño deba hacer va en el chat, paso a paso, y también en `PENDIENTES.md`.
+- Trabajar sin pedir permiso a cada rato; el dueño revisa al final.
+- Los `.md` van en `docs/` y se mantienen al día. En la raíz solo `README.md`, `SECURITY.md` y `CLAUDE.md`, porque GitHub y Claude los buscan ahí.
+
+**Seguridad (obligatorio siempre)**
+- Cumplir `DESARROLLO-SEGURO.md` (ISO/IEC 27001 control 8.28 e ISO/IEC 5055).
+- Claves solo en GitHub Secrets o Cloudflare. Los datos del Aviso de Operación solo en `/admin`.
+- No escribir en la base de datos publicada sin que el dueño lo pida.
+
+**Contenido**
+- No inventar precios, datos técnicos, bancarios ni legales.
+- Sin ubicación física: es una tienda en línea.
+- Un solo WhatsApp en toda la web.
+- Quien administra la tienda no debe tocar código: lo que cambia seguido se edita en `/admin`.
+- Los productos de personajes se quedan; no volver a preguntar.
+
+**Diseño**
+- Marca: marino `#0B1F33`, naranja `#F7931E`, Poppins.
+- Fotos en buena calidad, sin copias borrosas.
+- Animaciones fluidas y sutiles, con respeto a "reducir movimiento".
+- En Aroma nada sigue al mouse, solo sale el musgo. En el celular el musgo ya viene puesto y se usa el giroscopio.
+
+## D. Qué ha pedido el dueño
+
+Resumen de la conversación desde el 28 nov 2026, sin claves ni datos personales.
+
+| Fecha | Pedido | Estado |
+| --- | --- | --- |
+| 28 nov | Catálogo solo con los productos, precios y fotos que envió | Hecho; faltan algunos precios y fotos |
+| 28 nov | Fotos en buena calidad y borrar las malas | Hecho |
+| 28 nov | Quitar "últimas unidades" de la cuadrícula; ojito para ver la contraseña | Hecho |
+| 28 nov | Pruebas y publicación automáticas (CI/CD) | Hecho |
+| 28 nov | Implementación completa: pagos, entregas, panel, cuentas, legales | Hecho |
+| 1 dic | Documentación y logo en varios tamaños | Hecho |
+| 2 dic | Página de devoluciones y garantía; SEO y Google | Hecho |
+| 2 dic | Contexto completo del proyecto para no perderlo | Hecho (`KIREI.md` y este archivo) |
+| 7 dic | Carrusel de productos en la portada, con vida y fluido | Hecho tras varias vueltas |
+| 8 dic | Un solo WhatsApp en toda la web | Hecho |
+| 8 dic | Subir fotos desde el panel sin perder calidad | Hecho (Cloudinary) |
+| 8 dic | Sin ubicación; lista de tareas manuales con pasos | Hecho (`PENDIENTES.md`) |
+| 8 dic | Portada de Aroma con dos perfumes, tronco y musgo | Hecho |
+| 8 dic | Barra de desplazamiento con los colores de la marca, sin barra de progreso | Hecho |
+| 8 dic | Carrusel más rápido | Hecho (4 s) |
+| 9 dic | Video de la web y video vertical con voz femenina, "Technology" con K | Hecho |
+| 9 dic | Login con Google; quitar Apple | Apple quitado; Google espera al dueño |
+| 9 dic | Guion en `.md` y documentos en una sola carpeta | Hecho |
+| 15 dic | Fotos nuevas de Reparaciones en la web y README nuevo | Hecho |
+| 15 dic | Arreglar la publicación caída (Firebase sin espacio) | Hecho |
+| 15 dic | Investigar Stripe, PayPal y Yappy en Panamá | Hecho; Yappy directo sin programar |
+| 15 dic | Borrar duplicados | Hecho |
+| 20 dic | Pago con tarjeta, servidor gratis sin tarjeta | Hecho y apagado; falta Banco General |
+| 22 dic | Perfumes apoyados en el tronco, luz, musgo y giroscopio en el celular | Hecho |
+| 22 dic | Costo de entrega visible en el carrito | Hecho |
+| 22 dic | La foto crece al abrir un producto, también en Aroma | Hecho |
+| 22 dic | Editar franja, tarifas y textos legales desde el panel | Hecho; faltan los datos del dueño |
+| 22 dic | PayPal con logo; quitar Nintendo de las marcas | Hecho |
+| 24 dic | "Sin stock" claro, con otra opción y aviso | Hecho; el aviso automático necesita WhatsApp Business de pago |
+| 24 dic | Cumplir ISO 27001 8.28 e ISO 5055 siempre | Revisado, corregido y exigido en el CI; lo que falta está en `DESARROLLO-SEGURO.md` |
+| 24 dic | Este traspaso completo | Hecho |
+
+## E. Qué falta
+
+Pasos en `PENDIENTES.md`. Lo más importante:
+
+1. Cambiar la contraseña del admin y rotar la llave de la cuenta de servicio.
+2. Variable `VITE_FIREBASE_AUTH_DOMAIN` y activar Google.
+3. En `/admin > Configuración`: responsable, RUC, DV, Aviso de Operación, correo, Yappy y los `[Pendiente]` de los textos legales.
+4. Garantía: la franja dice "1 semana" y Ayuda y Devoluciones dicen "30 días". Elegir una.
+5. Claves de Banco General para encender la tarjeta.
+
+---
+
+# Historial técnico
+
+Notas por fecha: decisiones, medidas y lo que se descartó. Las secciones 1 a 6 son del cambio de portada (7 y 8 dic).
 
 ## 1. Objetivo
 
@@ -184,3 +294,8 @@ Borrados:
 - PayPal como forma de pago (`pago: 'paypal'` en lib/pedidos.js y firestore.rules): sin cuenta en la web, la tienda manda la solicitud de pago por WhatsApp (texto `PAYPAL` en textos.js, sale en checkout, Ayuda y Términos). Logo en `public/pagos/paypal.svg` (Wikimedia Commons, marca de PayPal). Nintendo salió del carrusel de marcas.
 
 - Sin stock (DetalleProducto): la opción agotada se puede elegir y se ve tachada; el botón dice "Sin stock en <opción>", ofrece otra opción con stock ("En X sí tenemos, mismo precio") y "Avísame por WhatsApp cuando vuelva" (wa.me con el producto y la opción). Abre en la primera opción con stock. Los relacionados excluyen agotados y, si el producto se agotó, se titulan "Parecidos que sí tenemos". El aviso automático cuando vuelve no existe: necesitaría la API de WhatsApp Business y un servidor.
+
+## 24 dic 2026
+- Revisión de código seguro. Nuevo: `eslint.config.js` (`npm run revisar`), `tests/seguridad.test.js`, `.github/workflows/codeql.yml`, `.github/dependabot.yml`, `CLAUDE.md`, `docs/DESARROLLO-SEGURO.md`.
+- `pagos/`: la respuesta del banco pasa por `leerRespuesta`, que descarta los campos sin firmar.
+- `deploy.yml`: la publicación diaria y la manual exigen que el CI de ese commit esté en verde.

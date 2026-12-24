@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: read
+  actions: read   # para comprobar que el CI de este commit pasó
 
 # Una publicación a la vez; la más nueva espera a que termine la anterior (no se cancela a medias).
 concurrency:
@@ -42,11 +43,20 @@ jobs:
       name: produccion
       url: https://kirie-technology-93481.web.app
     steps:
-      - uses: actions/checkout@v4
+      # La publicación diaria y la manual no vienen del CI: sin esto subirían código que el CI rechazó.
+      - name: Comprobar que el CI de este commit pasó
+        if: github.event_name != 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$GITHUB_SHA" --status success --limit 1 --json databaseId --jq length)
+          [ "$n" = "1" ] || { echo "::error::El CI de este commit no está en verde. Arréglalo antes de publicar."; exit 1; }
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
@@ -94,5 +104,5 @@ jobs:
           llave="$RUNNER_TEMP/cuenta-servicio.json"
           printf '%s' "$CUENTA" > "$llave"
           chmod 600 "$llave"
-          GOOGLE_APPLICATION_CREDENTIALS="$llave" npx -y firebase-tools@15 deploy --only hosting,firestore:rules --project "$PROYECTO" --non-interactive
+          GOOGLE_APPLICATION_CREDENTIALS="$llave" npx -y firebase-tools@15.40.0 deploy --only hosting,firestore:rules --project "$PROYECTO" --non-interactive
           rm -f "$llave"

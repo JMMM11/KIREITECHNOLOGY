@@ -115,6 +115,7 @@ Puede esperar:
 ```powershell
 npm ci
 npm run dev                 # local (con .env.local usa Firebase real)
+npm run revisar             # código seguro (obligatorio)
 npm test                    # lógica
 npm run test:reglas         # reglas en el emulador (necesita Java)
 npm run build               # dist/ (necesita .env.local para Firebase)

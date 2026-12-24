@@ -26,4 +26,6 @@ VIDEO DE WEB/brag-output/composition/renders/
 # Servidor de pagos: estado local de wrangler y la llave de la cuenta de servicio
 pagos/.wrangler/
 pagos/llave.json
+*cuenta-servicio*.json
+*firebase-adminsdk*.json
 pagos/.dev.vars

@@ -109,10 +109,11 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['nombre', 'correo', 'telefono', 'direcciones', 'favoritos', 'creadoEn', 'aceptoPrivacidad'])
         && (!('aceptoPrivacidad' in request.resource.data) || (request.resource.data.aceptoPrivacidad is string && request.resource.data.aceptoPrivacidad.size() <= 20))
         && request.resource.data.nombre is string && request.resource.data.nombre.size() <= 80
+        && texto(request.resource.data.get('telefono', ''), 0, 20)
         // El correo solo puede ser el de la propia cuenta: el dueño lo usa para saber a quién da acceso al panel.
         && (!('correo' in request.resource.data) || request.resource.data.correo == request.auth.token.email)
-        && (!('direcciones' in request.resource.data) || request.resource.data.direcciones.size() <= 10)
-        && (!('favoritos' in request.resource.data) || request.resource.data.favoritos.size() <= 200);
+        && (!('direcciones' in request.resource.data) || (request.resource.data.direcciones is list && request.resource.data.direcciones.size() <= 10))
+        && (!('favoritos' in request.resource.data) || (request.resource.data.favoritos is list && request.resource.data.favoritos.size() <= 200));
     }
 
     // Número de pedido que no se reinicia. Solo sube de uno en uno y solo junto con el pedido que numera

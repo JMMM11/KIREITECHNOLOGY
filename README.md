@@ -43,4 +43,6 @@ Servicios profesionales de reparación de computadoras en Panamá.
 | Logos | [`public/marca/`](public/marca/) (fondo claro, fondo oscuro, ícono) |
 | Presentación de marca | [`Kirei-Technology-Branding.pptx`](Kirei-Technology-Branding.pptx) |
 
+Traspaso completo del proyecto: [`docs/TRASPASO.md`](docs/TRASPASO.md). Reglas de programación segura: [`docs/DESARROLLO-SEGURO.md`](docs/DESARROLLO-SEGURO.md).
+
 Guía técnica, comandos y pendientes: [`docs/KIREI.md`](docs/KIREI.md) y la carpeta [`docs/`](docs/), donde están todos los documentos.

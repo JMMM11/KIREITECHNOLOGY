@@ -92,3 +92,14 @@ test('un rechazo del banco queda como rechazado', async () => {
   assert.match(r.headers.get('location'), /resultado=rechazado/);
   assert.equal(escrituras[0].writes[0].update.fields.pagoEstado.stringValue, 'rechazado');
 });
+
+test('reenviar los datos de /firmar con una aprobación inventada no marca nada', async () => {
+  pedido = { id: 'KT-1001', pago: 'tarjeta', pagoEstado: 'pendiente', totalCentavos: 2550 };
+  const { campos } = await (await post('/firmar', { pedidoId: 'KT-1001' })).json();
+  const antes = escrituras.length;
+  const falso = { ...campos, decision: 'ACCEPT', req_reference_number: 'KT-1001', req_amount: '25.50', req_currency: 'USD' };
+  await post('/aviso', falso, 'form');
+  const r = await post('/respuesta', falso, 'form');
+  assert.equal(escrituras.length, antes);
+  assert.doesNotMatch(r.headers.get('location'), /pagado/);
+});
